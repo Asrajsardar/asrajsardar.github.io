@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const nav = links.map(([name, url]) => {
     const active = currentPage === url;
-    return `<a href="${url}" ${active ? 'aria-current="page"' : ""}>${name}</a>`;
+   return `<a href="${url}" ${name.startsWith("CONTACT") ? 'class="contact-btn"' : ""} ${active ? 'aria-current="page"' : ""}>${name}</a>`;
   }).join("");
 
   header.innerHTML = `
