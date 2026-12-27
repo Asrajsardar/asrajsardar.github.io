@@ -11,14 +11,22 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Mono:wght@400;500&family=Italiana&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="home-page">
   <div class="page-grain" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
-    <nav class="nav" aria-label="Main navigation">
-    <a href="projects.html">PROJECTS</a><a href="coursework.html">COURSEWORK</a><a href="experience.html">WORK EXPERIENCE</a><a href="certifications.html">CERTIFICATIONS</a><a href="ai.html">AI</a><a href="skills.html">SKILLS & SOFTWARE</a><a href="#about">ABOUT</a><a href="#contact">CONTACT ↗</a>
-    </nav>
-  </header>
+  <header id="global-header" class="site-header">
+  <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+  <button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+  <nav id="global-nav" class="nav" aria-label="Main navigation">
+    <a href="projects.html">PROJECTS</a>
+    <a href="coursework.html">COURSEWORK</a>
+    <a href="experience.html">WORK EXPERIENCE</a>
+    <a href="certifications.html">CERTIFICATIONS</a>
+    <a href="ai.html">AI</a>
+    <a href="skills.html">SKILLS &amp; SOFTWARE</a>
+    <a href="index.html#about">ABOUT</a>
+    <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
+  </nav>
+</header>
   <main>
     <section id="top" class="hero" aria-labelledby="main-title">
       <div class="hero-grid" aria-hidden="true"></div>
@@ -28,14 +36,13 @@
         <h1 class="hero-title reveal" id="main-title">BEYOND<span class="outline">THE</span><span class="italic">Blueprint.</span></h1>
         <div class="hero-lower reveal">
           <p class="hero-description">Industrial engineering meets data intelligence. Exploring smarter ways to design, plan and optimize complex systems.</p>
-         
+          
         </div>
       </div>
       <div class="hero-side">FORM FOLLOWS INTELLIGENCE / VOL. 001</div>
       <div class="hero-base"><span>INDEPENDENT PORTFOLIO — 2026</span><span class="scroll-indicator">SCROLL TO DISCOVER <span></span> ↓</span></div>
     </section>
 
-    
     <div class="section-dark"><section class="section expertise" id="expertise" aria-labelledby="expertise-heading">
       <div><div class="overline reveal">02 / WHAT I EXPLORE</div><h2 class="section-heading reveal" id="expertise-heading">Built for<br><em>complexity.</em></h2></div>
       <div class="reveal"><p>My work combines industrial engineering fundamentals with analytical tools to examine real operational challenges—from forecasting demand to designing efficient processes.</p>
@@ -66,5 +73,6 @@
   </div>
   <script src="main.js" defer></script>
   <script type="module" src="sculpture.js"></script>
+  <script src="navigation.js" defer></script>
 </body>
 </html>

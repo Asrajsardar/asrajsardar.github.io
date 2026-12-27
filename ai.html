@@ -1,72 +1,32 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artificial Intelligence | Asraj Sardar</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #08090c;
-  color: #f0efeb;
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 30px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid #292b31;
-}
-a { color: inherit; text-decoration: none; }
-.logo { font-size: 23px; font-weight: bold; }
-nav { display: flex; gap: 22px; flex-wrap: wrap; }
-nav a { font-size: 12px; }
-nav a:hover { color: #b7d7ef; }
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 90px 6%;
-}
-.label {
-  color: #b7d7ef;
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-h1 {
-  font-size: clamp(45px, 8vw, 100px);
-  letter-spacing: -3px;
-}
-.box {
-  padding: 45px;
-  border: 1px solid #333843;
-  background: #11151c;
-  color: #aeb7c5;
-}
-</style>
-</head>
-<body>
-<header>
-  <a href="index.html" class="logo">ASRAJ®</a>
-  <nav>
-    <a href="index.html">HOME</a>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI | Asraj Sardar</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Mono:wght@400;500&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><style>
+.inner-main{max-width:1100px;margin:auto;padding:90px 6% 110px;}
+.inner-label{font:12px 'DM Mono',monospace;color:#b7d7ef;letter-spacing:3px;}
+.inner-main h1{font-size:clamp(48px,8vw,100px);letter-spacing:-3px;margin:50px 0 55px;line-height:1.1;}
+.inner-box{padding:45px;border:1px solid #333843;background:#11151c;color:#aeb7c5;line-height:1.75;}
+.inner-box + .inner-box{margin-top:20px;}
+.inner-box h2{font-size:26px;color:#f0efeb;margin:0 0 14px;}
+.inner-box p{margin:0;}
+@media(max-width:600px){.inner-main{padding:65px 6%;}.inner-box{padding:25px;}}
+</style></head>
+<body class="inner-page">
+<header id="global-header" class="site-header">
+  <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+  <button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+  <nav id="global-nav" class="nav" aria-label="Main navigation">
     <a href="projects.html">PROJECTS</a>
     <a href="coursework.html">COURSEWORK</a>
-    <a href="experience.html">EXPERIENCE</a>
+    <a href="experience.html">WORK EXPERIENCE</a>
     <a href="certifications.html">CERTIFICATIONS</a>
+    <a href="ai.html">AI</a>
+    <a href="skills.html">SKILLS &amp; SOFTWARE</a>
+    <a href="index.html#about">ABOUT</a>
+    <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
   </nav>
 </header>
-
-<main>
-  <div class="label">ARTIFICIAL INTELLIGENCE</div>
-  <h1>AI.</h1>
-  <div class="box">
-    Content will be added here.
-  </div>
-</main>
-</body>
-</html>
+<main class="inner-main"><div class="inner-label">ARTIFICIAL INTELLIGENCE</div><h1>AI.</h1>
+<div class="inner-box">Content will be added here.</div>
+</main><script src="navigation.js" defer></script></body></html>

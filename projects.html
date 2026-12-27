@@ -1,53 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Asraj Sardar</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Mono:wght@400;500&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #08090c;
-  color: #f0efeb;
-  font-family: 'DM Sans', sans-serif;
-}
-a { color: inherit; text-decoration: none; }
-.logo { font-size: 22px; font-weight: 700; }
-.links { display: flex; gap: 25px; font-size: 12px; }
-.links a:hover { color: #b7d7ef; }
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 95px 6%;
-}
-.label {
-  color: #b7d7ef;
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-h1 {
-  font-size: clamp(56px, 10vw, 110px);
-  letter-spacing: -5px;
-  margin: 18px 0 35px;
-}
-.placeholder {
-  border: 1px solid #333843;
-  padding: 50px 30px;
-  background: linear-gradient(140deg,#151922,#090b10);
-}
-.placeholder p { color: #aeb7c5; line-height: 1.8; }
-@media(max-width:600px) {
-  nav { gap: 20px; flex-wrap: wrap; }
-  h1 { letter-spacing: -2px; }
-}
+.projects-main {max-width:1100px;margin:auto;padding:95px 6% 100px;}
+.projects-main .label{color:#b7d7ef;font-size:12px;letter-spacing:3px;}
+.projects-main h1{font-size:clamp(56px,10vw,110px);letter-spacing:-5px;margin:18px 0 35px;}
+.projects-main .placeholder{border:1px solid #333843;padding:50px 30px;background:linear-gradient(140deg,#151922,#090b10);}
+.projects-main .placeholder p{color:#aeb7c5;line-height:1.8;}
+@media(max-width:600px){.projects-main h1{letter-spacing:-2px;}}
 </style>
-</head>
-<body>
-<header id="global-header" class="site-header"></header>
-<main>
+</head><body class="inner-page"><header id="global-header" class="site-header">
+  <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+  <button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+  <nav id="global-nav" class="nav" aria-label="Main navigation">
+    <a href="projects.html">PROJECTS</a>
+    <a href="coursework.html">COURSEWORK</a>
+    <a href="experience.html">WORK EXPERIENCE</a>
+    <a href="certifications.html">CERTIFICATIONS</a>
+    <a href="ai.html">AI</a>
+    <a href="skills.html">SKILLS &amp; SOFTWARE</a>
+    <a href="index.html#about">ABOUT</a>
+    <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
+  </nav>
+</header>
+<main class="projects-main">
   <div class="label">01 / PORTFOLIO</div>
   <h1>Projects.</h1>
   <div class="placeholder">
@@ -56,5 +37,4 @@ h1 {
   </div>
 </main>
 <script src="navigation.js" defer></script>
-</body>
-</html>
+</body></html>
