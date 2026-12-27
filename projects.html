@@ -1,11 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Asraj Sardar</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 <style>
 * { box-sizing: border-box; }
 body {
@@ -13,13 +13,6 @@ body {
   background: #08090c;
   color: #f0efeb;
   font-family: 'DM Sans', sans-serif;
-}
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 30px 6%;
-  border-bottom: 1px solid #292b31;
 }
 a { color: inherit; text-decoration: none; }
 .logo { font-size: 22px; font-weight: 700; }
@@ -53,20 +46,7 @@ h1 {
 </style>
 </head>
 <body>
-<nav>
-  <a class="logo" href="index.html">ASRAJ®</a>
-  <div class="links">
-    
-<a href="index.html">HOME</a>
-<a href="projects.html">PROJECTS</a>
-<a href="coursework.html">COURSEWORK</a>
-<a href="experience.html">WORK EXPERIENCE</a>
-<a href="certifications.html">CERTIFICATIONS</a>
-<a href="ai.html">AI</a>
-<a href="skills.html">SKILLS & SOFTWARE</a>
-  </div>
-</nav>
-
+<header id="global-header" class="site-header"></header>
 <main>
   <div class="label">01 / PORTFOLIO</div>
   <h1>Projects.</h1>
@@ -75,5 +55,6 @@ h1 {
     <p>Interactive project experiences coming soon.</p>
   </div>
 </main>
+<script src="navigation.js" defer></script>
 </body>
 </html>
