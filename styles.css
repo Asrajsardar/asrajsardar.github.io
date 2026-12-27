@@ -79,3 +79,8 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
 }
+
+html {
+  scrollbar-gutter: stable;
+}
+
