@@ -100,9 +100,152 @@
       served with less travel and lower costs?
     </p>
 
-    <section class="animation-area" aria-label="Project animation">
-      <p>Interactive animation will appear here.</p>
-    </section>
+<section class="animation-area" id="facility-demo"
+  style="display:block;text-align:left;">
+
+  <h2>Find the Best Warehouse Locations</h2>
+  <p>Choose how many warehouses you want.
+     Watch how customers get connected.</p>
+
+  <svg id="warehouse-map" viewBox="0 0 800 320"
+    style="width:100%;background:#0b1829;margin:20px 0;
+           border:1px solid #333843;">
+  </svg>
+
+  <div style="display:flex;gap:18px;align-items:center;
+              flex-wrap:wrap;">
+    <label for="warehouse-count">
+      Warehouses: <strong id="warehouse-value">3</strong>
+    </label>
+
+    <input type="range" id="warehouse-count"
+      min="1" max="4" value="3"
+      style="accent-color:#b7d7ef;flex:1;">
+
+    <button type="button" id="warehouse-run"
+      style="background:transparent;color:#b7d7ef;
+             border:1px solid #b7d7ef;padding:12px;
+             cursor:pointer;">
+      RUN OPTIMIZATION ↗
+    </button>
+  </div>
+
+  <p id="warehouse-result" style="margin-top:20px;">
+    Choose a number and press Run Optimization.
+  </p>
+</section>
+
+<script>
+(function () {
+  const svg = document.getElementById("warehouse-map");
+  const slider = document.getElementById("warehouse-count");
+  const value = document.getElementById("warehouse-value");
+  const result = document.getElementById("warehouse-result");
+  const ns = "http://www.w3.org/2000/svg";
+
+  const customers = [
+    [60,70],[120,180],[170,90],[210,270],
+    [280,55],[330,175],[370,280],[430,85],
+    [485,200],[530,65],[590,270],[640,120],
+    [710,75],[740,245],[75,265],[670,290]
+  ];
+
+  const sites = [
+    [120,145],[280,150],[430,165],
+    [570,185],[690,155]
+  ];
+
+  function distance(a,b) {
+    return Math.hypot(a[0]-b[0],a[1]-b[1]);
+  }
+
+  function add(tag,attributes) {
+    const el = document.createElementNS(ns,tag);
+    for(const key in attributes) {
+      el.setAttribute(key,attributes[key]);
+    }
+    svg.appendChild(el);
+    return el;
+  }
+
+  function run() {
+    const p = Number(slider.value);
+    value.textContent = p;
+
+    let bestScore = Infinity;
+    let bestSites = [];
+
+    function search(start,chosen) {
+      if(chosen.length === p) {
+        const score = customers.reduce((total,customer) => {
+          return total + Math.min(
+            ...chosen.map(site => distance(customer,site))
+          );
+        },0);
+
+        if(score < bestScore) {
+          bestScore = score;
+          bestSites = [...chosen];
+        }
+        return;
+      }
+
+      for(let i=start;i<sites.length;i++) {
+        search(i+1,[...chosen,sites[i]]);
+      }
+    }
+
+    search(0,[]);
+    svg.replaceChildren();
+
+    customers.forEach((customer,index) => {
+      const nearest = bestSites.reduce((a,b) =>
+        distance(customer,a)<distance(customer,b)?a:b
+      );
+
+      const line = add("line",{
+        x1:nearest[0],y1:nearest[1],
+        x2:customer[0],y2:customer[1],
+        stroke:"#45aaff","stroke-width":2
+      });
+
+      const length = distance(nearest,customer);
+      line.style.strokeDasharray = length;
+      line.style.strokeDashoffset = length;
+      line.animate(
+        [{strokeDashoffset:length},{strokeDashoffset:0}],
+        {duration:800,delay:index*70,fill:"forwards"}
+      );
+
+      add("circle",{
+        cx:customer[0],cy:customer[1],
+        r:5,fill:"#b7d7ef"
+      });
+    });
+
+    bestSites.forEach(site => {
+      add("rect",{
+        x:site[0]-9,y:site[1]-9,
+        width:18,height:18,rx:2,
+        fill:"#f2b65b"
+      });
+    });
+
+    result.textContent =
+      "Distance score: " + Math.round(bestScore) +
+      " | Selected warehouses: " + p;
+  }
+
+  slider.addEventListener("input",() => {
+    value.textContent = slider.value;
+  });
+
+  document.getElementById("warehouse-run")
+    .addEventListener("click",run);
+
+  run();
+})();
+</script>
 
     <a class="back-link" href="projects.html">
       ← BACK TO ALL PROJECTS
