@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>P-Median Optimization | Asraj Sardar</title>
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .project-main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 95px 6% 100px;
+    }
+
+    .project-label {
+      color: #b7d7ef;
+      font: 12px 'DM Mono', monospace;
+      letter-spacing: 3px;
+    }
+
+    .project-main h1 {
+      font-size: clamp(44px, 7vw, 86px);
+      letter-spacing: -.065em;
+      font-weight: 500;
+      line-height: 1.05;
+      margin: 24px 0;
+    }
+
+    .project-intro {
+      color: #aeb7c5;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 680px;
+    }
+
+    .animation-area {
+      margin-top: 55px;
+      border: 1px solid #333843;
+      background:
+        linear-gradient(135deg, #151922, #090b10);
+      padding: 28px;
+    }
+
+    .demo-label {
+      font: 10px 'DM Mono', monospace;
+      letter-spacing: 2px;
+      color: #b7d7ef;
+    }
+
+    .animation-area h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 500;
+      margin: 14px 0 8px;
+    }
+
+    .demo-description {
+      color: #aeb7c5;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0 0 22px;
+    }
+
+    .simulation-map {
+      border: 1px solid #333843;
+      background: #0b1829;
+      overflow: hidden;
+    }
+
+    .simulation-map svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin: 17px 0 30px;
+      color: #aeb7c5;
+      font-size: 12px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 7px;
+      border-radius: 50%;
+    }
+
+    .customer-dot {
+      background: #65c5ff;
+    }
+
+    .centre-dot {
+      background: #f2b65b;
+    }
+
+    .legend-line {
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      margin-right: 7px;
+      background: #45aaff;
+      vertical-align: middle;
+    }
+
+    .demo-controls {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding: 4px 0 22px;
+    }
+
+    .demo-controls label {
+      color: #d4dce6;
+      font: 12px 'DM Mono', monospace;
+      letter-spacing: 1px;
+    }
+
+    .demo-controls input {
+      flex: 1;
+      min-width: 100px;
+      accent-color: #b7d7ef;
+      cursor: pointer;
+    }
+
+    .demo-controls button {
+      background: transparent;
+      color: #b7d7ef;
+      border: 1px solid #b7d7ef;
+      padding: 14px 20px;
+      font: 11px 'DM Mono', monospace;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background .25s, color .25s;
+    }
+
+    .demo-controls button:hover {
+      background: #b7d7ef;
+      color: #090b10;
+    }
+
+    .cost-panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cost-card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid #333843;
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .cost-label {
+      display: block;
+      color: #aeb7c5;
+      font: 11px 'DM Mono', monospace;
+      letter-spacing: 1.2px;
+      margin-bottom: 15px;
+    }
+
+    .cost-value {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(22px, 3vw, 34px);
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    .travel-color {
+      color: #79d6a8;
+    }
+
+    .centre-color {
+      color: #f2b65b;
+    }
+
+    .cost-description {
+      color: #aeb7c5;
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 12px 0 0;
+    }
+
+    .demo-note {
+      color: #8f99a8;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 40px;
+      color: #b7d7ef;
+      font: 11px 'DM Mono', monospace;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .project-detail #global-header .nav a[href="projects.html"] {
+      color: #b7d7ef;
+      text-decoration: underline;
+      text-underline-offset: 8px;
+      text-decoration-thickness: 2px;
+    }
+
+    .assignment-line {
+      stroke: #45aaff;
+      stroke-width: 2;
+      opacity: .85;
+      fill: none;
+      animation: drawAssignment .8s ease-out forwards;
+    }
+
+    @keyframes drawAssignment {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .animation-area {
+        padding: 16px;
+      }
+
+      .cost-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-controls button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .assignment-line {
+        animation-duration: .01ms;
+      }
+    }
+  </style>
+</head>
+
+<body class="inner-page project-detail">
+
+  <!-- SHARED NAVIGATION -->
+  <header id="global-header" class="site-header">
+
+    <a class="brand" href="index.html"
+       aria-label="Asraj Sardar — Home">
+      ASRAJ<sup>®</sup>
+    </a>
+
+    <button type="button"
+      class="nav-toggle"
+      aria-controls="global-nav"
+      aria-expanded="false"
+      aria-label="Open navigation">☰</button>
+
+    <nav id="global-nav"
+         class="nav"
+         aria-label="Main navigation">
+
+      <a href="projects.html">PROJECTS</a>
+      <a href="coursework.html">COURSEWORK</a>
+      <a href="experience.html">WORK EXPERIENCE</a>
+      <a href="certifications.html">CERTIFICATIONS</a>
+      <a href="ai.html">AI</a>
+      <a href="skills.html">SKILLS &amp; SOFTWARE</a>
+      <a href="index.html#about">ABOUT</a>
+      <a class="contact-btn" href="index.html#contact">
+        CONTACT ↗
+      </a>
+
+    </nav>
+  </header>
+
+  <main class="project-main">
+
+    <div class="project-label">
+      PROJECT 02 / OPERATIONS RESEARCH
+    </div>
+
+    <h1>P-Median Optimization.</h1>
+
+    <p class="project-intro">
+      Where should we place a limited number of service
+      centres so people can reach their nearest centre
+      with less travel?
+    </p>
+
+    <section class="animation-area">
+
+      <span class="demo-label">
+        INTERACTIVE SIMULATION
+      </span>
+
+      <h2>Find the Best Service Centre Locations</h2>
+
+      <p class="demo-description">
+        Choose how many service centres to open.
+        Watch how the model finds better locations
+        and connects people to their nearest centre.
+      </p>
+
+      <!-- SAMPLE CITY MAP -->
+      <div class="simulation-map">
+
+        <svg id="pmedian-map"
+             viewBox="0 0 800 360"
+             role="img"
+             aria-label="Service centre optimization animation">
+
+          <defs>
+            <pattern id="city-grid"
+                     width="40"
+                     height="40"
+                     patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40"
+                    fill="none"
+                    stroke="#23405d"
+                    stroke-width=".7"/>
+            </pattern>
+          </defs>
+
+          <rect width="800"
+                height="360"
+                fill="#0b1829"/>
+
+          <rect width="800"
+                height="360"
+                fill="url(#city-grid)"/>
+
+          <g id="candidate-layer"></g>
+          <g id="assignment-layer"></g>
+          <g id="customer-layer"></g>
+          <g id="centre-layer"></g>
+
+        </svg>
+
+      </div>
+
+      <div class="map-legend">
+
+        <span>
+          <i class="legend-dot customer-dot"></i>
+          Customers
+        </span>
+
+        <span>
+          <i class="legend-dot centre-dot"></i>
+          Service Centres
+        </span>
+
+        <span>
+          <i class="legend-line"></i>
+          Connections
+        </span>
+
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="demo-controls">
+
+        <label for="centre-count">
+          SERVICE CENTRES:
+          <strong id="centre-value">3</strong>
+        </label>
+
+        <input id="centre-count"
+               type="range"
+               min="1"
+               max="5"
+               step="1"
+               value="3">
+
+        <button id="run-pmedian" type="button">
+          RUN OPTIMIZATION ↗
+        </button>
+
+      </div>
+
+      <!-- RELATIVE COSTS -->
+      <div class="cost-panel">
+
+        <div class="cost-card">
+
+          <span class="cost-label">
+            TRAVEL COST
+          </span>
+
+          <div class="travel-color cost-value"
+               id="travel-cost">
+            $$$
+          </div>
+
+          <p class="cost-description">
+            Better centre locations mean less travel
+            for customers.
+          </p>
+
+        </div>
+
+        <div class="cost-card">
+
+          <span class="cost-label">
+            SERVICE CENTRE COST
+          </span>
+
+          <div class="centre-color cost-value"
+               id="centre-cost">
+            $$$
+          </div>
+
+          <p class="cost-description">
+            Opening more centres increases
+            operating costs.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="demo-note" id="pmedian-result">
+        Dollar symbols show relative cost levels,
+        not actual prices. This is an illustrative
+        city layout.
+      </p>
+
+    </section>
+
+    <a class="back-link" href="projects.html">
+      ← BACK TO ALL PROJECTS
+    </a>
+
+  </main>
+
+  <script>
+  (function () {
+    const ns = "http://www.w3.org/2000/svg";
+
+    const customers = [
+      [70,80], [130,130], [210,65], [280,140],
+      [85,245], [175,270], [255,290], [330,75],
+      [380,175], [350,275], [445,255], [470,65],
+      [535,135], [565,270], [620,85], [690,165],
+      [745,75], [755,270], [685,290], [435,115]
+    ];
+
+    const candidates = [
+      [130,175],
+      [275,185],
+      [440,120],
+      [560,210],
+      [690,180],
+      [370,285],
+      [625,75]
+    ];
+
+    const candidatesLayer =
+      document.getElementById("candidate-layer");
+
+    const assignmentsLayer =
+      document.getElementById("assignment-layer");
+
+    const customersLayer =
+      document.getElementById("customer-layer");
+
+    const centresLayer =
+      document.getElementById("centre-layer");
+
+    const slider =
+      document.getElementById("centre-count");
+
+    const centreValue =
+      document.getElementById("centre-value");
+
+    const travelCost =
+      document.getElementById("travel-cost");
+
+    const centreCost =
+      document.getElementById("centre-cost");
+
+    const result =
+      document.getElementById("pmedian-result");
+
+    function makeSVG(tag, attributes, parent) {
+      const element =
+        document.createElementNS(ns, tag);
+
+      Object.entries(attributes).forEach(([key, val]) => {
+        element.setAttribute(key, val);
+      });
+
+      parent.appendChild(element);
+
+      return element;
+    }
+
+    function distance(a, b) {
+      return Math.hypot(
+        a[0] - b[0],
+        a[1] - b[1]
+      );
+    }
+
+    // Draw customer locations
+    customers.forEach(point => {
+      makeSVG("circle", {
+        cx: point[0],
+        cy: point[1],
+        r: 5,
+        fill: "#b7d7ef",
+        stroke: "#45aaff",
+        "stroke-width": 2
+      }, customersLayer);
+    });
+
+    // Draw potential centre sites
+    candidates.forEach(point => {
+      makeSVG("circle", {
+        cx: point[0],
+        cy: point[1],
+        r: 10,
+        fill: "none",
+        stroke: "#47617d",
+        "stroke-width": 1.5,
+        "stroke-dasharray": "3 4"
+      }, candidatesLayer);
+    });
+
+    // Find the best combination of p sites
+    function optimize(p) {
+      let best = null;
+
+      function search(start, chosen) {
+
+        if (chosen.length === p) {
+
+          let totalDistance = 0;
+
+          const assignments = customers.map(customer => {
+
+            let nearest = chosen[0];
+            let smallest = Infinity;
+
+            chosen.forEach(site => {
+              const d = distance(customer, site);
+
+              if (d < smallest) {
+                smallest = d;
+                nearest = site;
+              }
+            });
+
+            totalDistance += smallest;
+
+            return {
+              customer: customer,
+              centre: nearest
+            };
+          });
+
+          if (!best || totalDistance < best.total) {
+            best = {
+              total: totalDistance,
+              centres: [...chosen],
+              assignments: assignments
+            };
+          }
+
+          return;
+        }
+
+        for (let i = start; i < candidates.length; i++) {
+          search(i + 1, [...chosen, candidates[i]]);
+        }
+      }
+
+      search(0, []);
+
+      return best;
+    }
+
+    const maxTravel = optimize(1).total;
+    const minTravel = optimize(5).total;
+
+    function relativeTravelSymbols(total) {
+      const range = Math.max(
+        1,
+        maxTravel - minTravel
+      );
+
+      const ratio =
+        (total - minTravel) / range;
+
+      const level = Math.max(
+        1,
+        Math.min(5, Math.round(1 + ratio * 4))
+      );
+
+      return "$".repeat(level);
+    }
+
+    function runOptimization() {
+      const p = Number(slider.value);
+
+      centreValue.textContent = p;
+
+      assignmentsLayer.replaceChildren();
+      centresLayer.replaceChildren();
+
+      const solution = optimize(p);
+
+      // Animate customer assignments
+      solution.assignments.forEach((item, index) => {
+
+        const length = distance(
+          item.centre,
+          item.customer
+        );
+
+        const line = makeSVG("line", {
+          x1: item.centre[0],
+          y1: item.centre[1],
+          x2: item.customer[0],
+          y2: item.customer[1],
+          class: "assignment-line"
+        }, assignmentsLayer);
+
+        line.style.strokeDasharray = length;
+        line.style.strokeDashoffset = length;
+        line.style.animationDelay =
+          (index * 55) + "ms";
+      });
+
+      // Display selected centres
+      solution.centres.forEach((point, index) => {
+
+        makeSVG("circle", {
+          cx: point[0],
+          cy: point[1],
+          r: 17,
+          fill: "#f2b65b",
+          opacity: .14
+        }, centresLayer);
+
+        makeSVG("circle", {
+          cx: point[0],
+          cy: point[1],
+          r: 9,
+          fill: "#f2b65b",
+          stroke: "#ffe4ad",
+          "stroke-width": 2
+        }, centresLayer);
+
+        const label = makeSVG("text", {
+          x: point[0] + 14,
+          y: point[1] - 12,
+          fill: "#f2b65b",
+          "font-size": 12,
+          "font-family": "DM Mono, monospace"
+        }, centresLayer);
+
+        label.textContent = "C" + (index + 1);
+      });
+
+      travelCost.textContent =
+        relativeTravelSymbols(solution.total);
+
+      centreCost.textContent =
+        "$".repeat(p);
+
+      result.textContent =
+        "Selected " + p +
+        " service centre" + (p === 1 ? "" : "s") +
+        ". Each customer is connected to the nearest selected centre. " +
+        "Sample locations and relative cost levels only.";
+    }
+
+    slider.addEventListener("input", () => {
+      centreValue.textContent = slider.value;
+    });
+
+    document.getElementById("run-pmedian")
+      .addEventListener("click", runOptimization);
+
+    runOptimization();
+  })();
+  </script>
+
+  <script src="navigation.js" defer></script>
+</body>
+</html>
