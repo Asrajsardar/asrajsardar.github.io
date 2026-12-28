@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     .project-main {
       max-width: 1100px;
@@ -107,10 +108,7 @@
   <p>Choose how many warehouses you want.
      Watch how customers get connected.</p>
 
-  <svg id="warehouse-map" viewBox="0 0 800 320"
-    style="width:100%;background:#0b1829;margin:20px 0;
-           border:1px solid #333843;">
-  </svg>
+<div id="warehouse-map" style="width:100%;height:420px;margin:20px 0;border:1px solid #333843;"></div>
 
   <div style="display:flex;gap:18px;align-items:center;
               flex-wrap:wrap;">
@@ -137,111 +135,195 @@
 
 <script>
 (function () {
-  const svg = document.getElementById("warehouse-map");
-  const slider = document.getElementById("warehouse-count");
-  const value = document.getElementById("warehouse-value");
-  const result = document.getElementById("warehouse-result");
-  const ns = "http://www.w3.org/2000/svg";
+  const map = L.map("warehouse-map", {
+    scrollWheelZoom: false
+  });
+
+  L.tileLayer(
+    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      maxZoom: 18
+    }
+  ).addTo(map);
+
+  map.fitBounds([[42, -132], [57, -52]], {
+    padding: [15, 15]
+  });
 
   const customers = [
-    [60,70],[120,180],[170,90],[210,270],
-    [280,55],[330,175],[370,280],[430,85],
-    [485,200],[530,65],[590,270],[640,120],
-    [710,75],[740,245],[75,265],[670,290]
+    ["Victoria", 48.43, -123.37],
+    ["Vancouver", 49.28, -123.12],
+    ["Kelowna", 49.89, -119.50],
+    ["Calgary", 51.04, -114.07],
+    ["Edmonton", 53.55, -113.49],
+    ["Regina", 50.45, -104.62],
+    ["Winnipeg", 49.90, -97.14],
+    ["Thunder Bay", 48.38, -89.25],
+    ["Toronto", 43.65, -79.38],
+    ["Ottawa", 45.42, -75.70],
+    ["Montreal", 45.50, -73.57],
+    ["Quebec City", 46.81, -71.21],
+    ["Moncton", 46.09, -64.78],
+    ["Halifax", 44.65, -63.58],
+    ["St. John's", 47.56, -52.71]
   ];
 
   const sites = [
-    [120,145],[280,150],[430,165],
-    [570,185],[690,155]
+    ["Vancouver", 49.28, -123.12],
+    ["Calgary", 51.04, -114.07],
+    ["Winnipeg", 49.90, -97.14],
+    ["Toronto", 43.65, -79.38],
+    ["Montreal", 45.50, -73.57],
+    ["Halifax", 44.65, -63.58]
   ];
 
-  function distance(a,b) {
-    return Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const routes = L.layerGroup().addTo(map);
+  const warehouses = L.layerGroup().addTo(map);
+
+  const slider = document.getElementById("warehouse-count");
+  const value = document.getElementById("warehouse-value");
+  const result = document.getElementById("warehouse-result");
+
+  let timers = [];
+
+  function distance(a, b) {
+    const r = Math.PI / 180;
+    const dLat = (b[1] - a[1]) * r;
+    const dLon = (b[2] - a[2]) * r;
+
+    const x =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(a[1] * r) *
+      Math.cos(b[1] * r) *
+      Math.sin(dLon / 2) ** 2;
+
+    return 6371 * 2 * Math.atan2(
+      Math.sqrt(x),
+      Math.sqrt(1 - x)
+    );
   }
 
-  function add(tag,attributes) {
-    const el = document.createElementNS(ns,tag);
-    for(const key in attributes) {
-      el.setAttribute(key,attributes[key]);
+  customers.forEach(c => {
+    L.circleMarker([c[1], c[2]], {
+      radius: 5,
+      color: "#b7d7ef",
+      fillColor: "#65c5ff",
+      fillOpacity: 1,
+      weight: 2
+    }).bindTooltip(c[0]).addTo(map);
+  });
+
+  function optimize(p) {
+    let best = null;
+
+    function search(start, chosen) {
+      if (chosen.length === p) {
+        const assignments = customers.map(c => {
+          let nearest = chosen[0];
+
+          chosen.forEach(s => {
+            if (distance(c, s) < distance(c, nearest)) {
+              nearest = s;
+            }
+          });
+
+          return [c, nearest];
+        });
+
+        const total = assignments.reduce(
+          (sum, pair) => sum + distance(pair[0], pair[1]),
+          0
+        );
+
+        if (!best || total < best.total) {
+          best = {
+            total,
+            selected: [...chosen],
+            assignments
+          };
+        }
+        return;
+      }
+
+      for (let i = start; i < sites.length; i++) {
+        search(i + 1, [...chosen, sites[i]]);
+      }
     }
-    svg.appendChild(el);
-    return el;
+
+    search(0, []);
+    return best;
   }
 
   function run() {
     const p = Number(slider.value);
     value.textContent = p;
 
-    let bestScore = Infinity;
-    let bestSites = [];
+    timers.forEach(clearTimeout);
+    timers = [];
 
-    function search(start,chosen) {
-      if(chosen.length === p) {
-        const score = customers.reduce((total,customer) => {
-          return total + Math.min(
-            ...chosen.map(site => distance(customer,site))
+    routes.clearLayers();
+    warehouses.clearLayers();
+
+    const solution = optimize(p);
+
+    solution.selected.forEach(s => {
+      L.circleMarker([s[1], s[2]], {
+        radius: 11,
+        color: "#ffe1a5",
+        fillColor: "#f2b65b",
+        fillOpacity: 1,
+        weight: 3
+      }).bindTooltip(
+        "Warehouse: " + s[0]
+      ).addTo(warehouses);
+    });
+
+    solution.assignments.forEach((pair, i) => {
+      const [customer, warehouse] = pair;
+
+      const timer = setTimeout(() => {
+        const line = L.polyline([
+          [warehouse[1], warehouse[2]],
+          [customer[1], customer[2]]
+        ], {
+          color: "#45aaff",
+          weight: 2,
+          opacity: 0.75
+        }).addTo(routes);
+
+        const path = line.getElement();
+
+        if (path) {
+          path.animate(
+            [{ opacity: 0 }, { opacity: 0.75 }],
+            { duration: 500, fill: "forwards" }
           );
-        },0);
-
-        if(score < bestScore) {
-          bestScore = score;
-          bestSites = [...chosen];
         }
-        return;
-      }
+      }, i * 85);
 
-      for(let i=start;i<sites.length;i++) {
-        search(i+1,[...chosen,sites[i]]);
-      }
-    }
-
-    search(0,[]);
-    svg.replaceChildren();
-
-    customers.forEach((customer,index) => {
-      const nearest = bestSites.reduce((a,b) =>
-        distance(customer,a)<distance(customer,b)?a:b
-      );
-
-      const line = add("line",{
-        x1:nearest[0],y1:nearest[1],
-        x2:customer[0],y2:customer[1],
-        stroke:"#45aaff","stroke-width":2
-      });
-
-      const length = distance(nearest,customer);
-      line.style.strokeDasharray = length;
-      line.style.strokeDashoffset = length;
-      line.animate(
-        [{strokeDashoffset:length},{strokeDashoffset:0}],
-        {duration:800,delay:index*70,fill:"forwards"}
-      );
-
-      add("circle",{
-        cx:customer[0],cy:customer[1],
-        r:5,fill:"#b7d7ef"
-      });
+      timers.push(timer);
     });
 
-    bestSites.forEach(site => {
-      add("rect",{
-        x:site[0]-9,y:site[1]-9,
-        width:18,height:18,rx:2,
-        fill:"#f2b65b"
-      });
-    });
+    // Relative cost indicators, not actual prices
+    const delivery = "$".repeat(6 - p);
+    const facility = "$".repeat(p);
 
-    result.textContent =
-      "Distance score: " + Math.round(bestScore) +
-      " | Selected warehouses: " + p;
+    result.innerHTML =
+      '<span style="color:#aeb7c5">DELIVERY COST</span> ' +
+      '<strong style="color:#79d6a8">' + delivery + ' ↓</strong>' +
+      '&nbsp;&nbsp;&nbsp; ' +
+      '<span style="color:#aeb7c5">WAREHOUSE COST</span> ' +
+      '<strong style="color:#f2b65b">' + facility + ' ↑</strong>' +
+      '<br><small>Illustrative cost levels, not actual prices.</small>';
   }
 
-  slider.addEventListener("input",() => {
+  slider.addEventListener("input", () => {
     value.textContent = slider.value;
   });
 
   document.getElementById("warehouse-run")
-    .addEventListener("click",run);
+    .addEventListener("click", run);
 
   run();
 })();
