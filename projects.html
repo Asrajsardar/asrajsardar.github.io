@@ -31,10 +31,99 @@
 <main class="projects-main">
   <div class="label">01 / PORTFOLIO</div>
   <h1>Projects.</h1>
-  <div class="placeholder">
-    <h2>Projects will appear here.</h2>
-    <p>Interactive project experiences coming soon.</p>
-  </div>
+ <div id="project-list">Loading projects...</div>
+
+<style>
+  .project-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 30px 5px;
+    border-top: 1px solid #333843;
+    color: inherit;
+    text-decoration: none;
+    transition: padding-left .3s ease, color .3s ease;
+  }
+
+  .project-row:last-child {
+    border-bottom: 1px solid #333843;
+  }
+
+  .project-row:hover {
+    padding-left: 15px;
+    color: #b7d7ef;
+  }
+
+  .project-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: #b7d7ef;
+  }
+
+  .project-info {
+    flex: 1;
+  }
+
+  .project-info h2 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 500;
+  }
+
+  .project-info p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #9299a5;
+  }
+
+  .project-arrow {
+    font-size: 24px;
+  }
+</style>
+
+<script>
+  fetch("projects.json")
+    .then(response => {
+      if (!response.ok) throw new Error("Projects not found");
+      return response.json();
+    })
+    .then(projects => {
+      const list = document.getElementById("project-list");
+      list.textContent = "";
+
+      projects.forEach(project => {
+        const link = document.createElement("a");
+        link.className = "project-row";
+        link.href = project.url;
+
+        const number = document.createElement("span");
+        number.className = "project-number";
+        number.textContent = project.id;
+
+        const info = document.createElement("div");
+        info.className = "project-info";
+
+        const title = document.createElement("h2");
+        title.textContent = project.title;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const arrow = document.createElement("span");
+        arrow.className = "project-arrow";
+        arrow.textContent = "↗";
+
+        info.append(title, description);
+        link.append(number, info, arrow);
+        list.appendChild(link);
+      });
+    })
+    .catch(() => {
+      document.getElementById("project-list").textContent =
+        "Unable to load projects.";
+    });
+</script>
 </main>
 <script src="navigation.js" defer></script>
 </body></html>
