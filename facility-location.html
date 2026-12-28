@@ -9,8 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <style>
   /* Project-only styles. Shared site header remains owned by styles.css. */
   .project-main{max-width:1100px;margin:0 auto;padding:95px 6% 100px}
@@ -21,20 +19,12 @@
   .demo{margin-top:50px;padding:28px;border:1px solid #333843;background:linear-gradient(140deg,#151922,#090b10)}
   .demo h2{font-size:clamp(22px,3vw,29px);font-weight:500;margin:14px 0 8px;letter-spacing:-.025em;color:#f2f3f4}
   .demo-intro{margin:0 0 21px;color:#aeb7c5;font-size:13px;line-height:1.7}
-  .viewbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-  .viewbar button{border:1px solid #343d4a;background:transparent;color:#aab6c7;padding:11px 15px;cursor:pointer;font:11px 'DM Mono',monospace;letter-spacing:1px;transition:background .2s,color .2s}
-  .viewbar button[aria-pressed="true"]{color:#d8eafa;border-color:#87bfe7;background:#1a2a3b}
-  .visual{height:460px;position:relative;border:1px solid #333843;background:radial-gradient(ellipse at 50% 50%,#142538,#091522 80%);overflow:hidden}
-  .visual[hidden]{display:none}
-  #canada-map{width:100%;height:100%;background:#0d1826}
-  #canada-map .leaflet-tile-pane{filter:grayscale(1) invert(1) hue-rotate(180deg) brightness(.83) contrast(1.15)}
-  #canada-map .leaflet-control-attribution{background:rgba(8,13,20,.86);color:#c0c5ce;font-size:9px}
-  #canada-map .leaflet-control-attribution a{color:#a9d5f5}
-  #canada-map .leaflet-control-zoom a{background:#151922;color:#e5edf5;border-color:#333843}
-  #three-network{width:100%;height:100%;touch-action:pan-y;cursor:grab}
-  #three-network:active{cursor:grabbing}
-  #three-network canvas{display:block;width:100%;height:100%}
+  .visual{height:470px;position:relative;border:1px solid #333843;background:#0d1826;overflow:hidden}
+  #three-map{height:100%;width:100%;touch-action:pan-y;cursor:grab}
+  #three-map:active{cursor:grabbing}
+  #three-map canvas{display:block;height:100%;width:100%}
   .view-caption{pointer-events:none;position:absolute;bottom:14px;left:15px;z-index:5;background:rgba(5,12,22,.84);border:1px solid #27405c;padding:9px 12px;color:#a9c2db;font:10px 'DM Mono',monospace;letter-spacing:.5px}
+  .map-status{position:absolute;top:12px;left:14px;font:10px 'DM Mono',monospace;color:#b7d7ef;pointer-events:none;z-index:2}
   .legend{display:flex;gap:20px;flex-wrap:wrap;margin:17px 0 25px;color:#aeb7c5;font-size:12px}
   .legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
   .legend-dot.people{background:#65c5ff}.legend-dot.site{background:#f2b65b}
@@ -53,8 +43,8 @@
   .demo-foot{font-size:11px;color:#8798ac;line-height:1.7;margin-top:18px}
   .back-link{display:inline-block;margin-top:40px;color:#b7d7ef;font:11px 'DM Mono',monospace;letter-spacing:1px;text-decoration:none}
   .project-detail #global-header .nav a[href="projects.html"]{color:#b7d7ef;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
-  @media(max-width:650px){.demo{padding:16px}.visual{height:360px}.cost-grid{grid-template-columns:1fr}.controls button{width:100%}.view-caption{font-size:9px;bottom:8px;left:8px}}
-  @media(prefers-reduced-motion:reduce){.viewbar button,.controls button{transition:none}}
+  @media(max-width:650px){.demo{padding:16px}.visual{height:345px}.cost-grid{grid-template-columns:1fr}.controls button{width:100%}.view-caption{font-size:9px;bottom:8px;left:8px}}
+  @media(prefers-reduced-motion:reduce){.controls button{transition:none}}
 </style>
 </head>
 <body class="inner-page project-detail">
@@ -79,18 +69,11 @@
   <section class="demo" aria-label="Facility location interactive simulation">
     <span class="demo-label">INTERACTIVE SIMULATION</span>
     <h2>Find the Best Warehouse Locations</h2>
-    <p class="demo-intro">Choose the number of warehouses. Explore the Canada map or watch the network in 3D.</p>
-    <div class="viewbar" aria-label="Visualization mode">
-      <button id="view-3d" aria-pressed="true" type="button">3D NETWORK</button>
-      <button id="view-map" aria-pressed="false" type="button">CANADA MAP</button>
-    </div>
-    <div class="visual" id="three-panel">
-      <div id="three-network" role="img" aria-label="Animated three-dimensional warehouse and customer network"></div>
-      <span class="view-caption" id="three-hint">DRAG TO ROTATE · WATCH THE ROUTES</span>
-    </div>
-    <div class="visual" id="map-panel" hidden>
-      <div id="canada-map" role="region" aria-label="Canada warehouse and customer map"></div>
-      <span class="view-caption">ACTUAL CITY LOCATIONS · SAMPLE DEMAND</span>
+    <p class="demo-intro">Choose the number of warehouses, then run the simulation on one interactive 3D map of Canada.</p>
+    <div class="visual" id="map-panel">
+      <div id="three-map" role="img" aria-label="Single interactive 3D map of Canada with warehouses, customer cities, and animated delivery routes"></div>
+      <span class="view-caption">DRAG TO ROTATE · CTRL + SCROLL TO ZOOM · CANADA</span>
+      <div id="map-status" class="map-status" aria-live="polite"></div>
     </div>
     <div class="legend">
       <span><i class="legend-dot people"></i>Customers</span>
@@ -106,7 +89,7 @@
       <div class="cost"><span class="cost-label">DELIVERY COST</span><strong class="cost-number travel" id="delivery-cost">$$$</strong><p class="cost-description">Shorter connections generally mean lower delivery costs.</p></div>
       <div class="cost"><span class="cost-label">WAREHOUSE COST</span><strong class="cost-number fixed" id="facility-cost">$$$</strong><p class="cost-description">Opening more warehouses increases operating costs.</p></div>
     </div>
-    <p class="demo-foot" id="demo-note">Example model using Canadian cities and straight-line distances. Cost symbols show relative levels—not actual prices or business results.</p>
+    <p class="demo-foot" id="demo-note">Sample Canadian cities, demand and straight-line distances. Cost symbols are illustrative, not actual prices. Map data: © OpenStreetMap contributors.</p>
   </section>
   <a class="back-link" href="projects.html">← BACK TO ALL PROJECTS</a>
 </main>
@@ -114,6 +97,7 @@
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js';
 
+// Demo data: city coordinates are real; demand and cost levels are illustrative.
 const customers = [
   ['Victoria',48.43,-123.37],['Vancouver',49.28,-123.12],['Kelowna',49.89,-119.50],
   ['Calgary',51.04,-114.07],['Edmonton',53.55,-113.49],['Regina',50.45,-104.62],
@@ -125,180 +109,228 @@ const candidates = [
   ['Vancouver',49.28,-123.12],['Calgary',51.04,-114.07],['Winnipeg',49.90,-97.14],
   ['Toronto',43.65,-79.38],['Montreal',45.50,-73.57],['Halifax',44.65,-63.58]
 ];
-const countSlider=document.getElementById('warehouse-count');
+const slider=document.getElementById('warehouse-count');
 const number=document.getElementById('warehouse-value');
 const deliveryCost=document.getElementById('delivery-cost');
 const warehouseCost=document.getElementById('facility-cost');
-const panel3d=document.getElementById('three-panel');
-const panelMap=document.getElementById('map-panel');
-const mapButton=document.getElementById('view-map');
-const button3d=document.getElementById('view-3d');
-const runButton=document.getElementById('warehouse-run');
+const host=document.getElementById('three-map');
 const note=document.getElementById('demo-note');
-let map, mapSites, mapRoutes, runTimers=[], solution, previousP=null;
+const status=document.getElementById('map-status');
 
 function km(a,b){
   const rad=Math.PI/180, dLat=(b[1]-a[1])*rad, dLon=(b[2]-a[2])*rad;
   const h=Math.sin(dLat/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin(dLon/2)**2;
   return 12742*Math.atan2(Math.sqrt(h),Math.sqrt(Math.max(0,1-h)));
 }
+// Enumerate every combination of p candidate warehouses; assign each city to its nearest.
 function optimize(p){
   let best=null;
-  function check(start,selection){
-    if(selection.length===p){
-      const assignments=customers.map(c=>{
-        let chosen=selection[0];
-        for(const s of selection){if(km(c,s)<km(c,chosen))chosen=s;}
-        return {customer:c,warehouse:chosen};
+  function search(start,selected){
+    if(selected.length===p){
+      const assignments=customers.map(customer=>{
+        let warehouse=selected[0];
+        for(const site of selected){if(km(customer,site)<km(customer,warehouse)) warehouse=site;}
+        return {customer,warehouse};
       });
-      const total=assignments.reduce((sum,x)=>sum+km(x.customer,x.warehouse),0);
-      if(!best||total<best.total)best={selected:[...selection],assignments,total};
+      const total=assignments.reduce((sum,a)=>sum+km(a.customer,a.warehouse),0);
+      if(!best||total<best.total) best={selected:[...selected],assignments,total};
       return;
     }
-    for(let i=start;i<=candidates.length-(p-selection.length);i++)check(i+1,[...selection,candidates[i]]);
+    for(let i=start;i<=candidates.length-(p-selected.length);i++)search(i+1,[...selected,candidates[i]]);
   }
-  check(0,[]);return best;
+  search(0,[]);
+  return best;
 }
 const high=optimize(1).total, low=optimize(4).total;
 function symbols(distance){
-  const n=Math.max(1,Math.min(5,Math.round(1+4*(distance-low)/Math.max(1,high-low))));
-  return '$'.repeat(n);
+  return '$'.repeat(Math.max(1,Math.min(5,Math.round(1+4*(distance-low)/Math.max(1,high-low)))));
 }
 
-// THREE.JS: 3D buildings, glowing demand nodes and moving distribution links.
-const host=document.getElementById('three-network');
+// ONE three.js scene: the geographical map is the floor, and 3D warehouses/routes
+// are precisely anchored to the same Web Mercator projection as its map tiles.
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x0b1829);
-scene.fog=new THREE.FogExp2(0x0b1829,.028);
-const camera=new THREE.PerspectiveCamera(38,1,.1,160);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+scene.background=new THREE.Color(0x091522);
+const camera=new THREE.PerspectiveCamera(42,1,.1,200);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xb5d5ff,0x152334,2.3));
-const sun=new THREE.DirectionalLight(0xffffff,2.6);sun.position.set(8,18,12);scene.add(sun);
-const pointGlow=new THREE.PointLight(0x228aff,22,35);pointGlow.position.set(0,8,0);scene.add(pointGlow);
+scene.add(new THREE.HemisphereLight(0xc9e8ff,0x112239,2.1));
+const sun=new THREE.DirectionalLight(0xffffff,2.5);
+sun.position.set(-9,25,14);scene.add(sun);
 const world=new THREE.Group();scene.add(world);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(42,22),new THREE.MeshStandardMaterial({color:0x10243a,roughness:1,metalness:.04,transparent:true,opacity:.86}));
-ground.rotation.x=-Math.PI/2;ground.position.y=-.12;world.add(ground);
-const grid=new THREE.GridHelper(42,22,0x235079,0x1a304d);grid.position.y=-.08;world.add(grid);
-const base=new THREE.Mesh(new THREE.BoxGeometry(42,.26,22),new THREE.MeshStandardMaterial({color:0x0c1929,roughness:1}));base.position.y=-.31;world.add(base);
-// Small longitude/latitude distribution board; the real geography is in the Canada Map tab.
+const tiles=new THREE.Group();world.add(tiles);
 const customerGroup=new THREE.Group();world.add(customerGroup);
 const warehouseGroup=new THREE.Group();world.add(warehouseGroup);
 const routeGroup=new THREE.Group();world.add(routeGroup);
-const sparkGroup=new THREE.Group();world.add(sparkGroup);
-const customerGeo=new THREE.SphereGeometry(.19,12,8);
-const customerMat=new THREE.MeshStandardMaterial({color:0x83d7ff,emissive:0x168eed,emissiveIntensity:1.7,roughness:.25});
-function xyz(city){return new THREE.Vector3((city[2]+93)*.46,.29,(city[1]-49.5)*-1.1);}
-customers.forEach(c=>{
-  const pos=xyz(c);
-  const halo=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.012,22),new THREE.MeshBasicMaterial({color:0x2169a8,transparent:true,opacity:.18}));
-  halo.position.set(pos.x,.005,pos.z);customerGroup.add(halo);
-  const ball=new THREE.Mesh(customerGeo,customerMat);ball.position.copy(pos);customerGroup.add(ball);
+const moverGroup=new THREE.Group();world.add(moverGroup);
+
+const ZOOM=4, TILE=9, CENTER_X=4, CENTER_Y=5;
+function tilePoint(lat,lon){
+  const clamped=Math.max(-85,Math.min(85,lat));
+  const rad=clamped*Math.PI/180;
+  const x=(lon+180)/360*2**ZOOM;
+  const y=(1-Math.log(Math.tan(rad)+1/Math.cos(rad))/Math.PI)/2*2**ZOOM;
+  return new THREE.Vector3((x-CENTER_X)*TILE,.04,(y-CENTER_Y)*TILE);
+}
+
+// The map is not a separate tab: OSM tiles live on a 3D ground mesh.
+const textureLoader=new THREE.TextureLoader();
+textureLoader.setCrossOrigin('anonymous');
+let loaded=0,failed=0;
+const darkMapVertex=`varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
+const darkMapFragment=`uniform sampler2D mapTexture; varying vec2 vUv;
+void main(){vec3 rgb=texture2D(mapTexture,vUv).rgb;
+  float lum=dot(rgb,vec3(.299,.587,.114));
+  vec3 blue=vec3(.045,.092,.148)+(1.0-lum)*vec3(.39,.49,.56);
+  gl_FragColor=vec4(blue,1.0);
+}`;
+for(let x=2;x<6;x++)for(let y=4;y<6;y++){
+  const material=new THREE.ShaderMaterial({
+    uniforms:{mapTexture:{value:null}},vertexShader:darkMapVertex,fragmentShader:darkMapFragment
+  });
+  const tile=new THREE.Mesh(new THREE.PlaneGeometry(TILE,TILE),material);
+  tile.rotation.x=-Math.PI/2;
+  tile.position.set((x+.5-CENTER_X)*TILE,.005,(y+.5-CENTER_Y)*TILE);
+  tiles.add(tile);
+  const url=`https://tile.openstreetmap.org/${ZOOM}/${x}/${y}.png`;
+  const texture=textureLoader.load(url,()=>{loaded++;status.textContent='';},undefined,()=>{
+    failed++;
+    if(!loaded)status.textContent='Map tiles unavailable · check connection';
+  });
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  material.uniforms.mapTexture.value=texture;
+}
+// Dark edge of the same map slab (not another map).
+const slab=new THREE.Mesh(new THREE.BoxGeometry(TILE*4,.26,TILE*2),
+  new THREE.MeshStandardMaterial({color:0x0b1b2d,metalness:.18,roughness:.82}));
+slab.position.y=-.15;world.add(slab);
+const trim=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(TILE*4,.29,TILE*2)),
+  new THREE.LineBasicMaterial({color:0x2d5274,transparent:true,opacity:.5}));
+trim.position.y=-.15;world.add(trim);
+
+const customerGeometry=new THREE.SphereGeometry(.19,16,12);
+const customerMaterial=new THREE.MeshStandardMaterial({
+  color:0x8adcff,emissive:0x137fc5,emissiveIntensity:1.4,roughness:.3
 });
-function warehouseMesh(pos){
-  const group=new THREE.Group();group.position.copy(pos);group.position.y=0;
-  const footprint=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.025,36),new THREE.MeshBasicMaterial({color:0xffc260,transparent:true,opacity:.15}));footprint.position.y=.01;group.add(footprint);
-  const material=new THREE.MeshStandardMaterial({color:0xdca75c,metalness:.55,roughness:.3,emissive:0x9f5210,emissiveIntensity:.18});
-  const body=new THREE.Mesh(new THREE.BoxGeometry(.9,.65,.75),material);body.position.y=.37;group.add(body);
-  const roof=new THREE.Mesh(new THREE.ConeGeometry(.71,.33,4),new THREE.MeshStandardMaterial({color:0xffd388,metalness:.28,roughness:.4}));
-  roof.rotation.y=Math.PI/4;roof.position.y=.87;group.add(roof);
-  const door=new THREE.Mesh(new THREE.PlaneGeometry(.26,.32),new THREE.MeshBasicMaterial({color:0x193a50}));door.position.set(0,.22,.379);group.add(door);
-  group.userData={pulse:Math.random()*5};warehouseGroup.add(group);
+for(const city of customers){
+  const point=tilePoint(city[1],city[2]);
+  const halo=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.012,24),
+    new THREE.MeshBasicMaterial({color:0x45b9ff,transparent:true,opacity:.38,depthWrite:false}));
+  halo.position.set(point.x,.065,point.z);customerGroup.add(halo);
+  const dot=new THREE.Mesh(customerGeometry,customerMaterial);
+  dot.position.set(point.x,.32,point.z);dot.userData.city=city[0];customerGroup.add(dot);
+}
+
+function makeWarehouse(city){
+  const point=tilePoint(city[1],city[2]);
+  const building=new THREE.Group();
+  building.position.set(point.x,.08,point.z);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.72,.72,.04,32),
+    new THREE.MeshBasicMaterial({color:0xf9bd60,transparent:true,opacity:.32}));
+  base.position.y=.02;building.add(base);
+  const material=new THREE.MeshStandardMaterial({color:0xd9a45e,metalness:.38,roughness:.36,emissive:0x7a470c,emissiveIntensity:.2});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(.84,.78,.7),material);
+  body.position.y=.42;body.userData.city=city[0];building.add(body);
+  const roof=new THREE.Mesh(new THREE.ConeGeometry(.62,.36,4),
+    new THREE.MeshStandardMaterial({color:0xffd18b,metalness:.22,roughness:.44}));
+  roof.rotation.y=Math.PI/4;roof.position.y=.98;roof.userData.city=city[0];building.add(roof);
+  const door=new THREE.Mesh(new THREE.PlaneGeometry(.2,.29),
+    new THREE.MeshBasicMaterial({color:0x173753}));
+  door.position.set(0,.22,.351);building.add(door);
+  building.userData.pulse=Math.random()*5;
+  warehouseGroup.add(building);
+}
+
+function clearGroup(group){
+  group.traverse(object=>{
+    if(object.geometry) object.geometry.dispose();
+    if(object.material){
+      const materials=Array.isArray(object.material)?object.material:[object.material];
+      for(const material of materials)material.dispose();
+    }
+  });
+  group.clear();
 }
 let moving=[];
-function update3D(s){
-  warehouseGroup.clear();routeGroup.clear();sparkGroup.clear();moving=[];
-  s.selected.forEach(site=>warehouseMesh(xyz(site)));
-  s.assignments.forEach((a,i)=>{
-    const start=xyz(a.warehouse).setY(.65), end=xyz(a.customer).setY(.35);
-    const mid=start.clone().lerp(end,.5);mid.y=Math.max(1.0,.7+start.distanceTo(end)*.08);
-    const curve=new THREE.QuadraticBezierCurve3(start,mid,end);
-    const points=curve.getPoints(24);
-    const geometry=new THREE.BufferGeometry().setFromPoints(points);
-    const path=new THREE.Line(geometry,new THREE.LineBasicMaterial({color:0x269ce8,transparent:true,opacity:.55}));
-    routeGroup.add(path);
-    const bead=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),new THREE.MeshBasicMaterial({color:0x9bdfff}));
-    sparkGroup.add(bead);
-    moving.push({bead,curve,offset:i*.071});
+function drawSolution(solution){
+  clearGroup(warehouseGroup);clearGroup(routeGroup);clearGroup(moverGroup);
+  moving=[];
+  solution.selected.forEach(makeWarehouse);
+  solution.assignments.forEach((assignment,i)=>{
+    const a=tilePoint(assignment.warehouse[1],assignment.warehouse[2]);
+    const b=tilePoint(assignment.customer[1],assignment.customer[2]);
+    a.y=.88;b.y=.30;
+    const middle=a.clone().lerp(b,.5);
+    middle.y=Math.max(1.12,.8+a.distanceTo(b)*.13);
+    const curve=new THREE.QuadraticBezierCurve3(a,middle,b);
+    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(34)),
+      new THREE.LineBasicMaterial({color:0x379ff6,transparent:true,opacity:.72}));
+    routeGroup.add(line);
+    const spark=new THREE.Mesh(new THREE.SphereGeometry(.095,10,8),
+      new THREE.MeshBasicMaterial({color:0xbbeaff}));
+    moverGroup.add(spark);
+    moving.push({spark,curve,offset:i*.073});
   });
 }
-const rig={yaw:-.12,pitch:.62,dist:36};
+
+// Drag the single map to rotate. Ctrl+scroll zooms without hijacking page scroll.
+const rig={yaw:-.13,pitch:.83,dist:35};
 let drag=null;
-host.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};host.setPointerCapture(e.pointerId)});
-host.addEventListener('pointermove',e=>{
+host.addEventListener('pointerdown',event=>{
+  drag={x:event.clientX,y:event.clientY};host.setPointerCapture(event.pointerId);
+});
+host.addEventListener('pointermove',event=>{
   if(!drag)return;
-  rig.yaw+=(e.clientX-drag.x)*.006;
-  rig.pitch=Math.min(1.15,Math.max(.24,rig.pitch+(e.clientY-drag.y)*.004));
-  drag={x:e.clientX,y:e.clientY};
+  rig.yaw+=(event.clientX-drag.x)*.006;
+  rig.pitch=Math.min(1.37,Math.max(.35,rig.pitch+(event.clientY-drag.y)*.004));
+  drag={x:event.clientX,y:event.clientY};
 });
 host.addEventListener('pointerup',()=>drag=null);
 host.addEventListener('pointercancel',()=>drag=null);
-host.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();rig.dist=Math.min(48,Math.max(23,rig.dist+Math.sign(e.deltaY)*2));}},{passive:false});
+host.addEventListener('wheel',event=>{
+  if(!event.ctrlKey)return;
+  event.preventDefault();
+  rig.dist=Math.max(25,Math.min(56,rig.dist+Math.sign(event.deltaY)*2));
+},{passive:false});
 function resize(){
-  const rect=host.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return;
-  camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();renderer.setSize(rect.width,rect.height,false);
+  const bounds=host.getBoundingClientRect();
+  if(bounds.width<=0||bounds.height<=0)return;
+  camera.aspect=bounds.width/bounds.height;
+  camera.updateProjectionMatrix();
+  renderer.setSize(bounds.width,bounds.height,false);
 }
-window.addEventListener('resize',resize);
-const observer=new ResizeObserver(resize);observer.observe(host);
-resize();
+new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();
-let running=true;
 function frame(){
-  if(!running)return;
   requestAnimationFrame(frame);
   const t=clock.getElapsedTime();
-  camera.position.set(Math.sin(rig.yaw)*Math.cos(rig.pitch)*rig.dist,Math.sin(rig.pitch)*rig.dist,Math.cos(rig.yaw)*Math.cos(rig.pitch)*rig.dist);
+  camera.position.set(
+    Math.sin(rig.yaw)*Math.cos(rig.pitch)*rig.dist,
+    Math.sin(rig.pitch)*rig.dist,
+    Math.cos(rig.yaw)*Math.cos(rig.pitch)*rig.dist
+  );
   camera.lookAt(0,0,0);
-  moving.forEach(m=>m.bead.position.copy(m.curve.getPoint((t*.21+m.offset)%1)));
-  warehouseGroup.children.forEach(g=>g.scale.setScalar(1+.025*Math.sin(t*2+g.userData.pulse)));
-  if(!panel3d.hidden)renderer.render(scene,camera);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    moving.forEach(m=>m.spark.position.copy(m.curve.getPoint((t*.23+m.offset)%1)));
+    warehouseGroup.children.forEach(g=>g.scale.setScalar(1+.022*Math.sin(t*2.2+g.userData.pulse)));
+  }
+  renderer.render(scene,camera);
 }
 frame();
-
-// 2D Canada map remains available, using public no-key tiles.
-function prepareMap(){
-  if(map||!window.L)return;
-  map=L.map('canada-map',{scrollWheelZoom:false});
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:18
-  }).addTo(map);
-  map.fitBounds([[42,-132],[56,-52]],{padding:[18,18]});
-  mapRoutes=L.layerGroup().addTo(map);mapSites=L.layerGroup().addTo(map);
-  customers.forEach(c=>L.circleMarker([c[1],c[2]],{radius:5,color:'#b7d7ef',fillColor:'#65c5ff',fillOpacity:1,weight:2}).bindTooltip(c[0]).addTo(map));
-  if(solution)updateMap(solution);
-}
-function updateMap(s){
-  if(!map)return;
-  runTimers.forEach(clearTimeout);runTimers=[];
-  mapRoutes.clearLayers();mapSites.clearLayers();
-  s.selected.forEach(c=>L.circleMarker([c[1],c[2]],{radius:10,color:'#ffe1a5',fillColor:'#f2b65b',fillOpacity:1,weight:3}).bindTooltip('Warehouse: '+c[0]).addTo(mapSites));
-  s.assignments.forEach((a,i)=>runTimers.push(setTimeout(()=>{
-    const l=L.polyline([[a.warehouse[1],a.warehouse[2]],[a.customer[1],a.customer[2]]],{color:'#45aaff',opacity:.85,weight:2,interactive:false}).addTo(mapRoutes);
-    const el=l.getElement();if(el){el.animate([{opacity:0},{opacity:.85}],{duration:400,fill:'forwards'});}
-  },i*65)));
-}
-function changeMode(mode){
-  const show3d=mode==='3d';
-  panel3d.hidden=!show3d;panelMap.hidden=show3d;
-  button3d.setAttribute('aria-pressed',String(show3d));mapButton.setAttribute('aria-pressed',String(!show3d));
-  if(show3d)resize();else{prepareMap();setTimeout(()=>map?.invalidateSize(),70)}
-}
-button3d.addEventListener('click',()=>changeMode('3d'));
-mapButton.addEventListener('click',()=>changeMode('map'));
-countSlider.addEventListener('input',()=>number.textContent=countSlider.value);
+slider.addEventListener('input',()=>{number.textContent=slider.value;});
 function run(){
-  const p=Number(countSlider.value);number.textContent=p;
-  solution=optimize(p);update3D(solution);updateMap(solution);
-  deliveryCost.textContent=symbols(solution.total);
+  const p=Number(slider.value);
+  number.textContent=p;
+  const result=optimize(p);
+  drawSolution(result);
+  deliveryCost.textContent=symbols(result.total);
   warehouseCost.textContent='$'.repeat(p+1);
-  note.textContent='Sample Canadian city locations and straight-line distances. $ symbols are illustrative cost levels, not actual prices or verified business results.';
-  previousP=p;
+  note.textContent='Sample city demand and straight-line distances. Relative $ symbols are illustrative, not actual prices or verified business results. © OpenStreetMap contributors.';
 }
-runButton.addEventListener('click',run);
+document.getElementById('warehouse-run').addEventListener('click',run);
 run();
-window.addEventListener('pagehide',()=>{running=false;observer.disconnect();renderer.dispose()},{once:true});
 </script>
 </body>
 </html>
