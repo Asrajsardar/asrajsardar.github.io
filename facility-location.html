@@ -3,14 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Facility Location Optimization | Asraj Sardar</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
   <style>
     .project-main {
       max-width: 1100px;
@@ -19,8 +26,8 @@
     }
 
     .project-label {
-      color: var(--accent);
-      font: 12px var(--mono);
+      color: #b7d7ef;
+      font: 12px 'DM Mono', monospace;
       letter-spacing: 3px;
     }
 
@@ -33,7 +40,7 @@
     }
 
     .project-intro {
-      color: var(--muted);
+      color: #aeb7c5;
       font-size: 16px;
       line-height: 1.8;
       max-width: 680px;
@@ -41,38 +48,256 @@
 
     .animation-area {
       margin-top: 55px;
-      min-height: 390px;
-      border: 1px solid var(--line);
+      border: 1px solid #333843;
       background: linear-gradient(135deg, #151922, #090b10);
+      padding: 28px;
+      text-align: left;
+    }
+
+    .demo-label {
+      color: #b7d7ef;
+      font: 10px 'DM Mono', monospace;
+      letter-spacing: 2px;
+    }
+
+    .animation-area h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 500;
+      margin: 14px 0 8px;
+    }
+
+    .demo-description {
+      color: #aeb7c5;
+      line-height: 1.7;
+      font-size: 14px;
+      margin: 0 0 22px;
+    }
+
+    /* CANADA MAP */
+    #warehouse-map {
+      width: 100%;
+      height: 440px;
+      background: #101b2a;
+      border: 1px solid #333843;
+      z-index: 0;
+    }
+
+    /* Dark appearance for the key-free map */
+    #warehouse-map .leaflet-tile-pane {
+      filter: grayscale(1) invert(1)
+        hue-rotate(180deg) brightness(.83) contrast(1.12);
+    }
+
+    #warehouse-map .leaflet-container {
+      background: #101b2a;
+    }
+
+    #warehouse-map .leaflet-control-attribution {
+      background: rgba(10, 15, 22, .85);
+      color: #d1d7df;
+      font-size: 9px;
+    }
+
+    #warehouse-map .leaflet-control-attribution a {
+      color: #a9d5f5;
+    }
+
+    #warehouse-map .leaflet-control-zoom a {
+      background: #151922;
+      color: #e3edf7;
+      border-color: #333843;
+    }
+
+    /* MAP LEGEND */
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin: 17px 0 30px;
+      color: #aeb7c5;
+      font-size: 12px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 7px;
+    }
+
+    .customer-dot {
+      background: #65c5ff;
+    }
+
+    .warehouse-dot {
+      background: #f2b65b;
+    }
+
+    .route-line {
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      background: #45aaff;
+      vertical-align: middle;
+      margin-right: 7px;
+    }
+
+    /* CONTROLS */
+    .facility-controls {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding: 4px 0 22px;
+    }
+
+    .facility-controls label {
+      font: 12px 'DM Mono', monospace;
+      letter-spacing: 1px;
+      color: #d4dce6;
+    }
+
+    .facility-controls input {
+      flex: 1;
+      min-width: 100px;
+      accent-color: #b7d7ef;
+      cursor: pointer;
+    }
+
+    .facility-controls button {
+      background: transparent;
+      color: #b7d7ef;
+      border: 1px solid #b7d7ef;
+      padding: 14px 20px;
+      font: 11px 'DM Mono', monospace;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background .25s, color .25s;
+    }
+
+    .facility-controls button:hover {
+      background: #b7d7ef;
+      color: #090b10;
+    }
+
+    /* COST INDICATORS */
+    .cost-panel {
       display: grid;
-      place-items: center;
-      color: var(--muted);
-      text-align: center;
-      padding: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .cost-card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid #333843;
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .cost-label {
+      display: block;
+      font: 11px 'DM Mono', monospace;
+      letter-spacing: 1.2px;
+      color: #aeb7c5;
+      margin-bottom: 15px;
+    }
+
+    .cost-value {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(22px, 3vw, 34px);
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    .delivery-color {
+      color: #79d6a8;
+    }
+
+    .facility-color {
+      color: #f2b65b;
+    }
+
+    .cost-direction {
+      font-size: 18px;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+    .cost-description {
+      color: #aeb7c5;
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 12px 0 0;
+    }
+
+    .cost-note {
+      color: #8f99a8;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    .cost-value.flash {
+      animation: costFlash .45s ease;
+    }
+
+    @keyframes costFlash {
+      0% { opacity: .35; transform: translateY(5px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .back-link {
       display: inline-block;
       margin-top: 40px;
-      color: var(--accent);
-      font: 11px var(--mono);
+      color: #b7d7ef;
+      font: 11px 'DM Mono', monospace;
       letter-spacing: 1px;
+      text-decoration: none;
     }
 
     .project-detail #global-header .nav a[href="projects.html"] {
-      color: var(--accent);
+      color: #b7d7ef;
       text-decoration: underline;
       text-underline-offset: 8px;
       text-decoration-thickness: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .animation-area {
+        padding: 16px;
+      }
+
+      #warehouse-map {
+        height: 350px;
+      }
+
+      .cost-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .facility-controls button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cost-value.flash {
+        animation: none;
+      }
     }
   </style>
 </head>
 
 <body class="inner-page project-detail">
 
+  <!-- SAME WEBSITE NAVIGATION -->
   <header id="global-header" class="site-header">
     <a class="brand" href="index.html"
-       aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+       aria-label="Asraj Sardar — Home">
+      ASRAJ<sup>®</sup>
+    </a>
 
     <button type="button" class="nav-toggle"
       aria-controls="global-nav"
@@ -87,11 +312,14 @@
       <a href="ai.html">AI</a>
       <a href="skills.html">SKILLS &amp; SOFTWARE</a>
       <a href="index.html#about">ABOUT</a>
-      <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
+      <a class="contact-btn" href="index.html#contact">
+        CONTACT ↗
+      </a>
     </nav>
   </header>
 
   <main class="project-main">
+
     <div class="project-label">PROJECT 01 / OPTIMIZATION</div>
 
     <h1>Facility Location Optimization.</h1>
@@ -101,239 +329,388 @@
       served with less travel and lower costs?
     </p>
 
-<section class="animation-area" id="facility-demo"
-  style="display:block;text-align:left;">
+    <!-- INTERACTIVE PROJECT -->
+    <section class="animation-area" id="facility-demo">
 
-  <h2>Find the Best Warehouse Locations</h2>
-  <p>Choose how many warehouses you want.
-     Watch how customers get connected.</p>
+      <span class="demo-label">INTERACTIVE SIMULATION</span>
 
-<div id="warehouse-map" style="width:100%;height:420px;margin:20px 0;border:1px solid #333843;"></div>
+      <h2>Find the Best Warehouse Locations</h2>
 
-  <div style="display:flex;gap:18px;align-items:center;
-              flex-wrap:wrap;">
-    <label for="warehouse-count">
-      Warehouses: <strong id="warehouse-value">3</strong>
-    </label>
+      <p class="demo-description">
+        Change the number of warehouses and see how
+        customer connections and costs change across Canada.
+      </p>
 
-    <input type="range" id="warehouse-count"
-      min="1" max="4" value="3"
-      style="accent-color:#b7d7ef;flex:1;">
+      <div id="warehouse-map"
+        role="region"
+        aria-label="Interactive Canada warehouse map">
+      </div>
 
-    <button type="button" id="warehouse-run"
-      style="background:transparent;color:#b7d7ef;
-             border:1px solid #b7d7ef;padding:12px;
-             cursor:pointer;">
-      RUN OPTIMIZATION ↗
-    </button>
-  </div>
+      <div class="map-legend">
+        <span>
+          <i class="legend-dot customer-dot"></i>Customers
+        </span>
 
-  <p id="warehouse-result" style="margin-top:20px;">
-    Choose a number and press Run Optimization.
-  </p>
-</section>
+        <span>
+          <i class="legend-dot warehouse-dot"></i>Warehouses
+        </span>
 
-<script>
-(function () {
-  const map = L.map("warehouse-map", {
-    scrollWheelZoom: false
-  });
+        <span>
+          <i class="route-line"></i>Connections
+        </span>
+      </div>
 
-  L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    {
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
-      maxZoom: 18
-    }
-  ).addTo(map);
+      <div class="facility-controls">
 
-  map.fitBounds([[42, -132], [57, -52]], {
-    padding: [15, 15]
-  });
+        <label for="warehouse-count">
+          WAREHOUSES:
+          <strong id="warehouse-value">3</strong>
+        </label>
 
-  const customers = [
-    ["Victoria", 48.43, -123.37],
-    ["Vancouver", 49.28, -123.12],
-    ["Kelowna", 49.89, -119.50],
-    ["Calgary", 51.04, -114.07],
-    ["Edmonton", 53.55, -113.49],
-    ["Regina", 50.45, -104.62],
-    ["Winnipeg", 49.90, -97.14],
-    ["Thunder Bay", 48.38, -89.25],
-    ["Toronto", 43.65, -79.38],
-    ["Ottawa", 45.42, -75.70],
-    ["Montreal", 45.50, -73.57],
-    ["Quebec City", 46.81, -71.21],
-    ["Moncton", 46.09, -64.78],
-    ["Halifax", 44.65, -63.58],
-    ["St. John's", 47.56, -52.71]
-  ];
+        <input
+          type="range"
+          id="warehouse-count"
+          min="1"
+          max="4"
+          step="1"
+          value="3">
 
-  const sites = [
-    ["Vancouver", 49.28, -123.12],
-    ["Calgary", 51.04, -114.07],
-    ["Winnipeg", 49.90, -97.14],
-    ["Toronto", 43.65, -79.38],
-    ["Montreal", 45.50, -73.57],
-    ["Halifax", 44.65, -63.58]
-  ];
+        <button id="warehouse-run" type="button">
+          RUN OPTIMIZATION ↗
+        </button>
 
-  const routes = L.layerGroup().addTo(map);
-  const warehouses = L.layerGroup().addTo(map);
+      </div>
 
-  const slider = document.getElementById("warehouse-count");
-  const value = document.getElementById("warehouse-value");
-  const result = document.getElementById("warehouse-result");
+      <!-- COST WITHOUT ACTUAL PRICES -->
+      <div class="cost-panel" aria-live="polite">
 
-  let timers = [];
+        <div class="cost-card">
+          <span class="cost-label">DELIVERY COST</span>
 
-  function distance(a, b) {
-    const r = Math.PI / 180;
-    const dLat = (b[1] - a[1]) * r;
-    const dLon = (b[2] - a[2]) * r;
+          <div class="delivery-color">
+            <span class="cost-value" id="delivery-cost">$$$</span>
+            <span class="cost-direction" id="delivery-arrow"></span>
+          </div>
 
-    const x =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos(a[1] * r) *
-      Math.cos(b[1] * r) *
-      Math.sin(dLon / 2) ** 2;
+          <p class="cost-description">
+            Fewer warehouses generally mean longer deliveries.
+          </p>
+        </div>
 
-    return 6371 * 2 * Math.atan2(
-      Math.sqrt(x),
-      Math.sqrt(1 - x)
-    );
-  }
+        <div class="cost-card">
+          <span class="cost-label">WAREHOUSE COST</span>
 
-  customers.forEach(c => {
-    L.circleMarker([c[1], c[2]], {
-      radius: 5,
-      color: "#b7d7ef",
-      fillColor: "#65c5ff",
-      fillOpacity: 1,
-      weight: 2
-    }).bindTooltip(c[0]).addTo(map);
-  });
+          <div class="facility-color">
+            <span class="cost-value" id="facility-cost">$$$</span>
+            <span class="cost-direction" id="facility-arrow"></span>
+          </div>
 
-  function optimize(p) {
-    let best = null;
+          <p class="cost-description">
+            More warehouses mean higher facility operating costs.
+          </p>
+        </div>
 
-    function search(start, chosen) {
-      if (chosen.length === p) {
-        const assignments = customers.map(c => {
-          let nearest = chosen[0];
+      </div>
 
-          chosen.forEach(s => {
-            if (distance(c, s) < distance(c, nearest)) {
-              nearest = s;
-            }
-          });
+      <p class="cost-note" id="warehouse-result">
+        Dollar symbols show relative cost levels, not actual prices.
+        Sample city locations and simplified straight-line distances.
+      </p>
 
-          return [c, nearest];
-        });
-
-        const total = assignments.reduce(
-          (sum, pair) => sum + distance(pair[0], pair[1]),
-          0
-        );
-
-        if (!best || total < best.total) {
-          best = {
-            total,
-            selected: [...chosen],
-            assignments
-          };
-        }
-        return;
-      }
-
-      for (let i = start; i < sites.length; i++) {
-        search(i + 1, [...chosen, sites[i]]);
-      }
-    }
-
-    search(0, []);
-    return best;
-  }
-
-  function run() {
-    const p = Number(slider.value);
-    value.textContent = p;
-
-    timers.forEach(clearTimeout);
-    timers = [];
-
-    routes.clearLayers();
-    warehouses.clearLayers();
-
-    const solution = optimize(p);
-
-    solution.selected.forEach(s => {
-      L.circleMarker([s[1], s[2]], {
-        radius: 11,
-        color: "#ffe1a5",
-        fillColor: "#f2b65b",
-        fillOpacity: 1,
-        weight: 3
-      }).bindTooltip(
-        "Warehouse: " + s[0]
-      ).addTo(warehouses);
-    });
-
-    solution.assignments.forEach((pair, i) => {
-      const [customer, warehouse] = pair;
-
-      const timer = setTimeout(() => {
-        const line = L.polyline([
-          [warehouse[1], warehouse[2]],
-          [customer[1], customer[2]]
-        ], {
-          color: "#45aaff",
-          weight: 2,
-          opacity: 0.75
-        }).addTo(routes);
-
-        const path = line.getElement();
-
-        if (path) {
-          path.animate(
-            [{ opacity: 0 }, { opacity: 0.75 }],
-            { duration: 500, fill: "forwards" }
-          );
-        }
-      }, i * 85);
-
-      timers.push(timer);
-    });
-
-    // Relative cost indicators, not actual prices
-    const delivery = "$".repeat(6 - p);
-    const facility = "$".repeat(p);
-
-    result.innerHTML =
-      '<span style="color:#aeb7c5">DELIVERY COST</span> ' +
-      '<strong style="color:#79d6a8">' + delivery + ' ↓</strong>' +
-      '&nbsp;&nbsp;&nbsp; ' +
-      '<span style="color:#aeb7c5">WAREHOUSE COST</span> ' +
-      '<strong style="color:#f2b65b">' + facility + ' ↑</strong>' +
-      '<br><small>Illustrative cost levels, not actual prices.</small>';
-  }
-
-  slider.addEventListener("input", () => {
-    value.textContent = slider.value;
-  });
-
-  document.getElementById("warehouse-run")
-    .addEventListener("click", run);
-
-  run();
-})();
-</script>
+    </section>
 
     <a class="back-link" href="projects.html">
       ← BACK TO ALL PROJECTS
     </a>
+
   </main>
 
+  <!-- MAP AND OPTIMIZATION -->
+  <script>
+  (function () {
+    const mapContainer = document.getElementById("warehouse-map");
+
+    if (!window.L) {
+      mapContainer.textContent =
+        "The map could not load. Please check your internet connection.";
+      return;
+    }
+
+    const map = L.map("warehouse-map", {
+      scrollWheelZoom: false,
+      zoomControl: true
+    });
+
+    // Public OpenStreetMap tiles: no API key required
+    L.tileLayer(
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 18
+      }
+    ).addTo(map);
+
+    // Focus on Canada's populated southern regions
+    map.fitBounds([
+      [42, -131],
+      [55, -52]
+    ], {
+      padding: [20, 20]
+    });
+
+    // Sample customer cities
+    const customers = [
+      ["Victoria", 48.43, -123.37],
+      ["Vancouver", 49.28, -123.12],
+      ["Kelowna", 49.89, -119.50],
+      ["Calgary", 51.04, -114.07],
+      ["Edmonton", 53.55, -113.49],
+      ["Regina", 50.45, -104.62],
+      ["Winnipeg", 49.90, -97.14],
+      ["Thunder Bay", 48.38, -89.25],
+      ["Toronto", 43.65, -79.38],
+      ["Ottawa", 45.42, -75.70],
+      ["Montreal", 45.50, -73.57],
+      ["Quebec City", 46.81, -71.21],
+      ["Moncton", 46.09, -64.78],
+      ["Halifax", 44.65, -63.58],
+      ["St. John's", 47.56, -52.71]
+    ];
+
+    // Possible warehouse locations
+    const sites = [
+      ["Vancouver", 49.28, -123.12],
+      ["Calgary", 51.04, -114.07],
+      ["Winnipeg", 49.90, -97.14],
+      ["Toronto", 43.65, -79.38],
+      ["Montreal", 45.50, -73.57],
+      ["Halifax", 44.65, -63.58]
+    ];
+
+    const routesLayer = L.layerGroup().addTo(map);
+    const warehouseLayer = L.layerGroup().addTo(map);
+
+    const slider = document.getElementById("warehouse-count");
+    const value = document.getElementById("warehouse-value");
+    const button = document.getElementById("warehouse-run");
+
+    const deliveryCost = document.getElementById("delivery-cost");
+    const facilityCost = document.getElementById("facility-cost");
+
+    const deliveryArrow = document.getElementById("delivery-arrow");
+    const facilityArrow = document.getElementById("facility-arrow");
+
+    let timers = [];
+    let previousCount = null;
+
+    // Great-circle distance between two cities
+    function distance(a, b) {
+      const radians = Math.PI / 180;
+
+      const dLat = (b[1] - a[1]) * radians;
+      const dLon = (b[2] - a[2]) * radians;
+
+      const x =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(a[1] * radians) *
+        Math.cos(b[1] * radians) *
+        Math.sin(dLon / 2) ** 2;
+
+      return 6371 * 2 * Math.atan2(
+        Math.sqrt(x),
+        Math.sqrt(Math.max(0, 1 - x))
+      );
+    }
+
+    // Customer dots always remain visible
+    customers.forEach(city => {
+      L.circleMarker([city[1], city[2]], {
+        radius: 5,
+        color: "#ccecff",
+        fillColor: "#65c5ff",
+        fillOpacity: 1,
+        weight: 2
+      })
+      .bindTooltip(city[0])
+      .addTo(map);
+    });
+
+    // Try all combinations of possible warehouse sites
+    function optimize(count) {
+      let best = null;
+
+      function search(start, selected) {
+        if (selected.length === count) {
+
+          const assignments = customers.map(customer => {
+            let nearest = selected[0];
+
+            selected.forEach(site => {
+              if (
+                distance(customer, site) <
+                distance(customer, nearest)
+              ) {
+                nearest = site;
+              }
+            });
+
+            return { customer, warehouse: nearest };
+          });
+
+          const total = assignments.reduce(
+            (sum, pair) =>
+              sum + distance(pair.customer, pair.warehouse),
+            0
+          );
+
+          if (!best || total < best.total) {
+            best = {
+              total,
+              selected: [...selected],
+              assignments
+            };
+          }
+
+          return;
+        }
+
+        for (
+          let i = start;
+          i <= sites.length - (count - selected.length);
+          i++
+        ) {
+          search(i + 1, [...selected, sites[i]]);
+        }
+      }
+
+      search(0, []);
+      return best;
+    }
+
+    // Precalculate relative distance ranges
+    const highestTravel = optimize(1).total;
+    const lowestTravel = optimize(4).total;
+
+    function deliverySymbols(total) {
+      const range = Math.max(1, highestTravel - lowestTravel);
+
+      const ratio = (total - lowestTravel) / range;
+
+      const level = Math.max(
+        1,
+        Math.min(5, Math.round(1 + ratio * 4))
+      );
+
+      return "$".repeat(level);
+    }
+
+    function flash(element) {
+      element.classList.remove("flash");
+      void element.offsetWidth;
+      element.classList.add("flash");
+    }
+
+    function runOptimization() {
+      const count = Number(slider.value);
+      value.textContent = count;
+
+      timers.forEach(clearTimeout);
+      timers = [];
+
+      routesLayer.clearLayers();
+      warehouseLayer.clearLayers();
+
+      const solution = optimize(count);
+
+      // Show selected warehouses
+      solution.selected.forEach(site => {
+        L.circleMarker([site[1], site[2]], {
+          radius: 11,
+          color: "#ffe5ad",
+          fillColor: "#f2b65b",
+          fillOpacity: 1,
+          weight: 3
+        })
+        .bindTooltip("Warehouse: " + site[0])
+        .addTo(warehouseLayer);
+      });
+
+      // Animate connections one by one
+      solution.assignments.forEach((pair, index) => {
+        const timer = setTimeout(() => {
+
+          const line = L.polyline([
+            [pair.warehouse[1], pair.warehouse[2]],
+            [pair.customer[1], pair.customer[2]]
+          ], {
+            color: "#45aaff",
+            weight: 2,
+            opacity: .85,
+            interactive: false
+          }).addTo(routesLayer);
+
+          const path = line.getElement();
+
+          if (path && path.getTotalLength) {
+            const length = path.getTotalLength();
+
+            path.animate([
+              {
+                strokeDasharray: String(length),
+                strokeDashoffset: length
+              },
+              {
+                strokeDasharray: String(length),
+                strokeDashoffset: 0
+              }
+            ], {
+              duration: 650,
+              easing: "ease-out",
+              fill: "forwards"
+            });
+          }
+
+        }, index * 95);
+
+        timers.push(timer);
+      });
+
+      // Relative symbols only — no actual prices
+      deliveryCost.textContent =
+        deliverySymbols(solution.total);
+
+      facilityCost.textContent =
+        "$".repeat(count + 1);
+
+      if (previousCount === null || previousCount === count) {
+        deliveryArrow.textContent = "";
+        facilityArrow.textContent = "";
+      } else if (count > previousCount) {
+        deliveryArrow.textContent = "↓";
+        facilityArrow.textContent = "↑";
+      } else {
+        deliveryArrow.textContent = "↑";
+        facilityArrow.textContent = "↓";
+      }
+
+      flash(deliveryCost);
+      flash(facilityCost);
+
+      previousCount = count;
+    }
+
+    slider.addEventListener("input", () => {
+      value.textContent = slider.value;
+    });
+
+    button.addEventListener("click", runOptimization);
+
+    runOptimization();
+  })();
+  </script>
+
   <script src="navigation.js" defer></script>
+
 </body>
 </html>
