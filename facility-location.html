@@ -1,325 +1,343 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080e17">
-<title>Facility Location Optimization | Asraj Sardar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<style>
-:root{--accent:#b7d7ef;--muted:#8ea4b5;--stroke:#253a4c;--cyan:#71d5ff;--amber:#ffc281}
-*{box-sizing:border-box}
-body{background:#090b10}
-.project-main{max-width:1190px;margin:0 auto;padding:91px 5.5% 110px}
-.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:2.3px;color:var(--accent)}
-.project-head{display:flex;justify-content:space-between;align-items:end;gap:22px;margin:22px 0 33px}
-.project-head h1{font-size:clamp(41px,6vw,73px);font-weight:500;letter-spacing:-.058em;line-height:1.06;color:#eff4f9;margin:0}
-.project-head p{font-size:13px;line-height:1.75;color:#96aabc;max-width:310px;margin:0 0 7px}
-.map-shell{border:1px solid #2a3e4c;background:#091723;overflow:hidden}
-.stage{height:min(52vw,545px);min-height:420px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 49% 49%,#112d3f 0%,#071927 53%,#07111c 100%)}
-#scene3d{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
-#scene3d:active{cursor:grabbing}
-#scene3d canvas{width:100%;height:100%;display:block}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#06111c48 0%,transparent 14%,transparent 86%,#06111c5c 100%),linear-gradient(0deg,#07111c98 0%,transparent 18%);z-index:1}
-.stage-top{position:absolute;z-index:3;top:23px;left:26px;display:flex;align-items:center;gap:10px;color:#cfdfeb;font:10px 'DM Mono',monospace;letter-spacing:1.4px}
-.live-dot{height:7px;width:7px;border-radius:50%;background:#78d5b4;box-shadow:0 0 10px #62d2a6}
-.stage-count{position:absolute;z-index:3;top:21px;right:26px;text-align:right;color:#7997a9;font:9px/1.9 'DM Mono',monospace;letter-spacing:1px}
-.stage-bottom{position:absolute;z-index:3;bottom:20px;left:26px;color:#85a4b9;font:10px 'DM Mono',monospace;letter-spacing:1.1px;pointer-events:none}
-.stage-bottom strong{display:block;color:#ecf5f9;margin-top:6px;font:500 18px 'DM Sans',sans-serif;letter-spacing:0}
-.stage-guide{position:absolute;z-index:3;bottom:24px;right:25px;color:#7795a9;font:9px 'DM Mono',monospace;letter-spacing:.4px}
-#labels{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.hub-label{position:absolute;transform:translate(-50%,-118%);padding:6px 9px;border:1px solid #c08952a8;background:#0b1722e8;box-shadow:0 9px 24px #020a12aa;color:#ffdcab;font:10px 'DM Mono',monospace;letter-spacing:1.1px;white-space:nowrap}
-#hover{display:none;position:absolute;z-index:5;pointer-events:none;padding:8px 11px;border:1px solid #355977;background:#081725f5;color:#e5f5ff;font:11px 'DM Mono',monospace}
-#fallback{display:none;align-items:center;justify-content:center;position:absolute;inset:0;text-align:center;padding:30px;color:#a6bbc9;z-index:8}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:25px;padding:16px 25px;border-top:1px solid #293e4c;background:#0b1721}
-.legend span{display:inline-flex;align-items:center;gap:9px;font:10px 'DM Mono',monospace;color:#9ab0c0}
-.legend i{height:8px;width:8px;display:inline-block;background:#76d7ff;border-radius:50%;box-shadow:0 0 9px #76d7ff99}
-.legend i.factory{height:9px;width:9px;border-radius:1px;background:#ffbd79;box-shadow:0 0 9px #ffbd7980}
-.legend i.route{height:2px;width:22px;border-radius:0;background:#66bdf4;box-shadow:none}
-.legend .legend-note{margin-left:auto;color:#607c8e;font-size:9px}
-.control-panel{display:grid;grid-template-columns:1fr auto;gap:15px;margin-top:18px}
-.slider-panel{padding:18px 22px;border:1px solid #2d3f4e;background:#101822}
-.slider-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.slider-heading span{font:10px 'DM Mono',monospace;color:#9eafbc;letter-spacing:1.1px}
-.slider-heading strong{font:400 23px 'DM Mono',monospace;color:#ecf6fc}
-#warehouse-count{width:100%;accent-color:#afddf4;cursor:pointer;display:block}
-.range-labels{display:flex;justify-content:space-between;font:9px 'DM Mono',monospace;color:#6d8596;margin-top:7px}
-#run{background:#badcf1;border:1px solid #badcf1;color:#081a26;cursor:pointer;font:600 11px 'DM Mono',monospace;letter-spacing:1.2px;padding:0 32px;min-height:88px}
-#run:hover{background:#e0f2ff}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2b3945;border:1px solid #2b3945;margin-top:17px}
-.metric{padding:22px 23px;background:#111922;min-height:130px}
-.metric .tag{display:block;font:10px 'DM Mono',monospace;letter-spacing:1.2px;color:#8fa7b8}
-.metric strong{display:block;margin:12px 0 7px;font:500 clamp(26px,3.5vw,37px) 'DM Sans',sans-serif;color:#eff4f8;letter-spacing:-.5px}
-.metric:nth-child(2) strong{color:#90ddc6}.metric:nth-child(3) strong{color:#edbd8b}
-.metric small{font:11px/1.6 'DM Sans',sans-serif;color:#788fa2}
-.footnote{font:11px/1.8 'DM Sans',sans-serif;color:#6f8596;margin-top:17px}
-.back-link{display:inline-block;margin-top:37px;font:11px 'DM Mono',monospace;letter-spacing:1px;text-decoration:none;color:var(--accent)}
-.project-detail #global-header .nav a[href="projects.html"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
-@media(max-width:740px){.project-main{padding:85px 5% 70px}.project-head{display:block}.project-head p{max-width:480px;margin-top:16px}.stage{height:400px;min-height:350px}.stage-top{top:14px;left:14px;font-size:9px}.stage-count{top:14px;right:14px;font-size:8px}.stage-guide{bottom:12px;right:12px;font-size:8px}.stage-bottom{bottom:12px;left:14px;font-size:9px}.hub-label{font-size:8px;padding:4px 6px}.legend{padding:14px;gap:18px}.legend .legend-note{display:none}.control-panel{grid-template-columns:1fr}#run{min-height:55px}.metrics{grid-template-columns:1fr}.metric{min-height:95px;padding:19px}.footnote{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.live-dot{box-shadow:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>Facility Location Optimization | Asraj Sardar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root{--project-blue:#8ccdea;--project-cyan:#59c6f5;--project-amber:#f4b776}
+    body{background:#090b10}
+    .project-main{max-width:1160px;margin:0 auto;padding:94px 5.5% 96px}
+    .project-label,.tiny,.stage-top,.stage-right,.stage-hint,.metric-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.35px}
+    .project-label{color:#b7d7ef;letter-spacing:2.8px}
+    .project-title{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:21px 0 34px}
+    .project-title h1{color:#edf4f9;font-size:clamp(42px,6vw,76px);font-weight:500;line-height:1.05;letter-spacing:-.065em;margin:0;max-width:700px}
+    .project-title p{color:#9caebe;font-size:13px;line-height:1.8;max-width:265px;margin:0 0 7px}
+    .globe-stage{position:relative;background:radial-gradient(ellipse at 52% 50%,#132c40 0%,#071421 61%,#050e19 100%);border:1px solid #263744;overflow:hidden}
+    #globe{width:100%;height:510px;position:relative;cursor:default;touch-action:auto}
+    #globe:active{cursor:default}
+    #globe canvas{display:block;width:100%;height:100%}
+    .stage-top,.stage-right,.stage-hint{position:absolute;z-index:2;pointer-events:none}
+    .stage-top{top:22px;left:26px;color:#c4dcea;display:flex;align-items:center;gap:9px}
+    .stage-top i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#6bd9b4;box-shadow:0 0 10px #6bd9b475}
+    .stage-right{top:21px;right:25px;color:#688b9e;text-align:right;line-height:1.9}
+    .stage-hint{bottom:19px;left:24px;color:#7e9bac}
+    .map-status{position:absolute;right:23px;bottom:18px;z-index:4;color:#91b8ce;font:9px 'DM Mono',monospace;letter-spacing:1px;pointer-events:none}
+    #province-labels{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+    .province-label{position:absolute;transform:translate(-50%,-50%);padding:2px 4px;background:#06121d9c;border:1px solid #2d59764d;color:#b9dbef;font:10px 'DM Mono',monospace;letter-spacing:.5px;white-space:nowrap;user-select:none}
+    .globe-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:30px;color:#99b7c7;font:13px 'DM Sans',sans-serif}
+    .stage-legend{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:16px 23px;border-top:1px solid #253645;background:#0b1622}
+    .stage-legend span{display:flex;align-items:center;gap:9px;color:#92aabb;font:10px 'DM Mono',monospace}
+    .key{display:inline-block;width:8px;height:8px;border-radius:50%;background:#59c6f5;box-shadow:0 0 8px #59c6f577}
+    .key.warehouse{background:#f4b776;box-shadow:0 0 8px #f4b77677}
+    .key.route{width:19px;height:2px;border-radius:0;background:#55adeb;box-shadow:none}
+    .legend-guide{margin-left:auto;color:#71899c!important;font-size:9px!important}
+    .control-panel{display:grid;grid-template-columns:1fr auto;gap:13px;margin-top:17px}
+    .range-panel{border:1px solid #2a3948;background:#0e1721;padding:18px 22px}
+    .range-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .range-heading span{font:10px 'DM Mono',monospace;color:#91aabe;letter-spacing:1.1px}
+    #warehouse-value{font:400 23px 'DM Mono',monospace;color:#ebf5ff}
+    #warehouse-count{display:block;width:100%;accent-color:#91cae9;cursor:pointer}
+    .range-values{display:flex;justify-content:space-between;color:#688092;font:10px 'DM Mono',monospace;margin-top:6px}
+    #run-button{min-height:86px;border:1px solid #b7d7ef;background:#b7d7ef;color:#0b1720;cursor:pointer;padding:0 30px;letter-spacing:1px;font:600 11px 'DM Mono',monospace;transition:background .18s}
+    #run-button:hover{background:#d8efff}
+    .metrics{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #293946;background:#293946;gap:1px}
+    .metric{padding:22px 23px 23px;background:#101822;min-height:120px}
+    .metric-label{display:block;color:#839caf;letter-spacing:1.2px}
+    .metric-number{display:block;margin:13px 0 6px;color:#e8f3fa;font:400 clamp(25px,3.4vw,37px) 'DM Sans',sans-serif;letter-spacing:-.6px}
+    .metric:nth-child(2) .metric-number{color:#91e4c7}
+    .metric:nth-child(3) .metric-number{color:#efc28e}
+    .metric-info{display:block;color:#748da2;font:11px 'DM Sans',sans-serif;line-height:1.5}
+    .project-note{color:#72899b;font-size:11px;line-height:1.75;margin:16px 0 0}
+    .back-link{display:inline-block;margin-top:38px;color:#b7d7ef;font:11px 'DM Mono',monospace;letter-spacing:1px;text-decoration:none}
+    .project-detail #global-header .nav a[href="projects.html"]{color:#b7d7ef;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+    @media(max-width:750px){.project-main{padding:80px 5% 70px}.project-title{display:block}.project-title p{max-width:480px;margin-top:16px}#globe{height:390px}.stage-top{left:14px;top:14px}.stage-right{right:14px;top:12px;font-size:8px}.stage-hint{left:14px;bottom:13px;font-size:9px}.control-panel{grid-template-columns:1fr}#run-button{min-height:54px}.metrics{grid-template-columns:1fr}.metric{min-height:90px;padding:18px 20px}.legend-guide{display:none!important}.stage-legend{gap:16px;padding:14px}}
+    @media(prefers-reduced-motion:reduce){#run-button{transition:none}}
+  </style>
 </head>
 <body class="inner-page project-detail">
-<header id="global-header" class="site-header">
-  <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
-  <button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
-  <nav class="nav" id="global-nav" aria-label="Main navigation">
-    <a href="projects.html">PROJECTS</a><a href="coursework.html">COURSEWORK</a>
-    <a href="experience.html">WORK EXPERIENCE</a><a href="certifications.html">CERTIFICATIONS</a>
-    <a href="ai.html">AI</a><a href="skills.html">SKILLS &amp; SOFTWARE</a>
-    <a href="index.html#about">ABOUT</a><a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
-  </nav>
-</header>
-<main class="project-main">
-  <div class="eyebrow">PROJECT 01 / SUPPLY CHAIN NETWORK DESIGN</div>
-  <div class="project-head">
-    <h1>Facility Location<br>Optimization.</h1>
-    <p>Find the best warehouse locations across Canada. Explore the network on a close-up 3D North America map.</p>
-  </div>
-  <section aria-label="Interactive North America facility location simulation">
-    <div class="map-shell">
-      <div class="stage" id="stage">
-        <div id="scene3d" aria-label="Zoomed interactive 3D map of North America with 3D industrial factory markers and animated supply routes"></div>
-        <div id="fallback">3D map could not load. Please enable WebGL in your browser and refresh.</div>
-        <div class="stage-top"><i class="live-dot"></i>NETWORK DESIGN <span style="color:#456173">/</span> NORTH AMERICA</div>
-        <div class="stage-count">15 CUSTOMER CITIES<br>6 CANDIDATE LOCATIONS</div>
-        <div id="labels" aria-hidden="true"></div><div id="hover" aria-live="polite"></div>
-        <div class="stage-bottom">OPTIMIZED NETWORK<strong id="scenario-label">03 Active Warehouses</strong></div>
-        <div class="stage-guide">DRAG TO TILT · CTRL + SCROLL TO ZOOM</div>
+  <header id="global-header" class="site-header">
+    <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+    <button class="nav-toggle" type="button" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+    <nav class="nav" id="global-nav" aria-label="Main navigation">
+      <a href="projects.html">PROJECTS</a>
+      <a href="coursework.html">COURSEWORK</a>
+      <a href="experience.html">WORK EXPERIENCE</a>
+      <a href="certifications.html">CERTIFICATIONS</a>
+      <a href="ai.html">AI</a>
+      <a href="skills.html">SKILLS &amp; SOFTWARE</a>
+      <a href="index.html#about">ABOUT</a>
+      <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
+    </nav>
+  </header>
+  <main class="project-main">
+    <div class="project-label">PROJECT 01 / SUPPLY CHAIN NETWORK DESIGN</div>
+    <div class="project-title">
+      <h1>Facility Location<br>Optimization.</h1>
+      <p>Where should we place warehouses to serve customers with less travel? View a fixed 3D map of Canada with province borders and animated delivery routes.</p>
+    </div>
+    <section aria-label="Fixed 3D supply chain map of Canada">
+      <div class="globe-stage">
+        <div id="globe" role="img" aria-label="Fixed angled 3D map of Canadian provinces and territories, warehouses and delivery routes"></div>
+        <div id="globe-fallback" class="globe-fallback">Canadian province map could not load. Refresh the page to retry.</div>
+        <div class="stage-top"><i></i>NETWORK SIMULATION <span style="opacity:.45">/</span> CANADA</div>
+        <div class="stage-right">15 CUSTOMER CITIES<br>6 CANDIDATE HUBS</div>
+        <div class="stage-hint">CANADA · PROVINCE & TERRITORY BORDERS</div>
+        <div id="province-labels" aria-hidden="true"></div>
+        <div id="map-status" class="map-status" aria-live="polite">LOADING PROVINCE BOUNDARIES</div>
       </div>
-      <div class="legend"><span><i></i>Customer cities</span><span><i class="factory"></i>3D factories</span><span><i class="route"></i>Delivery routes</span><span class="legend-note">CANADA &amp; UNITED STATES · 3D TERRAIN</span></div>
-    </div>
-    <div class="control-panel">
-      <div class="slider-panel"><div class="slider-heading"><span>NUMBER OF WAREHOUSES</span><strong id="warehouse-number">3</strong></div>
-        <input id="warehouse-count" type="range" min="1" max="4" step="1" value="3" aria-label="Number of warehouses">
-        <div class="range-labels"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+      <div class="stage-legend">
+        <span><i class="key"></i>Demand city</span>
+        <span><i class="key warehouse"></i>Selected warehouse</span>
+        <span><i class="key route"></i>Delivery route</span>
+        <span class="legend-guide">FIXED 3D PROVINCIAL MAP</span>
       </div>
-      <button type="button" id="run">RUN OPTIMIZATION ↗</button>
-    </div>
-    <div class="metrics" aria-live="polite">
-      <div class="metric"><span class="tag">ACTIVE FACTORIES</span><strong id="active-count">03</strong><small>Selected warehouse locations</small></div>
-      <div class="metric"><span class="tag">DELIVERY COST</span><strong id="travel-cost">$$$</strong><small>Relative delivery distance</small></div>
-      <div class="metric"><span class="tag">FACILITY COST</span><strong id="facility-cost">$$$$</strong><small>Relative operating cost</small></div>
-    </div>
-    <p class="footnote">Illustrative optimization using real Canadian city coordinates, equal demand weights, and straight-line distances. Relative $ indicators are not actual prices or verified business costs. Simplified map geometry: Natural Earth (public domain).</p>
-  </section>
-  <a class="back-link" href="projects.html">← BACK TO ALL PROJECTS</a>
-</main>
-<script src="navigation.js" defer></script>
-<script type="module">
+      <div class="control-panel">
+        <div class="range-panel">
+          <div class="range-heading"><span>NUMBER OF WAREHOUSES</span><strong id="warehouse-value">3</strong></div>
+          <input type="range" id="warehouse-count" min="1" max="4" value="3" step="1" aria-label="Number of warehouses">
+          <div class="range-values"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+        </div>
+        <button type="button" id="run-button">RUN OPTIMIZATION ↗</button>
+      </div>
+      <div class="metrics" aria-live="polite">
+        <div class="metric"><span class="metric-label">ACTIVE WAREHOUSES</span><strong class="metric-number" id="active-count">03</strong><span class="metric-info">Selected distribution centres</span></div>
+        <div class="metric"><span class="metric-label">DELIVERY COST</span><strong class="metric-number" id="delivery-cost">$$$</strong><span class="metric-info">Relative distance-based level</span></div>
+        <div class="metric"><span class="metric-label">WAREHOUSE COST</span><strong class="metric-number" id="warehouse-cost">$$$$</strong><span class="metric-info">Relative operating-cost level</span></div>
+      </div>
+      <p class="project-note">Demonstration model: real Canadian city coordinates, simplified equal demand and straight-line distances. Cost symbols indicate relative levels, not actual expenses. Boundaries are generalized from public GeoJSON data.</p>
+    </section>
+    <a href="projects.html" class="back-link">← BACK TO ALL PROJECTS</a>
+  </main>
+  <script src="navigation.js" defer></script>
+  <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js';
 
-// Simplified public-domain outlines for Canada and its North American neighbours.
-const LAND=[{"c":"Canada","points":[[-122.974,49.003],[-125.625,50.417],[-127.436,50.831],[-127.993,51.716],[-127.85,52.33],[-129.13,52.755],[-129.305,53.562],[-130.515,54.288],[-130.536,54.803],[-129.98,55.285],[-130.008,55.916],[-131.708,56.552],[-133.356,58.41],[-135.0,59.324],[-135.0,69.476],[-134.415,69.627],[-132.929,69.505],[-131.431,69.945],[-129.795,70.194],[-129.108,69.779],[-128.362,70.013],[-128.138,70.484],[-127.447,70.377],[-125.756,69.481],[-124.425,70.158],[-124.29,69.4],[-123.061,69.564],[-122.683,69.856],[-121.472,69.798],[-119.943,69.378],[-117.603,69.011],[-116.226,68.842],[-115.247,68.906],[-113.898,68.399],[-115.305,67.903],[-113.497,67.688],[-110.798,67.806],[-109.946,67.981],[-108.88,67.381],[-107.792,67.887],[-108.813,68.312],[-108.167,68.654],[-106.15,68.8],[-105.343,68.561],[-104.338,68.018],[-103.221,68.098],[-101.454,67.647],[-98.443,67.782],[-98.559,68.404],[-97.669,68.579],[-96.12,68.239],[-96.126,67.293],[-95.489,68.091],[-94.685,68.064],[-94.233,69.069],[-95.304,69.686],[-96.471,70.09],[-96.405,71.0],[-92.494,71.0],[-91.52,70.191],[-92.407,69.7],[-90.547,69.498],[-90.552,68.475],[-89.215,69.259],[-88.02,68.615],[-88.317,67.873],[-87.35,67.199],[-86.306,67.921],[-85.577,68.785],[-85.522,69.882],[-82.623,69.658],[-81.28,69.162],[-81.22,68.666],[-81.964,68.133],[-81.259,67.597],[-81.387,67.111],[-83.345,66.412],[-84.735,66.257],[-85.769,66.558],[-86.068,66.056],[-87.031,65.213],[-87.323,64.776],[-88.483,64.099],[-89.914,64.033],[-90.704,63.61],[-90.77,62.96],[-91.933,62.835],[-93.157,62.025],[-94.242,60.899],[-94.629,60.11],[-94.685,58.949],[-93.215,58.782],[-92.297,57.087],[-90.898,57.285],[-89.04,56.852],[-88.04,56.472],[-87.324,55.999],[-86.071,55.724],[-85.012,55.303],[-82.273,55.148],[-82.436,54.282],[-82.125,53.277],[-81.401,52.158],[-79.913,51.208],[-79.143,51.534],[-78.602,52.562],[-79.124,54.141],[-79.83,54.668],[-78.229,55.136],[-77.096,55.837],[-76.541,56.534],[-76.623,57.203],[-77.302,58.052],[-78.517,58.805],[-77.337,59.853],[-77.773,60.758],[-78.107,62.32],[-77.411,62.551],[-74.668,62.181],[-73.84,62.444],[-71.677,61.525],[-71.374,61.137],[-69.59,61.061],[-69.62,60.221],[-69.288,58.957],[-68.375,58.801],[-67.65,58.212],[-66.202,58.767],[-65.245,59.871],[-64.584,60.336],[-61.397,56.967],[-61.799,56.339],[-60.469,55.775],[-59.57,55.204],[-57.975,54.945],[-57.333,54.627],[-56.937,53.78],[-56.158,53.647],[-55.756,53.27],[-55.683,52.147],[-57.127,51.42],[-58.775,51.064],[-60.033,50.243],[-61.724,50.08],[-63.863,50.291],[-66.399,50.229],[-67.236,49.512],[-68.511,49.068],[-71.105,46.822],[-70.255,46.986],[-68.65,48.3],[-66.552,49.133],[-65.056,49.233],[-64.171,48.742],[-65.115,48.071],[-64.472,46.238],[-63.173,45.739],[-61.521,45.884],[-60.518,47.008],[-60.449,46.283],[-59.803,45.92],[-61.04,45.265],[-64.247,44.266],[-65.364,43.545],[-66.123,43.619],[-66.162,44.465],[-64.425,45.292],[-67.137,45.138],[-67.791,45.703],[-67.79,47.066],[-68.234,47.355],[-68.905,47.185],[-69.237,47.448],[-70.0,46.693],[-70.305,45.915],[-70.66,45.46],[-71.405,45.255],[-71.505,45.008],[-74.867,45.0],[-76.5,44.018],[-76.82,43.629],[-78.72,43.625],[-79.172,43.466],[-78.939,42.864],[-80.247,42.366],[-81.278,42.209],[-82.439,41.675],[-82.69,41.675],[-83.142,41.976],[-82.138,43.571],[-82.551,45.348],[-83.593,45.817],[-83.47,45.995],[-83.891,46.117],[-84.142,46.512],[-84.605,46.44],[-84.544,46.539],[-84.779,46.637],[-84.876,46.9],[-88.378,48.303],[-89.273,48.02],[-90.83,48.27],[-91.64,48.14],[-92.61,48.45],[-94.329,48.671],[-94.64,48.84],[-94.818,49.389],[-95.156,49.384],[-95.159,49.0],[-122.974,49.003]]},{"c":"Canada","points":[[-83.25,62.914],[-81.877,62.905],[-81.898,62.711],[-83.069,62.159],[-83.775,62.182],[-83.994,62.453],[-83.25,62.914]]},{"c":"Canada","points":[[-79.929,62.386],[-79.52,62.364],[-79.266,62.159],[-79.658,61.633],[-80.1,61.718],[-80.362,62.016],[-79.929,62.386]]},{"c":"Canada","points":[[-55.407,51.588],[-56.796,49.812],[-56.143,50.15],[-55.471,49.936],[-55.822,49.587],[-54.935,49.313],[-54.474,49.557],[-53.477,49.249],[-53.786,48.517],[-53.086,48.688],[-52.648,47.536],[-53.069,46.655],[-53.521,46.618],[-54.179,46.807],[-53.962,47.625],[-54.24,47.752],[-55.401,46.885],[-55.997,46.92],[-55.291,47.39],[-56.251,47.633],[-59.266,47.603],[-59.419,47.899],[-58.797,48.252],[-59.232,48.523],[-58.392,49.126],[-57.359,50.718],[-56.739,51.287],[-55.871,51.632],[-55.407,51.588]]},{"c":"Canada","points":[[-84.464,65.372],[-81.642,64.455],[-81.553,63.98],[-80.817,64.057],[-80.103,63.726],[-80.991,63.411],[-82.547,63.652],[-83.109,64.102],[-85.523,63.052],[-85.867,63.637],[-87.222,63.541],[-86.353,64.036],[-85.884,65.739],[-85.161,65.657],[-84.976,65.218],[-84.464,65.372]]},{"c":"Canada","points":[[-71.2,70.92],[-68.786,70.525],[-67.915,70.122],[-66.969,69.186],[-68.805,68.72],[-66.45,68.067],[-64.862,67.848],[-63.425,66.928],[-61.852,66.862],[-62.163,66.16],[-63.918,64.999],[-65.149,65.426],[-66.721,66.388],[-68.015,66.263],[-68.141,65.69],[-65.32,64.383],[-64.669,63.393],[-65.014,62.674],[-68.783,63.746],[-66.328,62.28],[-66.166,61.931],[-68.877,62.33],[-71.023,62.911],[-72.235,63.398],[-71.886,63.68],[-74.834,64.679],[-74.819,64.389],[-77.71,64.23],[-78.556,64.573],[-77.897,65.309],[-73.96,65.455],[-74.294,65.812],[-73.945,66.311],[-72.651,67.285],[-73.312,68.069],[-74.843,68.555],[-76.869,68.895],[-76.229,69.148],[-77.287,69.77],[-78.169,69.826],[-78.957,70.167],[-79.492,69.872],[-81.305,69.743],[-84.945,69.967],[-88.682,70.411],[-89.513,70.762],[-88.968,71.0],[-71.2,70.92]]},{"c":"Canada","points":[[-131.75,54.12],[-132.049,52.985],[-131.179,52.18],[-131.578,52.182],[-132.18,52.64],[-132.55,53.1],[-133.055,53.411],[-133.24,53.851],[-133.18,54.17],[-132.71,54.04],[-131.75,54.12]]},{"c":"Canada","points":[[-124.013,48.371],[-125.655,48.825],[-125.955,49.18],[-126.85,49.53],[-127.03,49.815],[-128.059,49.995],[-128.445,50.539],[-128.358,50.771],[-125.755,50.295],[-124.921,49.475],[-123.923,49.062],[-123.51,48.51],[-124.013,48.371]]},{"c":"Canada","points":[[-104.465,70.993],[-100.981,70.024],[-101.089,69.584],[-102.731,69.504],[-102.093,69.12],[-102.43,68.753],[-105.96,69.18],[-109.0,68.78],[-113.313,68.536],[-113.855,69.007],[-115.22,69.28],[-116.108,69.168],[-117.34,69.96],[-112.416,70.366],[-114.35,70.6],[-117.905,70.541],[-118.432,70.909],[-104.465,70.993]]},{"c":"Canada","points":[[-75.866,67.149],[-76.987,67.099],[-77.236,67.588],[-76.812,68.149],[-75.895,68.287],[-75.114,68.01],[-75.216,67.444],[-75.866,67.149]]},{"c":"Canada","points":[[-95.648,69.108],[-96.27,68.757],[-97.617,69.06],[-98.432,68.951],[-99.797,69.4],[-98.218,70.144],[-96.557,69.68],[-95.648,69.108]]},{"c":"Canada","points":[[-64.173,49.957],[-62.858,49.706],[-61.836,49.289],[-61.806,49.105],[-62.293,49.087],[-63.589,49.401],[-64.519,49.873],[-64.173,49.957]]},{"c":"Canada","points":[[-63.664,46.55],[-62.939,46.416],[-62.012,46.443],[-62.504,46.033],[-62.874,45.968],[-64.143,46.393],[-64.393,46.727],[-64.015,47.036],[-63.664,46.55]]},{"c":"United States of America","points":[[-122.84,49.0],[-95.159,49.0],[-95.156,49.384],[-94.818,49.389],[-94.64,48.84],[-94.329,48.671],[-92.61,48.45],[-91.64,48.14],[-90.83,48.27],[-89.273,48.02],[-88.378,48.303],[-84.876,46.9],[-84.779,46.637],[-84.544,46.539],[-84.605,46.44],[-84.142,46.512],[-83.891,46.117],[-83.47,45.995],[-83.593,45.817],[-82.551,45.348],[-82.138,43.571],[-83.12,42.08],[-83.03,41.833],[-82.69,41.675],[-78.939,42.864],[-79.172,43.466],[-78.72,43.625],[-76.82,43.629],[-76.5,44.018],[-74.867,45.0],[-71.505,45.008],[-71.405,45.255],[-70.66,45.46],[-70.305,45.915],[-70.0,46.693],[-69.237,47.448],[-68.905,47.185],[-68.234,47.355],[-67.79,47.066],[-67.791,45.703],[-67.137,45.138],[-66.965,44.81],[-68.033,44.325],[-70.116,43.684],[-70.815,42.865],[-70.825,42.335],[-70.495,41.805],[-70.08,41.78],[-70.185,42.145],[-69.885,41.923],[-69.965,41.637],[-72.876,41.221],[-73.71,40.931],[-72.241,41.119],[-71.945,40.93],[-73.345,40.63],[-73.982,40.628],[-73.952,40.751],[-74.257,40.474],[-73.962,40.428],[-74.178,39.709],[-74.906,38.94],[-74.98,39.196],[-75.528,39.499],[-75.32,38.96],[-75.072,38.782],[-75.057,38.404],[-75.94,37.217],[-76.031,37.257],[-75.722,37.937],[-76.233,38.319],[-76.35,39.15],[-76.543,38.718],[-76.329,38.083],[-76.99,38.24],[-76.302,37.918],[-76.259,36.966],[-75.972,36.897],[-75.727,35.551],[-76.363,34.809],[-77.398,34.512],[-78.055,33.925],[-78.554,33.861],[-79.061,33.494],[-79.204,33.158],[-80.301,32.509],[-81.336,31.44],[-81.49,30.73],[-81.314,30.036],[-80.536,28.472],[-80.53,28.04],[-80.106,27.0],[-82.404,27.0],[-82.855,27.886],[-82.65,28.55],[-82.93,29.1],[-83.71,29.937],[-84.1,30.09],[-85.109,29.636],[-85.773,30.153],[-86.4,30.4],[-87.53,30.274],[-88.418,30.385],[-89.594,30.16],[-89.414,29.894],[-89.43,29.489],[-89.218,29.291],[-89.408,29.16],[-89.779,29.307],[-90.155,29.117],[-90.88,29.149],[-91.627,29.677],[-92.499,29.552],[-93.226,29.784],[-93.848,29.714],[-94.69,29.48],[-95.6,28.739],[-96.594,28.307],[-97.14,27.83],[-97.37,27.38],[-97.376,27.0],[-99.35,27.0],[-99.52,27.54],[-100.11,28.11],[-100.958,29.381],[-101.662,29.779],[-102.48,29.76],[-103.11,28.97],[-103.94,29.27],[-104.457,29.572],[-105.037,30.644],[-106.508,31.755],[-108.24,31.755],[-108.242,31.342],[-111.024,31.335],[-114.815,32.525],[-114.721,32.721],[-117.128,32.535],[-117.296,33.046],[-117.944,33.621],[-118.411,33.741],[-118.52,34.028],[-119.081,34.078],[-119.439,34.348],[-120.368,34.447],[-120.623,34.609],[-120.744,35.157],[-121.715,36.162],[-122.547,37.552],[-122.512,37.783],[-123.727,38.952],[-123.865,39.767],[-124.398,40.313],[-124.179,41.142],[-124.214,42.0],[-124.533,42.766],[-124.142,43.708],[-123.899,45.523],[-124.08,46.865],[-124.687,48.184],[-124.566,48.38],[-123.12,48.04],[-122.587,47.096],[-122.34,47.36],[-122.84,49.0]]},{"c":"United States of America","points":[[-134.945,59.271],[-133.356,58.41],[-131.708,56.552],[-130.008,55.916],[-129.98,55.285],[-130.536,54.803],[-131.086,55.179],[-131.967,55.498],[-132.25,56.37],[-133.539,57.179],[-134.078,58.123],[-135.0,58.185],[-134.945,59.271]]},{"c":"Mexico","points":[[-117.128,32.535],[-114.721,32.721],[-114.815,32.525],[-111.024,31.335],[-108.242,31.342],[-108.24,31.755],[-106.508,31.755],[-105.037,30.644],[-104.457,29.572],[-103.94,29.27],[-103.11,28.97],[-102.48,29.76],[-101.662,29.779],[-100.958,29.381],[-100.11,28.11],[-99.52,27.54],[-99.35,27.0],[-110.195,27.0],[-110.392,27.162],[-110.641,27.86],[-111.179,27.941],[-112.228,28.954],[-112.272,29.267],[-113.164,30.787],[-113.149,31.171],[-113.872,31.568],[-114.206,31.524],[-114.776,31.8],[-114.937,31.393],[-114.674,30.163],[-113.272,28.755],[-113.14,28.411],[-112.962,28.425],[-112.762,27.78],[-112.033,27.0],[-114.104,27.0],[-114.466,27.142],[-115.055,27.723],[-114.57,27.741],[-114.199,28.115],[-114.162,28.566],[-114.932,29.279],[-115.519,29.556],[-117.128,32.535]]},{"c":"Greenland","points":[[-48.263,60.858],[-49.233,61.407],[-49.9,62.383],[-51.633,63.627],[-52.14,64.278],[-52.277,65.177],[-53.662,66.1],[-53.302,66.837],[-53.969,67.189],[-52.98,68.358],[-51.475,68.73],[-51.08,69.148],[-50.871,69.929],[-53.456,69.284],[-54.683,69.61],[-54.75,70.289],[-54.359,70.821],[-51.39,70.57],[-52.555,71.0],[-48.0,71.0],[-48.0,60.858],[-48.263,60.858]]}];
-const CUSTOMERS=[
+// Sample demand: actual city coordinates, equal weighting, straight-line distance.
+const cities = [
   ['Victoria',48.43,-123.37],['Vancouver',49.28,-123.12],['Kelowna',49.89,-119.50],
   ['Calgary',51.04,-114.07],['Edmonton',53.55,-113.49],['Regina',50.45,-104.62],
   ['Winnipeg',49.90,-97.14],['Thunder Bay',48.38,-89.25],['Toronto',43.65,-79.38],
   ['Ottawa',45.42,-75.70],['Montreal',45.50,-73.57],['Quebec City',46.81,-71.21],
   ['Moncton',46.09,-64.78],['Halifax',44.65,-63.58],["St. John's",47.56,-52.71]
 ];
-const CANDIDATES=[
+const sites = [
   ['Vancouver',49.28,-123.12],['Calgary',51.04,-114.07],['Winnipeg',49.90,-97.14],
   ['Toronto',43.65,-79.38],['Montreal',45.50,-73.57],['Halifax',44.65,-63.58]
 ];
-const latlon=(lat,lon,height=.22)=>new THREE.Vector3((lon+92)*.46,height,(51-lat)*.48);
+const $=id=>document.getElementById(id);
+const slider=$('warehouse-count'),readout=$('warehouse-value');
+const status=$('map-status'),labelLayer=$('province-labels');
+const host=$('globe'),fallback=$('globe-fallback');
+
 function km(a,b){
-  const R=Math.PI/180,dLat=(b[1]-a[1])*R,dLon=(b[2]-a[2])*R;
-  const h=Math.sin(dLat/2)**2+Math.cos(a[1]*R)*Math.cos(b[1]*R)*Math.sin(dLon/2)**2;
+  const r=Math.PI/180, da=(b[1]-a[1])*r,do_=(b[2]-a[2])*r;
+  const h=Math.sin(da/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(do_/2)**2;
   return 12742*Math.atan2(Math.sqrt(h),Math.sqrt(Math.max(0,1-h)));
 }
-function optimize(p){
+function bestSites(p){
   let best=null;
-  function combine(start,selected){
-    if(selected.length===p){
-      const connections=CUSTOMERS.map(customer=>{
-        let bestSite=selected[0];
-        for(const site of selected)if(km(customer,site)<km(customer,bestSite))bestSite=site;
-        return {customer,site:bestSite};
+  function choose(start,chosen){
+    if(chosen.length===p){
+      const assignments=cities.map(c=>{
+        let s=chosen[0];
+        for(const v of chosen)if(km(c,v)<km(c,s))s=v;
+        return {city:c,site:s};
       });
-      const total=connections.reduce((acc,x)=>acc+km(x.customer,x.site),0);
-      if(!best||total<best.total)best={selected:[...selected],connections,total};
+      const total=assignments.reduce((sum,a)=>sum+km(a.city,a.site),0);
+      if(!best||total<best.total)best={chosen:[...chosen],assignments,total};
       return;
     }
-    for(let i=start;i<=CANDIDATES.length-(p-selected.length);i++)combine(i+1,[...selected,CANDIDATES[i]]);
+    for(let i=start;i<=sites.length-(p-chosen.length);i++)choose(i+1,[...chosen,sites[i]]);
   }
-  combine(0,[]);return best;
+  choose(0,[]);return best;
 }
-const HIGH=optimize(1).total, LOW=optimize(4).total;
-const relativeCost=n=>'$'.repeat(Math.max(1,Math.min(5,Math.round(1+4*(n-LOW)/Math.max(1,HIGH-LOW)))));
-const stage=document.getElementById('stage');
-const host=document.getElementById('scene3d');
-const labelsEl=document.getElementById('labels');
-const hoverEl=document.getElementById('hover');
-const slider=document.getElementById('warehouse-count');
-const output=document.getElementById('warehouse-number');
+const maxCost=bestSites(1).total,minCost=bestSites(4).total;
+function relativeCost(v){return '$'.repeat(Math.max(1,Math.min(5,Math.round(1+4*(v-minCost)/Math.max(1,maxCost-minCost)))));}
+
+// Lambert equal-area conic projection, a better fit than a flat longitude grid for Canada.
+const RAD=Math.PI/180;
+const p1=50*RAD,p2=70*RAD,p0=57*RAD,lambda0=-96*RAD;
+const n=(Math.sin(p1)+Math.sin(p2))/2;
+const C=Math.cos(p1)**2+2*n*Math.sin(p1);
+const rho0=Math.sqrt(C-2*n*Math.sin(p0))/n;
+const SCALE=37;
+function project(lon,lat){
+  const phi=Math.min(89,Math.max(-89,lat))*RAD;
+  const rho=Math.sqrt(Math.max(0,C-2*n*Math.sin(phi)))/n;
+  const x=rho*Math.sin(n*(lon*RAD-lambda0));
+  const y=rho0-rho*Math.cos(n*(lon*RAD-lambda0));
+  return [x*SCALE,y*SCALE];
+}
+function groundPos(city,y=.19){const [x,z]=project(city[2],city[1]);return new THREE.Vector3(x,y,-z);}
+
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x071521);
-scene.fog=new THREE.Fog(0x071521,63,105);
-const camera=new THREE.PerspectiveCamera(38,1,.1,150);
-let renderer;
-try{
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.35;
-  host.appendChild(renderer.domElement);
-}catch(error){document.getElementById('fallback').style.display='flex';throw error;}
-scene.add(new THREE.HemisphereLight(0xb9dfff,0x172633,2.2));
-const keyLight=new THREE.DirectionalLight(0xd7ebff,2.8);keyLight.position.set(-7,22,16);scene.add(keyLight);
-const amberLight=new THREE.DirectionalLight(0xffb965,1.3);amberLight.position.set(15,13,-9);scene.add(amberLight);
-const terrain=new THREE.Group();scene.add(terrain);
-const northAmerica=new THREE.Group();terrain.add(northAmerica);
-const oceanMat=new THREE.MeshBasicMaterial({color:0x0a1e2b,transparent:true,opacity:.24,side:THREE.DoubleSide,depthWrite:false});
-// Low-contrast circular glow under the land. No rectangular map tile edges.
-const oceanDisc=new THREE.Mesh(new THREE.CircleGeometry(25,90),oceanMat);
-oceanDisc.rotation.x=-Math.PI/2;oceanDisc.position.y=-.34;terrain.add(oceanDisc);
-const groundGlow=new THREE.Mesh(new THREE.RingGeometry(13,24,100),new THREE.MeshBasicMaterial({color:0x1a3545,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));
-groundGlow.rotation.x=-Math.PI/2;groundGlow.position.y=-.32;terrain.add(groundGlow);
-for(const {c,points} of LAND){
-  const shape=new THREE.Shape();
-  points.forEach(([lon,lat],i)=>{
-    const p=latlon(lat,lon,0);
-    if(i===0)shape.moveTo(p.x,-p.z);else shape.lineTo(p.x,-p.z);
-  });
-  const geo=new THREE.ExtrudeGeometry(shape,{depth:.18,bevelEnabled:true,bevelSize:.045,bevelThickness:.035,bevelSegments:1,curveSegments:1});
-  geo.rotateX(-Math.PI/2);
-  const canada=c==='Canada';
-  const material=new THREE.MeshStandardMaterial({color:canada?0x244c60:0x173547,metalness:.16,roughness:.8,flatShading:true,side:THREE.DoubleSide});
-  const mesh=new THREE.Mesh(geo,material);
-  mesh.position.y=-.15;northAmerica.add(mesh);
-  const outline=new THREE.BufferGeometry().setFromPoints(points.map(([lon,lat])=>latlon(lat,lon,.14)));
-  const border=new THREE.Line(outline,new THREE.LineBasicMaterial({color:canada?0x74a9bf:0x476f85,transparent:true,opacity:canada?.86:.5}));
-  northAmerica.add(border);
-}
-// Blue demand locations remain anchored to Canadian lat/lon positions.
-const demand=new THREE.Group();terrain.add(demand);
-const markerBall=new THREE.SphereGeometry(.15,14,10);
-const markerMat=new THREE.MeshStandardMaterial({color:0x95e8ff,emissive:0x0b8fd1,emissiveIntensity:1.4,roughness:.28});
-for(const c of CUSTOMERS){
-  const p=latlon(c[1],c[2],.37);
-  const ball=new THREE.Mesh(markerBall,markerMat);
-  ball.position.copy(p);ball.userData.city=c[0];demand.add(ball);
-  const halo=new THREE.Mesh(new THREE.RingGeometry(.25,.36,24),new THREE.MeshBasicMaterial({color:0x41c5ff,transparent:true,opacity:.58,side:THREE.DoubleSide,depthWrite:false}));
-  halo.rotation.x=-Math.PI/2;halo.position.set(p.x,.2,p.z);demand.add(halo);
-}
-const factories=new THREE.Group(),routes=new THREE.Group(),movers=new THREE.Group();
-terrain.add(factories,routes,movers);
-const metallic=new THREE.MeshStandardMaterial({color:0xd79c58,metalness:.45,roughness:.42,emissive:0x75421c,emissiveIntensity:.18});
-const roofMaterial=new THREE.MeshStandardMaterial({color:0xffd094,metalness:.27,roughness:.42});
-const towerMaterial=new THREE.MeshStandardMaterial({color:0x8dabb5,metalness:.54,roughness:.36});
-const windowMat=new THREE.MeshBasicMaterial({color:0xbbe9ff});
-function makeFactory(site){
-  const root=new THREE.Group();
-  root.position.copy(latlon(site[1],site[2],.19));
-  // Raised landing pad emphasizes each active factory.
-  const pad=new THREE.Mesh(new THREE.CylinderGeometry(.84,.84,.13,32),new THREE.MeshStandardMaterial({color:0x946034,metalness:.42,roughness:.5,emissive:0x8f4e16,emissiveIntensity:.35}));
-  pad.position.y=.06;root.add(pad);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(1.01,1.095,40),new THREE.MeshBasicMaterial({color:0xffc17a,transparent:true,opacity:.65,side:THREE.DoubleSide,depthWrite:false}));
-  ring.rotation.x=-Math.PI/2;ring.position.y=.022;root.add(ring);
-  // An industrial plant: main building, three sawtooth roof bays and two chimneys.
-  const main=new THREE.Mesh(new THREE.BoxGeometry(1.30,.52,.77),metallic);
-  main.position.y=.45;root.add(main);
-  for(let j=0;j<3;j++){
-    const piece=new THREE.Mesh(new THREE.ConeGeometry(.34,.38,4),roofMaterial);
-    piece.scale.set(1.05,1,.9);piece.rotation.y=Math.PI/4;
-    piece.position.set(-.43+j*.43,.89,-.02);root.add(piece);
-  }
-  for(let j=0;j<2;j++){
-    const stack=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.78,10),towerMaterial);
-    stack.position.set(-.4+j*.25,1.18,-.29);root.add(stack);
-    const tip=new THREE.Mesh(new THREE.CylinderGeometry(.135,.135,.09,10),roofMaterial);
-    tip.position.set(-.4+j*.25,1.59,-.29);root.add(tip);
-  }
-  for(let j=0;j<4;j++){
-    const win=new THREE.Mesh(new THREE.PlaneGeometry(.17,.14),windowMat);
-    win.position.set(-.43+j*.29,.45,.388);root.add(win);
-  }
-  root.userData={pulse:Math.random()*6,name:site[0]};
-  factories.add(root);
-  const tag=document.createElement('span');tag.className='hub-label';tag.textContent=site[0].toUpperCase();labelsEl.appendChild(tag);
-  labelRecords.push({tag,point:latlon(site[1],site[2],2.13)});
-}
-let labelRecords=[],sparks=[];
-function clearObjects(group){
-  group.traverse(o=>{
-    if(o.geometry&&!o.geometry.userData?.shared)o.geometry.dispose();
-    if(o.material&&![metallic,roofMaterial,towerMaterial,windowMat].includes(o.material)){
-      if(Array.isArray(o.material))for(const m of o.material)m.dispose();else o.material.dispose();
+scene.background=new THREE.Color(0x07111d);
+const camera=new THREE.PerspectiveCamera(35,1,.1,150);
+camera.position.set(0,25,27.5);
+camera.lookAt(0,0,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.setClearColor(0x07111d,1);
+host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xc7e7ff,0x091a2b,2.2));
+const keylight=new THREE.DirectionalLight(0xbce4ff,2.9);keylight.position.set(-13,25,19);scene.add(keylight);
+const rim=new THREE.DirectionalLight(0x357caa,1.3);rim.position.set(17,12,-11);scene.add(rim);
+
+const land=new THREE.Group(),customers=new THREE.Group(),factories=new THREE.Group(),routes=new THREE.Group(),particles=new THREE.Group();
+scene.add(land,customers,factories,routes,particles);
+const outlines=new THREE.Group();scene.add(outlines);
+
+// Simplifies coastline detail without changing the provincial border data's meaning.
+function simplify(points,epsilon=.032){
+  if(points.length<5)return points;
+  const sq=epsilon*epsilon;
+  const keep=new Uint8Array(points.length);keep[0]=1;keep[points.length-1]=1;
+  const stack=[[0,points.length-1]];
+  while(stack.length){
+    const [a,b]=stack.pop();let far=sq,idx=-1;
+    const A=points[a],B=points[b];const dx=B[0]-A[0],dy=B[1]-A[1],den=dx*dx+dy*dy;
+    for(let i=a+1;i<b;i++){
+      const P=points[i],t=den?Math.min(1,Math.max(0,((P[0]-A[0])*dx+(P[1]-A[1])*dy)/den)):0;
+      const xx=A[0]+t*dx-P[0],yy=A[1]+t*dy-P[1];const d=xx*xx+yy*yy;
+      if(d>far){far=d;idx=i;}
     }
-  });group.clear();
+    if(idx>=0){keep[idx]=1;stack.push([a,idx],[idx,b]);}
+  }
+  return points.filter((_,i)=>keep[i]);
 }
-function draw(result){
-  clearObjects(factories);clearObjects(routes);clearObjects(movers);
-  labelRecords=[];sparks=[];labelsEl.replaceChildren();
-  result.selected.forEach(makeFactory);
-  result.connections.forEach((item,i)=>{
-    const a=latlon(item.site[1],item.site[2],1.03);
-    const b=latlon(item.customer[1],item.customer[2],.38);
-    const mid=a.clone().lerp(b,.5);mid.y=Math.max(1.27,.75+a.distanceTo(b)*.22);
-    const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
-    const path=new THREE.BufferGeometry().setFromPoints(curve.getPoints(42));
-    const blue=new THREE.Line(path,new THREE.LineBasicMaterial({color:0x4ebcff,transparent:true,opacity:.8}));routes.add(blue);
-    const bead=new THREE.Mesh(new THREE.SphereGeometry(.115,9,7),new THREE.MeshBasicMaterial({color:0xc4f5ff}));movers.add(bead);
-    sparks.push({bead,curve,offset:i*.079});
+function area(pts){let a=0;for(let i=0,j=pts.length-1;i<pts.length;j=i++)a+=pts[j][0]*pts[i][1]-pts[i][0]*pts[j][1];return a*.5;}
+function toPath(points,Path=THREE.Shape){const path=new Path();path.moveTo(...points[0]);for(let i=1;i<points.length;i++)path.lineTo(...points[i]);path.closePath();return path;}
+function outline(points,bright=false){
+  const pts=points.map(([x,y])=>new THREE.Vector3(x,.25,-y));
+  if(pts.length<3)return;
+  pts.push(pts[0].clone());
+  outlines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:bright?0xbfe9ff:0x82b5d8,transparent:true,opacity:bright?.89:.66})));
+}
+function addRegion(feature,index){
+  const geometry=feature.geometry;
+  if(!geometry)return;
+  const multi=geometry.type==='MultiPolygon'?geometry.coordinates:[geometry.coordinates];
+  const shapes=[];
+  for(const rings of multi){
+    const outer=simplify(rings[0].map(pt=>project(pt[0],pt[1])));
+    if(outer.length<4||Math.abs(area(outer))<.013)continue;
+    const shape=toPath(outer);
+    for(const rawHole of rings.slice(1)){
+      const hole=simplify(rawHole.map(pt=>project(pt[0],pt[1])));
+      if(hole.length>3&&Math.abs(area(hole))>.01)shape.holes.push(toPath(hole,THREE.Path));
+    }
+    shapes.push(shape);outline(outer,true);
+  }
+  if(!shapes.length)return;
+  const geo=new THREE.ExtrudeGeometry(shapes,{depth:.21,steps:1,bevelEnabled:false,curveSegments:2});
+  const palettes=[0x163c56,0x15405b,0x1b4b65,0x123a55,0x19455f,0x1b4258];
+  const mat=new THREE.MeshStandardMaterial({color:palettes[index%palettes.length],metalness:.22,roughness:.75,emissive:0x081b2b,emissiveIntensity:.48,side:THREE.DoubleSide});
+  const mesh=new THREE.Mesh(geo,mat);mesh.rotation.x=-Math.PI/2;mesh.position.y=.014;land.add(mesh);
+}
+
+const labels=[
+  ['BC','British Columbia',-123.2,54.3],['AB','Alberta',-113.5,54.7],['SK','Saskatchewan',-106.7,54.1],
+  ['MB','Manitoba',-98.8,54.2],['ON','Ontario',-86.6,50.4],['QC','Quebec',-71.8,53.2],
+  ['NL','Newfoundland and Labrador',-60,53.3],['NS','Nova Scotia',-63.5,45],
+  ['NB','New Brunswick',-66.3,46.4],['PEI','Prince Edward Island',-63.2,46.6],
+  ['YT','Yukon',-135.3,64.2],['NT','Northwest Territories',-119,64.7],['NU','Nunavut',-92,69.5]
+];
+const tagRecords=[];
+for(const [short,full,lon,lat] of labels){
+  const el=document.createElement('span');el.className='province-label';el.title=full;el.textContent=short;
+  labelLayer.append(el);tagRecords.push({el,point:groundPos(['',lat,lon],.29)});
+}
+
+const dotGeo=new THREE.SphereGeometry(.14,12,8);
+const dotMat=new THREE.MeshStandardMaterial({color:0x82dfff,emissive:0x2ca6f0,emissiveIntensity:1.6});
+function buildDemand(){
+  for(const city of cities){
+    const pt=groundPos(city,.46);const mesh=new THREE.Mesh(dotGeo,dotMat);mesh.position.copy(pt);customers.add(mesh);
+  }
+}
+function factory(city){
+  const group=new THREE.Group();group.position.copy(groundPos(city,.28));
+  const pad=new THREE.Mesh(new THREE.CylinderGeometry(.65,.65,.04,36),new THREE.MeshBasicMaterial({color:0xffbe6c,transparent:true,opacity:.5}));pad.position.y=.02;group.add(pad);
+  const gold=new THREE.MeshStandardMaterial({color:0xe4ad69,metalness:.48,roughness:.45,emissive:0x5c3411,emissiveIntensity:.22});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(.84,.57,.7),gold);body.position.y=.34;group.add(body);
+  const wing=new THREE.Mesh(new THREE.BoxGeometry(.47,.34,.82),gold);wing.position.set(.43,.22,.04);group.add(wing);
+  const pipeMat=new THREE.MeshStandardMaterial({color:0xffdaa0,metalness:.35,roughness:.48});
+  for(const [x,z,height] of [[-.24,-.17,.64],[.17,-.13,.83]]){
+    const chimney=new THREE.Mesh(new THREE.CylinderGeometry(.082,.1,height,9),pipeMat);
+    chimney.position.set(x,.59+height/2-.24,z);group.add(chimney);
+  }
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(.92,.07,.78),pipeMat);roof.position.y=.66;group.add(roof);
+  factories.add(group);
+}
+function clearGroup(group){
+  group.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material){const m=Array.isArray(x.material)?x.material:[x.material];m.forEach(v=>v.dispose());}});
+  group.clear();
+}
+let movers=[];
+function redraw(data){
+  clearGroup(factories);clearGroup(routes);clearGroup(particles);movers=[];
+  data.chosen.forEach(factory);
+  data.assignments.forEach((a,i)=>{
+    const start=groundPos(a.site,.93),end=groundPos(a.city,.48);
+    const mid=start.clone().lerp(end,.5);mid.y=Math.max(1.1,1.2+start.distanceTo(end)*.13);
+    const curve=new THREE.QuadraticBezierCurve3(start,mid,end);
+    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(24)),new THREE.LineBasicMaterial({color:0x54bdfb,transparent:true,opacity:.85}));routes.add(line);
+    const bead=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),new THREE.MeshBasicMaterial({color:0xe0f8ff}));particles.add(bead);
+    movers.push({bead,curve,phase:i*.064});
   });
 }
-// Camera controls: tightly framed North America, modest tilt, no globe rotation.
-const cameraRig={yaw:-.055,pitch:1.02,dist:34.2};
-const target=new THREE.Vector3(.3,0,1.3);
-let drag=null;
-host.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};host.setPointerCapture(e.pointerId)});
-host.addEventListener('pointermove',e=>{
-  if(!drag)return;
-  cameraRig.yaw=Math.max(-.55,Math.min(.55,cameraRig.yaw+(e.clientX-drag.x)*.004));
-  cameraRig.pitch=Math.max(.6,Math.min(1.43,cameraRig.pitch+(e.clientY-drag.y)*.004));
-  drag={x:e.clientX,y:e.clientY};
-});
-host.addEventListener('pointerup',()=>drag=null);host.addEventListener('pointercancel',()=>drag=null);
-host.addEventListener('wheel',e=>{
-  if(!e.ctrlKey)return;e.preventDefault();
-  cameraRig.dist=Math.max(24,Math.min(49,cameraRig.dist+Math.sign(e.deltaY)*2));
-},{passive:false});
-function resize(){
-  const r=host.getBoundingClientRect();if(!r.width||!r.height)return;
-  camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);
-  // Keep factories comfortably visible even on narrow devices.
-  if(r.width<600)cameraRig.dist=Math.max(cameraRig.dist,43);
-}
-const observer=new ResizeObserver(resize);observer.observe(host);window.addEventListener('resize',resize);resize();
-slider.addEventListener('input',()=>{output.textContent=slider.value;});
 function run(){
-  const p=Number(slider.value),result=optimize(p);draw(result);
-  document.getElementById('scenario-label').textContent=String(p).padStart(2,'0')+' Active Factories';
-  document.getElementById('active-count').textContent=String(p).padStart(2,'0');
-  document.getElementById('travel-cost').textContent=relativeCost(result.total);
-  document.getElementById('facility-cost').textContent='$'.repeat(p+1);
+  const p=Number(slider.value),model=bestSites(p);
+  readout.textContent=p;
+  redraw(model);
+  $('active-count').textContent=String(p).padStart(2,'0');
+  $('delivery-cost').textContent=relativeCost(model.total);
+  $('warehouse-cost').textContent='$'.repeat(p+1);
 }
-document.getElementById('run').addEventListener('click',run);run();
-const clock=new THREE.Clock();let active=true;
-function frame(){
-  if(!active)return;requestAnimationFrame(frame);
-  const t=clock.getElapsedTime(),r=cameraRig;
-  camera.position.set(target.x+Math.sin(r.yaw)*Math.cos(r.pitch)*r.dist,target.y+Math.sin(r.pitch)*r.dist,target.z+Math.cos(r.yaw)*Math.cos(r.pitch)*r.dist);
-  camera.lookAt(target);
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for(const s of sparks)s.bead.position.copy(s.curve.getPoint((t*.18+s.offset)%1));
-    for(const f of factories.children)f.scale.setScalar(1+.025*Math.sin(t*2+f.userData.pulse));
-  }
-  const w=host.clientWidth,h=host.clientHeight;
-  for(const item of labelRecords){
-    const p=item.point.clone().project(camera);
-    item.tag.style.display=(p.z<-1||p.z>1||Math.abs(p.x)>1.15||Math.abs(p.y)>1.2)?'none':'block';
-    item.tag.style.left=((p.x+1)/2*w)+'px';
-    item.tag.style.top=((1-p.y)/2*h)+'px';
+slider.addEventListener('input',()=>{readout.textContent=slider.value;});
+$('run-button').addEventListener('click',run);
+
+function resize(){const bounds=host.getBoundingClientRect();if(!bounds.width||!bounds.height)return;camera.aspect=bounds.width/bounds.height;camera.updateProjectionMatrix();renderer.setSize(bounds.width,bounds.height,false);}
+const watcher=new ResizeObserver(resize);watcher.observe(host);window.addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();let running=true;
+function animate(){
+  if(!running)return;
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){for(const m of movers)m.bead.position.copy(m.curve.getPoint((t*.18+m.phase)%1));}
+  for(const tag of tagRecords){
+    const v=tag.point.clone().project(camera);tag.el.style.left=`${(v.x+1)*.5*host.clientWidth}px`;tag.el.style.top=`${(1-v.y)*.5*host.clientHeight}px`;
+    tag.el.style.display=v.z>=1||v.z<=-1?'none':'block';
   }
   renderer.render(scene,camera);
 }
-frame();
-window.addEventListener('pagehide',()=>{active=false;observer.disconnect();renderer.dispose();},{once:true});
-</script>
+
+async function main(){
+  status.textContent='LOADING PROVINCE BOUNDARIES';
+  try{
+    const response=await fetch('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/canada.geojson');
+    if(!response.ok)throw Error('Boundary data unavailable');
+    const data=await response.json();
+    if(!data.features||data.features.length<13)throw Error('Incomplete province boundary data');
+    data.features.forEach(addRegion);
+    buildDemand();run();animate();
+    status.textContent='13 PROVINCES & TERRITORIES · FIXED 3D VIEW';
+  }catch(error){
+    console.error(error);
+    status.textContent='MAP BOUNDARIES COULD NOT LOAD';
+    fallback.style.display='flex';fallback.textContent='Unable to load Canadian province boundaries. Check your connection and refresh.';
+    run();animate();
+  }
+}
+main();
+window.addEventListener('pagehide',()=>{running=false;watcher.disconnect();renderer.dispose();},{once:true});
+  </script>
 </body>
 </html>
