@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-lab.css">
+<link rel="stylesheet" href="styles.css?v=20261229r"><link rel="stylesheet" href="project-lab.css">
 </head>
 <body class="inner-page project-detail">
 <header id="global-header" class="site-header">
@@ -58,5 +58,5 @@ function measure(n,m){let change=n*m,run=total-change-other;return {change,run,a
 function pct(x){return (100*x).toFixed(1)+"%"}function timeline(id,m){let bar=$(id),vals=[m.run,m.change,other];[...bar.children].forEach((s,i)=>{s.style.width=(vals[i]/total*100)+"%";s.textContent=vals[i]/total>.12?vals[i]+" min":""});bar.setAttribute("aria-label",m.run+" running minutes, "+m.change+" setup minutes, "+other+" other downtime minutes")}
 function draw(){const n=+changes.value,d=+duration.value,b=measure(n,75),a=measure(n,d);$("changes-val").textContent=n;$("duration-val").textContent=d;$("before-av").textContent=pct(b.availability)+" available";$("after-av").textContent=pct(a.availability)+" available";timeline("before-bar",b);timeline("after-bar",a);$("before-oee").textContent=pct(b.oee);$("after-oee").textContent=pct(a.oee);$("saved").textContent=(a.run-b.run)+" min";$("oee-delta").textContent="+"+((a.oee-b.oee)*100).toFixed(1)+" percentage points"}
 changes.addEventListener("input",draw);duration.addEventListener("input",draw);$("reset").addEventListener("click",()=>{changes.value=3;duration.value=45;draw()});draw();</script>
-<script src="navigation.js" defer></script>
+<script src="navigation.js?v=20261229r" defer></script>
 </body></html>

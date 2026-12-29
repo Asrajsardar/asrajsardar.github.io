@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-lab.css">
+<link rel="stylesheet" href="styles.css?v=20261229r"><link rel="stylesheet" href="project-lab.css">
 </head>
 <body class="inner-page project-detail">
 <header id="global-header" class="site-header">
@@ -69,5 +69,5 @@ $("good-rate").textContent=s.good.toFixed(1);$("shift-output").textContent=Math.
 const bottleneck=s.p<s.c?"PRESS / FORM":s.c<s.p?"COATING":"BALANCED";$("bottleneck").textContent=bottleneck;
 $("press-card").classList.toggle("bottleneck",s.p<=s.c);$("coat-card").classList.toggle("bottleneck",s.c<=s.p)}
 workers.addEventListener("input",draw);press.addEventListener("input",draw);$("optimize").addEventListener("click",()=>{press.value=optimum(+workers.value).a;draw()});draw();</script>
-<script src="navigation.js" defer></script>
+<script src="navigation.js?v=20261229r" defer></script>
 </body></html>

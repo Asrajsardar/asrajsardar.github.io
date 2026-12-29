@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-lab.css">
+<link rel="stylesheet" href="styles.css?v=20261229r"><link rel="stylesheet" href="project-lab.css">
 </head>
 <body class="inner-page project-detail">
 <header id="global-header" class="site-header">
@@ -57,5 +57,5 @@ const $=id=>document.getElementById(id),slider=$("atm-count"),results=[580,980,1
 function update(){const n=+slider.value,c=results[n-1];$("budget-val").textContent=n;$("covered").textContent=c.toLocaleString("en-US");$("coverage").textContent=(100*c/total).toFixed(2)+"%";$("uncovered").textContent=(total-c).toLocaleString("en-US");$("coverage-note").textContent=n===3?"Three sites achieve full coverage; the reported preferred full-coverage network uses sites B, C and F.":"With this facility budget, some demand remains uncovered. Full coverage needs three ATMs.";document.querySelectorAll("#coverage-bars .bar-row").forEach(row=>{row.style.opacity=+row.dataset.count===n?1:.58;row.querySelector(".timeline").style.outline=+row.dataset.count===n?"2px solid #b7d7ef":"none"})}
 slider.addEventListener("input", update);$("cover-all").addEventListener("click",()=>{slider.value=3;update()});update();
 </script>
-<script src="navigation.js" defer></script>
+<script src="navigation.js?v=20261229r" defer></script>
 </body></html>

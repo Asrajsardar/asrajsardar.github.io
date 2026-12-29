@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-lab.css">
+<link rel="stylesheet" href="styles.css?v=20261229r"><link rel="stylesheet" href="project-lab.css">
 </head>
 <body class="inner-page project-detail">
 <header id="global-header" class="site-header">
@@ -66,5 +66,5 @@ svm:{tn:75,fp:0,fn:24,tp:1,auc:.894,note:"The SVM raised no false alarms in this
 };
 function show(key){const m=models[key];for(const k of ["tn","fp","fn","tp"])by(k).textContent=m[k];const n=m.tn+m.fp+m.fn+m.tp;by("accuracy").textContent=((m.tn+m.tp)/n*100).toFixed(0)+"%";by("recall").textContent=(m.tp/(m.tp+m.fn)*100).toFixed(0)+"%";by("auc").textContent=m.auc.toFixed(3);by("takeaway").textContent=m.note;const tiles=by("tiles");tiles.replaceChildren();for(const k of ["tn","tp","fp","fn"]){for(let i=0;i<m[k];i++){let tile=document.createElement("i");tile.className=k;tile.setAttribute("aria-hidden","true");tiles.append(tile)}}tiles.setAttribute("aria-label",m.tn+" true negatives, "+m.tp+" true positives, "+m.fp+" false positives, "+m.fn+" false negatives");document.querySelectorAll(".model-tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.model===key)))}
 document.querySelectorAll(".model-tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.model)));show("lr");</script>
-<script src="navigation.js" defer></script>
+<script src="navigation.js?v=20261229r" defer></script>
 </body></html>

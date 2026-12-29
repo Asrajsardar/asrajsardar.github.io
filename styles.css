@@ -165,3 +165,318 @@ body.home-page{padding-top:0;}
     transform-origin:center center;
   }
 }
+
+/* Portfolio typography and reading rhythm — shared by all sections.
+   Inner content is editorial and borderless; interactive controls retain a clear affordance. */
+:root{
+  --reading-ink:#edf2f6;
+  --reading-muted:#bac5d0;
+  --reading-label:#a8bed1;
+  --reading-rule:#b4d5ed27;
+}
+body{font-size:17px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body .portfolio-section-heading .section-art-kicker,
+body .sk-main .sk-overline,body .cert-main .cert-overline{font-size:13px;letter-spacing:.075em}
+body .portfolio-section-heading p,body .projects-main .portfolio-section-heading .project-overview,
+body .sk-main .sk-heading p,body .cert-main .cert-heading p{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--reading-muted)}
+/* Modern vector navigation controls. */
+.ui-vector{display:inline-block;width:1em;height:1em;vertical-align:-.10em;flex:none;stroke:currentColor;fill:none}
+#global-header .nav-toggle{border:1px solid #a7c8e538;border-radius:11px;box-shadow:none;color:#e6f1fb;background:#10182088}
+#global-header .nav-toggle .ui-vector{width:24px;height:24px;vertical-align:middle}
+#global-header .nav-toggle .nav-close-icon{display:none}
+#global-header .nav-toggle[aria-expanded="true"] .nav-menu-icon{display:none}
+#global-header .nav-toggle[aria-expanded="true"] .nav-close-icon{display:inline-block}
+#global-header .nav .contact-btn .ui-vector{margin-left:7px;width:14px;height:14px}
+#global-header .nav .contact-btn{border-radius:8px}
+body .cw-arrow .ui-vector,body .exp-arrow .ui-vector,body .cert-arrow .ui-vector,body .sk-arrow .ui-vector{width:20px;height:20px;vertical-align:middle}
+body .cw-item summary:hover,body .cw-item[open] summary,
+body .exp-card summary:hover,body .exp-card[open] summary,
+body .cert-card summary:hover,body .cert-card[open] summary{background:#b7d7ef08}
+/* Projects: open, airy rows within visually distinct subsections. */
+body .projects-main .category-directory{gap:0;border-top:1px solid var(--reading-rule)}
+body .projects-main .project-category{background:transparent;border:0;border-bottom:1px solid var(--reading-rule);border-radius:0;box-shadow:none;overflow:visible}
+body .projects-main .category-toggle{padding:24px 4px;gap:22px;background:transparent}
+body .projects-main .category-toggle:hover,body .projects-main .category-toggle:focus-visible{background:rgb(var(--category-rgb)/.045);border-radius:12px}
+body .projects-main .category-index{background:transparent;border:0;box-shadow:none;border-radius:0;width:58px;height:58px}
+body .projects-main .category-index svg{width:36px;height:36px;filter:drop-shadow(0 2px 7px #0008)}
+body .projects-main .category-index-label{font-size:11px;bottom:0;right:3px;color:var(--reading-label)}
+body .projects-main .category-title{font-size:clamp(24px,2.5vw,34px);font-weight:650;letter-spacing:-.04em;color:var(--reading-ink)}
+body .projects-main .category-scope{font-size:16px;line-height:1.6;color:var(--reading-muted)}
+body .projects-main .category-count{font-size:13px;color:var(--reading-label)}
+body .projects-main .category-count strong{font-size:23px}
+body .projects-main .category-chevron{background:transparent;border:0}
+body .projects-main .category-chevron svg{width:23px;height:23px}
+body .projects-main .category-projects{padding:20px 0 30px 80px;border:0}
+body .projects-main .project-subgroup{margin:0 0 37px}
+body .projects-main .project-subgroup:last-child{margin-bottom:0}
+body .projects-main .subgroup-title{
+  font:650 clamp(23px,2vw,29px)/1.25 var(--font);color:var(--category-accent);
+  letter-spacing:-.025em;text-transform:none;gap:15px;margin:0 0 9px;
+}
+body .projects-main .subgroup-title::before{width:5px;height:19px;border-radius:3px;box-shadow:none}
+body .projects-main .subgroup-title::after{height:1px;background:rgb(var(--category-rgb)/.17)}
+body .projects-main .project-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));column-gap:30px;row-gap:0}
+body .projects-main .project-grid:has(.project-row:only-child){grid-template-columns:minmax(0,1fr)}
+body .projects-main .project-row{
+  border:0;border-bottom:1px solid var(--reading-rule);border-radius:0;
+  background:transparent;box-shadow:none;min-height:0;gap:10px;padding:16px 0 22px;transform:none;
+}
+body .projects-main .project-card-top{gap:12px}
+body .projects-main .project-number{font:500 12px/1.4 var(--mono);letter-spacing:.055em;color:var(--reading-label)}
+body .projects-main .project-arrow{background:transparent;border:0;border-radius:0;width:26px;height:26px}
+body .projects-main .project-arrow svg{width:22px;height:22px}
+body .projects-main .project-info h3{font:550 clamp(20px,1.7vw,24px)/1.3 var(--font);letter-spacing:-.02em;color:var(--reading-ink)}
+body .projects-main .project-info p{font:400 16px/1.6 var(--font);color:var(--reading-muted)}
+body .projects-main .project-status{font:400 13px/1.5 var(--font);letter-spacing:0;text-transform:none;color:#9eb4c8}
+body .projects-main .project-row:hover{background:linear-gradient(90deg,#b7d7ef04,transparent);border-bottom-color:#a8cbe970;box-shadow:none;transform:none}
+body .projects-main .project-row:hover .project-info h3{color:var(--category-accent)}
+body .projects-main .project-row:hover .project-arrow{background:transparent;color:var(--category-accent);border:0}
+/* Coursework: a typographic hierarchy, not a collection of boxed courses. */
+body.coursework-page .cw-list{border-top:1px solid var(--reading-rule)}
+body.coursework-page .cw-item{background:transparent;border-bottom:1px solid var(--reading-rule)}
+body.coursework-page .cw-item summary{padding:24px 7px}
+body.coursework-page .cw-name{color:var(--reading-ink);font-weight:650}
+body.coursework-page .cw-degree{font-size:22px;line-height:1.45;color:#dce8f2}
+body.coursework-page .cw-school{font-size:17px;color:var(--reading-muted)}
+body.coursework-page .cw-content{padding:18px 0 32px 90px}
+body.coursework-page .cw-content .cw-scope{font:500 15px/1.55 var(--font);letter-spacing:0;color:#a7c2d9;border-bottom:1px solid var(--reading-rule);padding:5px 0 17px;margin:0 0 24px}
+body.coursework-page .cw-group{margin:0 0 34px}
+body.coursework-page .cw-group h3{font:650 clamp(23px,2vw,29px)/1.25 var(--font);letter-spacing:-.025em;text-transform:none;color:#b8dcf5;margin:0 0 12px;padding:0;display:flex;align-items:center;gap:13px}
+body.coursework-page .cw-group h3::before{content:"";height:19px;width:5px;border-radius:3px;background:#b8dcf5;flex:none}
+body.coursework-page .cw-group h3::after{content:"";height:1px;flex:1;background:var(--reading-rule)}
+body.coursework-page .cw-courses{border-top:0}
+body.coursework-page .cw-course{background:transparent;border:0;border-bottom:1px solid var(--reading-rule);padding:15px 0;gap:18px;grid-template-columns:minmax(124px,150px) minmax(0,1fr)}
+body.coursework-page .cw-code{font:500 15px/1.5 var(--mono);color:#a5c3dc}
+body.coursework-page .cw-course-title{font:500 19px/1.45 var(--font);color:var(--reading-ink)}
+body.coursework-page .cw-course-tag{font:400 13px/1.45 var(--font);text-transform:none;color:#aebdcb;letter-spacing:0}
+/* Skills directory: section titles and software/method rows, no nested cards. */
+body.skills-page .sk-stats{font-size:16px;color:var(--reading-muted)}
+body.skills-page .sk-stats strong{font-size:20px}
+body.skills-page .sk-search-label{font-size:14px}
+body.skills-page .sk-input{font-size:17px}
+body.skills-page .sk-tip{font-size:15px;color:var(--reading-muted)}
+body.skills-page .sk-examples span{font-size:12px}
+body.skills-page .sk-example{font-size:14px}
+body.skills-page .sk-status{font-size:16px}
+body.skills-page .sk-tab{font-size:15px}
+body.skills-page .sk-dropdown-head strong,body.skills-page .sk-option strong{font-size:18px}
+body.skills-page .sk-dropdown-head p,body.skills-page .sk-option small{font-size:15px}
+body.skills-page .sk-match-kind{font-size:12px}
+body.skills-page .sk-cluster{margin:20px 0 45px}
+body.skills-page .sk-cluster-title{font:650 clamp(27px,2.8vw,37px)/1.15 var(--font);color:var(--reading-ink);letter-spacing:-.04em;margin:0 0 26px}
+body.skills-page .sk-cluster-title span{font-size:15px;color:var(--reading-label);border:0}
+body.skills-page .sk-cluster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:35px 45px}
+body.skills-page .sk-group{padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+body.skills-page .sk-group h3{font:650 clamp(22px,2vw,27px)/1.28 var(--font);color:var(--tone);letter-spacing:-.022em;gap:12px;margin:0 0 11px;padding:0 0 12px;border-bottom:1px solid var(--reading-rule)}
+body.skills-page .sk-group h3 .sk-group-count{font-size:14px;padding:0;background:transparent;border:0;color:var(--reading-label)}
+body.skills-page .sk-group-mark{border:0;background:transparent;box-shadow:none;color:var(--tone);font-size:23px;width:27px;height:30px;border-radius:0}
+body.skills-page .sk-grid{grid-template-columns:1fr;gap:0}
+body.skills-page .sk-card{
+  border:0;border-bottom:1px solid var(--reading-rule);background:transparent;border-radius:0;box-shadow:none;
+  overflow:visible;transform:none;transition:background .2s;
+}
+body.skills-page .sk-card summary{grid-template-columns:36px minmax(0,1fr) 22px;grid-template-rows:auto;gap:14px;padding:16px 0;min-height:0}
+body.skills-page .sk-card-body{grid-column:2;grid-row:1}
+body.skills-page .sk-card .sk-arrow{grid-column:3;grid-row:1;align-self:center;color:var(--reading-label);font-size:20px}
+body.skills-page .sk-card .sk-icon{width:35px;height:35px;color:var(--tone);background:transparent;border:0;border-radius:0;box-shadow:none;font-size:20px;font-weight:650;text-shadow:none;transform:none}
+body.skills-page .sk-card-title{font:550 20px/1.32 var(--font);letter-spacing:-.025em;color:var(--reading-ink)}
+body.skills-page .sk-evidence{font-size:15px;color:var(--reading-muted);margin-top:4px}
+body.skills-page .sk-card-content{padding:4px 0 20px 50px;border:0}
+body.skills-page .sk-card-content p{font-size:16px;line-height:1.6;color:var(--reading-muted);margin:0 0 12px}
+body.skills-page .sk-card-content p.sk-card-intro{font-size:17px;color:#dce7f0}
+body.skills-page .sk-tags{gap:5px 16px}
+body.skills-page .sk-tags li{font:400 14px/1.5 var(--font);padding:0;border:0;background:none;color:#b6cfe1;display:inline-flex;gap:7px;align-items:center}
+body.skills-page .sk-tags li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--tone);flex:none;opacity:.8}
+body.skills-page .sk-links{gap:12px 18px;margin-top:16px}
+body.skills-page .sk-links a{font-size:15px;line-height:1.5;color:#bfdef4;border-bottom-color:#92b7d24a}
+body.skills-page .sk-card[open]{background:#b7d7ef06}
+body.skills-page .sk-card:not([open]):hover{transform:none;box-shadow:none;background:#b7d7ef06;border-bottom-color:#a8cbe970}
+body.skills-page .sk-card:hover .sk-icon{transform:none}
+body.skills-page .sk-priority{padding:3px 0 23px;margin:0 0 24px;border:0;border-bottom:1px solid var(--reading-rule);border-radius:0;background:transparent;box-shadow:none}
+body.skills-page .sk-priority-heading{font-size:25px;font-weight:650;color:#b8dcf5;flex-wrap:wrap;gap:5px 14px}
+body.skills-page .sk-priority-heading span{font-size:15px;color:var(--reading-muted)}
+body.skills-page .sk-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+body.skills-page .sk-priority-grid .sk-card summary{min-height:0}
+body.skills-page .sk-priority-rank{font:500 13px/1.4 var(--font);color:#98c5e7;text-transform:none}
+body.skills-page .sk-card.sk-primary,body.skills-page .sk-card.sk-related{background:#a3d3f309;box-shadow:none;border:0;border-bottom:1px solid var(--reading-rule);border-left:3px solid #b7d7ef;padding-left:10px}
+body.skills-page .sk-card.sk-related{border-left-color:#7199b8}
+body.skills-page .sk-card.sk-selected{outline:1px solid #b7d7ef;outline-offset:2px}
+body.skills-page .sk-full-label{font-size:24px;font-weight:650;color:#b8dcf5}
+body.skills-page .sk-empty{background:transparent;border:0;border-bottom:1px solid var(--reading-rule);border-radius:0;padding:14px 0;font-size:16px}
+/* Experience and credentials: retain brand symbols, remove surrounding panels. */
+body.experience-page .exp-list,body.certifications-page .cert-list{border-top:1px solid var(--reading-rule)}
+body.experience-page .exp-card,body.certifications-page .cert-card{background:transparent;border-bottom:1px solid var(--reading-rule)}
+body.experience-page .exp-card summary,body.certifications-page .cert-card summary{padding:23px 5px}
+body.experience-page .exp-company{font-weight:600;color:var(--reading-ink)}
+body.experience-page .exp-role{font-size:21px;font-weight:550;color:#c9e1f3}
+body.experience-page .exp-intro{font-size:17px;line-height:1.6;color:var(--reading-muted)}
+body.experience-page .exp-meta{font-size:15px;font-family:var(--font);color:#b8dcf5}
+body.experience-page .exp-meta .exp-place{font-size:15px;color:var(--reading-muted)}
+body.experience-page .exp-content,body.certifications-page .cert-content{padding-left:calc(76px + 24px + 5px)}
+body.experience-page .exp-panel h2{font:650 24px/1.25 var(--font);letter-spacing:-.025em;text-transform:none;color:#b8dcf5;margin-bottom:14px}
+body.experience-page .exp-panel p,body.certifications-page .cert-detail p{font-size:18px;line-height:1.65;color:var(--reading-muted)}
+body.experience-page .exp-sector{font:500 15px/1.5 var(--font);padding:0;border:0;color:#b8dcf5}
+body.experience-page .exp-source,body.certifications-page .cert-link{font-size:16px;line-height:1.5}
+body.experience-page .exp-facts dt{font-size:16px;color:#abc1d4}
+body.experience-page .exp-facts dd{font-size:17px;color:var(--reading-ink)}
+body.certifications-page .cert-group h2{font:650 clamp(24px,2.3vw,31px)/1.25 var(--font);letter-spacing:-.025em;text-transform:none;color:#b8dcf5;display:flex;align-items:center;gap:12px;margin:0 0 14px}
+body.certifications-page .cert-group h2::before{content:"";width:5px;height:19px;flex:none;border-radius:3px;background:#b8dcf5}
+body.certifications-page .cert-group h2::after{content:"";height:1px;flex:1;background:var(--reading-rule)}
+body.certifications-page .cert-studying h2{color:#e9c78e}
+body.certifications-page .cert-studying h2::before{background:#e9c78e}
+body.certifications-page .cert-name{font-weight:600;color:var(--reading-ink)}
+body.certifications-page .cert-issuer{font-size:18px;color:var(--reading-muted)}
+body.certifications-page .cert-badge{font:500 14px/1.45 var(--font);letter-spacing:0;text-transform:none;border:0;padding:0;color:#b8dcf5}
+body.certifications-page .cert-studying .cert-badge{color:#e9c78e}
+body.certifications-page .cert-date{font-size:15px;color:var(--reading-muted)}
+body.certifications-page .cert-topics{gap:7px 20px}
+body.certifications-page .cert-topics li{font:400 15px/1.5 var(--font);padding:0;border:0;color:#b8d6ee;display:inline-flex;align-items:center;gap:7px}
+body.certifications-page .cert-topics li::before{content:"";width:5px;height:5px;flex:none;border-radius:50%;background:#a4c8e4}
+/* Homepage and deferred AI area. */
+body.home-page .hero-education-text strong{font-size:17px}
+body.home-page .hero-education-date{font-size:14px}
+body.home-page .hero-education-label{font-size:12px}
+body.home-page .hero-description{font-size:18px;line-height:1.65;color:var(--reading-muted)}
+body.home-page .expertise p,body.home-page .about-belief,body.home-page .contact-row p{font-size:18px;line-height:1.65;color:var(--reading-muted)}
+body.home-page .capability strong{font-size:clamp(18px,2vw,25px)}
+body.home-page .contact-card strong{font-size:19px}
+body.home-page .contact-card small{font-size:16px;color:var(--reading-muted)}
+body.home-page .profile-link{font-size:16px}
+body .inner-main .inner-box{background:transparent;border:0;border-top:1px solid var(--reading-rule);border-bottom:1px solid var(--reading-rule);padding:23px 0;font-size:18px;color:var(--reading-muted)}
+/* Project demonstrations: retain visual stages, controls and charts; readable explanations and results. */
+body.project-detail .lab-intro,body.project-detail .pm-intro,
+body.project-detail .project-title p,body.project-detail .schedule-heading p{font-size:18px;line-height:1.65;color:var(--reading-muted)}
+body.project-detail .lab-panel,body.project-detail .pm-panel{border-radius:20px}
+body.project-detail .lab-panel h2,body.project-detail .pm-panel h2,body.project-detail .panel-head h2{font-size:clamp(25px,3vw,34px);font-weight:650;color:var(--reading-ink);line-height:1.25}
+body.project-detail .lab-panel .lab-desc,body.project-detail .pm-description,
+body.project-detail .panel-head p{font-size:17px;line-height:1.6;color:var(--reading-muted)}
+body.project-detail .lab-stage,body.project-detail .pm-stage{border-radius:12px}
+body.project-detail .lab-kicker,body.project-detail .lab-eyebrow,
+body.project-detail .pm-kicker,body.project-detail .eyebrow-small,body.project-detail .project-label{font-size:13px;letter-spacing:.08em}
+body.project-detail .lab-control label,body.project-detail .pm-controls label,body.project-detail .control label,
+body.project-detail .range-heading span{font:500 14px/1.5 var(--font);letter-spacing:0;color:#c4d9e9}
+body.project-detail .lab-controls button,body.project-detail .model-tabs button,body.project-detail .pm-controls button,
+body.project-detail .controls button,body.project-detail #run-button{font:550 14px/1.4 var(--font);letter-spacing:0;border-radius:10px;min-height:44px}
+body.project-detail .model-control select,body.project-detail .control select{font:400 16px/1.4 var(--font);border-radius:8px}
+body.project-detail .lab-metric,body.project-detail .pm-metric,
+body.project-detail .metrics .metric{border:0;border-bottom:1px solid var(--reading-rule);background:transparent;box-shadow:none}
+body.project-detail .lab-metrics,body.project-detail .pm-metrics{gap:15px}
+body.project-detail .lab-metric span,body.project-detail .pm-metric span,
+body.project-detail .metric .caption,body.project-detail .metric-label{font:500 14px/1.5 var(--font);color:#b9d5ea;letter-spacing:0}
+body.project-detail .lab-metric p,body.project-detail .pm-metric p,
+body.project-detail .metric p,body.project-detail .metric-info{font:400 15px/1.6 var(--font);color:var(--reading-muted)}
+body.project-detail .lab-context h3,body.project-detail .analysis h3{font:650 23px/1.3 var(--font);color:#b8dcf5;letter-spacing:-.02em;margin-bottom:12px}
+body.project-detail .lab-context p,body.project-detail .analysis p,
+body.project-detail .lab-note,body.project-detail .pm-note,body.project-detail .project-note,
+body.project-detail .method,body.project-detail .model-note{font:400 17px/1.65 var(--font);color:var(--reading-muted)}
+body.project-detail .lab-back,body.project-detail .pm-back,body.project-detail .back-link,body.project-detail .back{font:500 14px/1.5 var(--font);letter-spacing:.02em}
+body.project-detail .lab-stage .stage-label,body.project-detail .model-legend,
+body.project-detail .pm-legend,body.project-detail .bar-legend,body.project-detail .flow-legend,
+body.project-detail .stage-legend span,body.project-detail .legend span,body.project-detail .flow-card small,
+body.project-detail .bar-head,body.project-detail .matrix-caption{font:400 13px/1.5 var(--font);color:#b6cadc}
+body.project-detail .model-table{font:400 14px/1.45 var(--font)}
+body.project-detail .model-bar-row,body.project-detail .station-row{font-size:13px}
+/* Comfortable mobile typography and fewer indents so the text can breathe. */
+@media(max-width:780px){
+ body.skills-page .sk-cluster-grid{grid-template-columns:1fr;gap:30px}
+ body .projects-main .category-toggle{grid-template-columns:46px minmax(0,1fr) 24px;gap:7px 13px;padding:19px 0}
+ body .projects-main .category-index{width:44px;height:48px;grid-row:1}
+ body .projects-main .category-index svg{width:31px;height:31px}
+ body .projects-main .category-index-label{font-size:9px}
+ body .projects-main .category-info{grid-column:2;grid-row:1}
+ body .projects-main .category-title{font-size:24px}
+ body .projects-main .category-scope{font-size:15px}
+ body .projects-main .category-count{grid-column:2;grid-row:2;font-size:13px}
+ body .projects-main .category-count strong{font-size:19px}
+ body .projects-main .category-chevron{grid-column:3;grid-row:1;width:24px;height:24px}
+ body .projects-main .category-projects{padding:16px 0 25px}
+ body .projects-main .project-subgroup{margin-bottom:30px}
+ body .projects-main .subgroup-title{font-size:23px;gap:10px;margin-bottom:3px}
+ body .projects-main .subgroup-title::after{min-width:8px}
+ body .projects-main .project-grid{grid-template-columns:1fr}
+ body .projects-main .project-row{padding:15px 2px 21px}
+ body .projects-main .project-info h3{font-size:20px;line-height:1.3}
+ body .projects-main .project-info p{font-size:16px}
+ body.coursework-page .cw-item summary{grid-template-columns:28px minmax(0,1fr) 22px;padding:19px 0;gap:12px}
+ body.coursework-page .cw-name{font-size:clamp(31px,8vw,46px)}
+ body.coursework-page .cw-degree{font-size:19px}
+ body.coursework-page .cw-school{font-size:16px}
+ body.coursework-page .cw-content{padding:12px 0 27px}
+ body.coursework-page .cw-group h3{font-size:23px}
+ body.coursework-page .cw-course{grid-template-columns:1fr;gap:5px;padding:13px 0}
+ body.coursework-page .cw-code{font-size:14px}
+ body.coursework-page .cw-course-title{font-size:18px}
+ body.experience-page .exp-card summary,body.certifications-page .cert-card summary{padding:19px 0;grid-template-columns:48px minmax(0,1fr) 22px;gap:9px 13px}
+ body.experience-page .exp-content,body.certifications-page .cert-content{padding:0 0 23px}
+ body.experience-page .exp-company{font-size:25px;line-height:1.2}
+ body.experience-page .exp-role{font-size:19px}
+ body.experience-page .exp-intro{font-size:16px}
+ body.experience-page .exp-meta{flex-direction:column;align-items:start;gap:4px;font-size:15px}
+ body.experience-page .exp-meta .exp-place{font-size:15px}
+ body.experience-page .exp-panel h2{font-size:23px}
+ body.experience-page .exp-panel p,body.certifications-page .cert-detail p{font-size:17px}
+ body.certifications-page .cert-name{font-size:22px}
+ body.certifications-page .cert-issuer{font-size:17px}
+ body.certifications-page .cert-logo,body.experience-page .exp-logo{width:46px;height:52px}
+ body.certifications-page .cert-logo img,body.experience-page .exp-logo img{max-width:46px;max-height:50px}
+ body.skills-page .sk-priority-grid{grid-template-columns:1fr}
+ body.skills-page .sk-group h3{font-size:23px}
+ body.skills-page .sk-card-title{font-size:19px}
+ body.skills-page .sk-evidence{font-size:15px}
+ body.skills-page .sk-tab{font-size:14px;padding:9px 12px}
+ body.skills-page .sk-search-label{font-size:13px}
+ body.skills-page .sk-tip{font-size:14px}
+ body.skills-page .sk-example{font-size:13px}
+ body.skills-page .sk-input{font-size:16px}
+ body.home-page .hero-education-text strong{font-size:15px}
+ body.home-page .hero-education-label{font-size:10px}
+ body.home-page .hero-education-date{font-size:12px}
+ body.home-page .hero-description,body.home-page .expertise p,body.home-page .about-belief,body.home-page .contact-row p{font-size:17px}
+ body.home-page .contact-card strong{font-size:18px}
+ body.home-page .contact-card small{font-size:15px}
+ body.home-page .profile-link{font-size:15px}
+ body.project-detail .lab-intro,body.project-detail .pm-intro,
+ body.project-detail .project-title p,body.project-detail .schedule-heading p{font-size:17px}
+ body.project-detail .lab-panel .lab-desc,body.project-detail .pm-description,body.project-detail .panel-head p{font-size:16px}
+ body.project-detail .lab-context h3,body.project-detail .analysis h3{font-size:22px}
+ body.project-detail .lab-context p,body.project-detail .analysis p,body.project-detail .lab-note,
+ body.project-detail .pm-note,body.project-detail .project-note,body.project-detail .method,body.project-detail .model-note{font-size:16px}
+ body.project-detail .model-table{font-size:13px}
+ body.project-detail .model-bar-row,body.project-detail .station-row{font-size:12px}
+}
+@media(max-width:540px){
+ body .portfolio-section-heading .section-art-kicker,body .sk-main .sk-overline,body .cert-main .cert-overline{font-size:11px}
+ body .portfolio-section-heading p,body .projects-main .portfolio-section-heading .project-overview,
+ body .sk-main .sk-heading p,body .cert-main .cert-heading p{font-size:18px}
+ body.skills-page .sk-card-content{padding-left:0}
+ body.skills-page .sk-card summary{gap:12px}
+ body.skills-page .sk-tabs{max-width:100%;border-radius:16px}
+ body.skills-page .sk-tab{padding:8px 10px;font-size:13px}
+ body.home-page .hero-education-logo img{width:clamp(103px,32vw,133px)}
+ body.home-page .hero-education{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #global-header .nav-toggle,body .project-row,body .sk-card,body .category-chevron svg,body .ui-vector{transition:none}
+}
+@media(max-width:780px){
+ body.coursework-page .cw-action{gap:0}
+ body.coursework-page .cw-action>span:first-child{display:none}
+}
+
+/* Keep every lab's top spacing aligned with the main directory and prevent map labels from colliding. */
+body.project-detail .lab-main,body.project-detail .pm-main,body.project-detail .project-main,
+body.project-detail .schedule-main{padding-top:clamp(38px,5vw,66px)}
+body.project-detail .metrics{background:transparent;border:0;gap:12px}
+body.project-detail .stage-top,body.project-detail .pm-stage-top{font:500 12px/1.45 var(--font);letter-spacing:.065em;color:#c1d9ed}
+body.project-detail .stage-right,body.project-detail .pm-stage-side{font:400 11px/1.5 var(--font);letter-spacing:.04em;color:#a8bfd0}
+body.project-detail .stage-hint,body.project-detail .pm-stage-bottom,body.project-detail .map-status{font:400 11px/1.45 var(--font);letter-spacing:.03em;color:#a8bfd0}
+body.project-detail .range-values,body.project-detail .control .range-line,body.project-detail .stage-note{font-size:13px;color:#abc1d4}
+body.project-detail .range-panel,body.project-detail .globe-stage{border-radius:12px}
+@media(max-width:680px){
+ body.project-detail .lab-main,body.project-detail .pm-main,body.project-detail .project-main,
+ body.project-detail .schedule-main{padding-top:42px}
+ body.project-detail .stage-top,body.project-detail .pm-stage-top{top:12px;left:12px;right:12px;font-size:11px}
+ body.project-detail .stage-right,body.project-detail .pm-stage-side{top:37px;right:12px;font-size:11px}
+ body.project-detail .stage-hint,body.project-detail .pm-stage-bottom{left:12px;right:12px;bottom:10px}
+ body.project-detail .map-status{left:12px;right:12px;bottom:34px;max-width:calc(100% - 24px);overflow-wrap:anywhere}
+}
