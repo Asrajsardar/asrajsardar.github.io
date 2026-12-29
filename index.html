@@ -61,6 +61,56 @@
       .hero-title{margin-top:20px}
     }
     @media(prefers-reduced-motion:reduce){.hero-education{transition:none}}
+  
+    /* Contact directory: clean flat rows, authentic symbols, subtle depth. */
+    .contact-links{
+      display:grid;gap:0;min-width:min(450px,100%);max-width:100%;
+      border-top:1px solid #9ebad133;
+    }
+    .contact-card{
+      position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 25px;
+      gap:17px;align-items:center;padding:20px 7px;
+      background:transparent;border:0;border-bottom:1px solid #9ebad12b;border-radius:0;
+      box-shadow:none;color:#ecf1f5;
+      transition:background .25s,color .25s;
+    }
+    .contact-card .contact-icon{
+      width:34px;height:34px;display:grid;place-items:center;
+      background:transparent;border:0;border-radius:0;box-shadow:none;color:#b7d7ef;
+      perspective:420px;
+    }
+    .contact-card .contact-icon svg{
+      width:26px;height:26px;filter:drop-shadow(0 3px 5px #0008) drop-shadow(0 0 7px #b7d7ef17);
+      transition:transform .25s ease;
+    }
+    .contact-linkedin .contact-icon{color:#62b1e8}
+    .contact-github .contact-icon{color:#ebf1f6}
+    .contact-card strong{font:550 17px/1.35 var(--font);letter-spacing:-.018em}
+    .contact-card small{font:400 14px/1.5 var(--font);color:#9aabbc;margin-top:3px;overflow-wrap:anywhere}
+    .contact-card .contact-arrow{
+      display:grid;place-items:center;width:25px;height:25px;
+      color:#91b2cd;background:none;border:0;transition:transform .25s,color .25s;
+    }
+    .contact-card .contact-arrow svg{width:20px;height:20px}
+    .contact-card:hover,.contact-card:focus-visible{transform:none;background:linear-gradient(90deg,#9bc6ef0c,#9bc6ef05 80%);color:#fff}
+    .contact-card:hover .contact-icon svg,.contact-card:focus-visible .contact-icon svg{transform:translateY(-2px) rotateY(-9deg)}
+    .contact-card:hover .contact-arrow,.contact-card:focus-visible .contact-arrow{transform:translate(2px,-2px);color:#d8eeff}
+    .profile-link{background:#ffffff04;border:1px solid #9ebad133;box-shadow:none;border-radius:999px;gap:8px;color:#d9e6ef;padding:10px 15px}
+    .profile-link .link-arrow{width:14px;height:14px;color:#9dbcd5}
+    .profile-link:hover,.profile-link:focus-visible{transform:none;background:#b7d7ef0b;border-color:#a8c6dc85}
+    @media(max-width:700px){
+      .contact-links{width:100%;min-width:0}
+      .contact-card{grid-template-columns:32px minmax(0,1fr) 22px;gap:13px;padding:18px 3px}
+      .contact-card .contact-icon{width:30px;height:30px}
+      .contact-card .contact-icon svg{width:24px;height:24px}
+      .contact-card .contact-arrow{width:22px;height:22px}
+      .contact-card .contact-arrow svg{width:18px;height:18px}
+      .contact-card strong{font-size:16px}
+      .contact-card small{font-size:14px}
+      .contact-row{margin-bottom:62px}
+      .profile-link{padding:9px 12px}
+    }
+    @media(prefers-reduced-motion:reduce){.contact-card,.contact-card .contact-icon svg,.contact-card .contact-arrow,.profile-link{transition:none;transform:none}}
   </style>
 
 </head>
@@ -113,13 +163,17 @@
       <h2 class="about-copy reveal" id="about-heading">I’m Asraj Sardar, <span>an Industrial Engineering graduate from Concordia University.</span></h2>
       <p class="about-intro reveal">My focus is manufacturing and production systems, operations research, optimization and process improvement. I use mathematical modelling, simulation and analytics to explore practical engineering challenges, and apply these methods to supply chain systems as well.</p>
       <p class="about-belief reveal">I believe the best systems aren’t simply efficient. They’re thoughtfully designed, measurable, and built to adapt.</p>
-      <div class="about-links reveal" aria-label="Connect with Asraj"><a class="profile-link" href="mailto:asrajsardar1@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email <span aria-hidden="true">↗</span></a><a class="profile-link" href="https://www.linkedin.com/in/asrajsardar/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2.1 6.2v8h2.5v-8H7.1zM8.4 5.7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm3.2 3.5v8h2.5v-4.4c0-1 .5-1.7 1.4-1.7.9 0 1.3.6 1.3 1.7v4.4h2.5v-4.8c0-2.3-1.1-3.4-2.8-3.4-1.3 0-2.1.7-2.5 1.3V9.2z" fill-rule="evenodd"/></svg> LinkedIn <span aria-hidden="true">↗</span></a><a class="profile-link" href="https://github.com/asrajsardar" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg> GitHub <span aria-hidden="true">↗</span></a></div>
+      <div class="about-links reveal" aria-label="Connect with Asraj"><a class="profile-link" href="mailto:asrajsardar1@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="profile-link" href="https://www.linkedin.com/in/asrajsardar/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2.1 6.2v8h2.5v-8H7.1zM8.4 5.7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm3.2 3.5v8h2.5v-4.4c0-1 .5-1.7 1.4-1.7.9 0 1.3.6 1.3 1.7v4.4h2.5v-4.8c0-2.3-1.1-3.4-2.8-3.4-1.3 0-2.1.7-2.5 1.3V9.2z" fill-rule="evenodd"/></svg> LinkedIn <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="profile-link" href="https://github.com/asrajsardar" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16 0C7.16 0 0 7.16 0 16C0 23.08 4.58 29.06 10.94 31.18C11.74 31.32 12.04 30.84 12.04 30.42C12.04 30.04 12.02 28.78 12.02 27.44C8 28.18 6.96 26.46 6.64 25.56C6.46 25.1 5.68 23.68 5 23.3C4.44 23 3.64 22.26 4.98 22.24C6.24 22.22 7.14 23.4 7.44 23.88C8.88 26.3 11.18 25.62 12.1 25.2C12.24 24.16 12.66 23.46 13.12 23.06C9.56 22.66 5.84 21.28 5.84 15.16C5.84 13.42 6.46 11.98 7.48 10.86C7.32 10.46 6.76 8.82 7.64 6.62C7.64 6.62 8.98 6.2 12.04 8.26C13.32 7.9 14.68 7.72 16.04 7.72C17.4 7.72 18.76 7.9 20.04 8.26C23.1 6.18 24.44 6.62 24.44 6.62C25.32 8.82 24.76 10.46 24.6 10.86C25.62 11.98 26.24 13.4 26.24 15.16C26.24 21.3 22.5 22.66 18.94 23.06C19.52 23.56 20.02 24.52 20.02 26.02C20.02 28.16 20 29.88 20 30.42C20 30.84 20.3 31.34 21.1 31.18C27.42 29.06 32 23.06 32 16C32 7.16 24.84 0 16 0V0Z" fill="currentColor"/>
+</svg> GitHub <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-heading"><div class="contact-inner">
       <div class="overline reveal">04 / CONNECT</div>
       <h2 class="reveal" id="contact-heading">LET'S BUILD<br><em>Something.</em></h2>
-      <div class="contact-row reveal"><p>Interested in my industrial engineering work or discussing engineering, manufacturing and operations opportunities? Connect with me by email or on LinkedIn.</p><div class="contact-links" aria-label="Contact details"><a class="contact-card" href="mailto:asrajsardar1@gmail.com"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><strong>Email</strong><small>asrajsardar1@gmail.com</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a><a class="contact-card" href="https://www.linkedin.com/in/asrajsardar/" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2.1 6.2v8h2.5v-8H7.1zM8.4 5.7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm3.2 3.5v8h2.5v-4.4c0-1 .5-1.7 1.4-1.7.9 0 1.3.6 1.3 1.7v4.4h2.5v-4.8c0-2.3-1.1-3.4-2.8-3.4-1.3 0-2.1.7-2.5 1.3V9.2z" fill-rule="evenodd"/></svg></span><span><strong>LinkedIn</strong><small>linkedin.com/in/asrajsardar</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a><a class="contact-card" href="https://github.com/asrajsardar" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></span><span><strong>GitHub</strong><small>github.com/asrajsardar</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a></div></div>
+      <div class="contact-row reveal"><p>Interested in my industrial engineering work or discussing engineering, manufacturing and operations opportunities? Connect with me by email or on LinkedIn.</p><div class="contact-links" aria-label="Contact details"><a class="contact-card contact-email" href="mailto:asrajsardar1@gmail.com"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><strong>Email</strong><small>asrajsardar1@gmail.com</small></span><span class="contact-arrow" aria-hidden="true"><svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="contact-card contact-linkedin" href="https://www.linkedin.com/in/asrajsardar/" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2.1 6.2v8h2.5v-8H7.1zM8.4 5.7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm3.2 3.5v8h2.5v-4.4c0-1 .5-1.7 1.4-1.7.9 0 1.3.6 1.3 1.7v4.4h2.5v-4.8c0-2.3-1.1-3.4-2.8-3.4-1.3 0-2.1.7-2.5 1.3V9.2z" fill-rule="evenodd"/></svg></span><span><strong>LinkedIn</strong><small>linkedin.com/in/asrajsardar</small></span><span class="contact-arrow" aria-hidden="true"><svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="contact-card contact-github" href="https://github.com/asrajsardar" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16 0C7.16 0 0 7.16 0 16C0 23.08 4.58 29.06 10.94 31.18C11.74 31.32 12.04 30.84 12.04 30.42C12.04 30.04 12.02 28.78 12.02 27.44C8 28.18 6.96 26.46 6.64 25.56C6.46 25.1 5.68 23.68 5 23.3C4.44 23 3.64 22.26 4.98 22.24C6.24 22.22 7.14 23.4 7.44 23.88C8.88 26.3 11.18 25.62 12.1 25.2C12.24 24.16 12.66 23.46 13.12 23.06C9.56 22.66 5.84 21.28 5.84 15.16C5.84 13.42 6.46 11.98 7.48 10.86C7.32 10.46 6.76 8.82 7.64 6.62C7.64 6.62 8.98 6.2 12.04 8.26C13.32 7.9 14.68 7.72 16.04 7.72C17.4 7.72 18.76 7.9 20.04 8.26C23.1 6.18 24.44 6.62 24.44 6.62C25.32 8.82 24.76 10.46 24.6 10.86C25.62 11.98 26.24 13.4 26.24 15.16C26.24 21.3 22.5 22.66 18.94 23.06C19.52 23.56 20.02 24.52 20.02 26.02C20.02 28.16 20 29.88 20 30.42C20 30.84 20.3 31.34 21.1 31.18C27.42 29.06 32 23.06 32 16C32 7.16 24.84 0 16 0V0Z" fill="currentColor"/>
+</svg></span><span><strong>GitHub</strong><small>github.com/asrajsardar</small></span><span class="contact-arrow" aria-hidden="true"><svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div></div>
       <footer class="footer"><span>© <span id="year">2026</span> ASRAJ SARDAR</span><span>ENGINEERED WITH PURPOSE</span><a href="#top">BACK TO TOP ↑</a></footer>
     </div></section>
   </main>
