@@ -30,38 +30,37 @@
     @media(max-width:700px){.contact-row{gap:22px}.contact-links{width:100%;min-width:0}.contact-card{padding:13px;grid-template-columns:34px minmax(0,1fr) 18px;gap:10px}.contact-card small{font-size:13px}.about-section .about-copy{margin:25px 0 15px}.about-links{gap:11px}.profile-link{padding:10px 12px}}
     @media(prefers-reduced-motion:reduce){.profile-link,.contact-card{transition:none}.profile-link:hover,.contact-card:hover{transform:none}}
   
-    /* A compact academic identity above the original headline. */
+    /* Discrete academic signature, not a button or a card. */
     .hero-content{padding-top:calc(clamp(205px,24svh,270px) - 81px)}
     .hero-education{
-      pointer-events:auto;display:inline-flex;align-items:center;gap:16px;
-      margin:19px 0 0;padding:10px 15px 10px 12px;max-width:100%;
-      border:1px solid #b7d7ef33;border-radius:12px;
-      color:#e4eaf1;background:linear-gradient(135deg,#172432c9,#0a1018a8);
-      box-shadow:0 7px 22px #0003,inset 0 1px 0 #d1e8fc10;
-      text-decoration:none;transition:border-color .25s,background .25s;
+      pointer-events:auto;display:inline-grid;grid-template-columns:auto minmax(0,1fr) 20px;
+      align-items:center;gap:21px;margin:22px 0 0;padding:7px 0;
+      max-width:100%;color:#e4eaf1;background:transparent;border:0;border-radius:0;
+      text-decoration:none;transition:color .25s;
     }
-    .hero-education-logo{flex:none;display:flex;align-items:center;padding-right:16px;border-right:1px solid #b7d7ef32}
-    .hero-education-logo img{width:140px;height:auto;display:block}
+    .hero-education-logo{display:flex;align-items:center;flex:none}
+    .hero-education-logo img{display:block;width:169px;height:auto;filter:drop-shadow(0 3px 9px #0008)}
     .hero-education-text{min-width:0;display:grid;gap:5px}
-    .hero-education-label{font:10px/1 var(--mono);letter-spacing:.14em;color:#b9c9d7}
-    .hero-education-text strong{font:500 15px/1.25 var(--font);color:#e8edf2}
-    .hero-education-date{font:11px/1.35 var(--font);color:#b9c9d7}
-    .hero-education-arrow{flex:none;width:15px;height:15px;color:#b7d7ef}
-    .hero-education:hover,.hero-education:focus-visible{border-color:#b7d7ef95;background:#192938}
-    .hero-education:focus-visible{outline:2px solid #b7d7ef;outline-offset:4px}
+    .hero-education-label{font:500 10px/1.35 var(--mono);letter-spacing:.16em;color:#ccab84}
+    .hero-education-text strong{font:550 16px/1.3 var(--font);letter-spacing:-.025em;color:#f0efeb}
+    .hero-education-date{font:400 12px/1.4 var(--font);color:#b5c4d2}
+    .hero-education-arrow{width:18px;height:18px;color:#b7d7ef;transition:transform .25s,color .25s}
+    .hero-education:hover .hero-education-arrow,.hero-education:focus-visible .hero-education-arrow{transform:translate(2px,-2px);color:#fff}
+    .hero-education:hover .hero-education-text strong{text-decoration:underline;text-decoration-color:#b7d7ef75;text-underline-offset:4px}
+    .hero-education:focus-visible{outline:1px solid #b7d7ef;outline-offset:6px}
     .hero-title{margin-top:22px}
     @media(max-width:1000px){.hero-content{padding-top:164px}}
     @media(max-width:700px){
       .hero-content{padding-top:calc(clamp(215px,35svh,300px) - 85px)}
-      .hero-education{gap:10px;margin-top:16px;padding:10px 11px 10px 10px;max-width:100%}
-      .hero-education-logo{padding-right:10px}
-      .hero-education-logo img{width:clamp(101px,30vw,126px);height:auto}
-      .hero-education-label{font-size:9px;letter-spacing:.1em}
-      .hero-education-text strong{font-size:13px}
-      .hero-education-arrow{width:12px;height:12px}
+      .hero-education{grid-template-columns:auto minmax(0,1fr) 14px;gap:13px;margin-top:18px;padding:5px 0}
+      .hero-education-logo img{width:clamp(111px,34vw,143px);height:auto}
+      .hero-education-label{font-size:9px;letter-spacing:.13em}
+      .hero-education-text strong{font-size:14px;line-height:1.25}
+      .hero-education-date{font-size:11px}
+      .hero-education-arrow{width:14px;height:14px}
       .hero-title{margin-top:20px}
     }
-    @media(prefers-reduced-motion:reduce){.hero-education{transition:none}}
+    @media(prefers-reduced-motion:reduce){.hero-education,.hero-education-arrow{transition:none;transform:none}}
   
     /* Contact directory: clean flat rows, authentic symbols, subtle depth. */
     .contact-links{
