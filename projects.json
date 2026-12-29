@@ -1,33 +1,6 @@
 [
   {
     "id": "01",
-    "title": "Facility Location Optimization",
-    "category": "Operations Research & Optimization",
-    "description": "Finding better warehouse locations to reduce travel distance.",
-    "url": "facility-location.html",
-    "status": "Interactive Demo",
-    "subgroup": "Facility Location & Coverage"
-  },
-  {
-    "id": "02",
-    "title": "P-Median Optimization",
-    "category": "Operations Research & Optimization",
-    "description": "Finding the best service centre locations so customers travel less.",
-    "url": "p-median.html",
-    "status": "Interactive Demo",
-    "subgroup": "Facility Location & Coverage"
-  },
-  {
-    "id": "03",
-    "title": "Production Scheduling Optimization",
-    "category": "Manufacturing & Production",
-    "description": "Explore machine routing, dispatching rules, makespan and utilization with an interactive job-shop Gantt chart.",
-    "url": "production-scheduling.html",
-    "status": "Interactive Demo",
-    "subgroup": "Scheduling & Resource Planning"
-  },
-  {
-    "id": "04",
     "title": "Production Line Optimization",
     "category": "Manufacturing & Production",
     "description": "Explore labor allocation, machine capacity and bottlenecks in a two-stage production line.",
@@ -36,34 +9,7 @@
     "subgroup": "Factory Design & Line Balancing"
   },
   {
-    "id": "05",
-    "title": "Lean Six Sigma & OEE Improvement",
-    "category": "Simulation & Process Improvement",
-    "description": "Compare changeover time, equipment availability and OEE using a SMED scenario model.",
-    "url": "lean-six-sigma-oee.html",
-    "status": "Academic Project · Interactive Demo",
-    "subgroup": "Lean & Work Measurement"
-  },
-  {
-    "id": "06",
-    "title": "Predictive Maintenance Analytics",
-    "category": "Industrial Analytics",
-    "description": "Compare engine-failure classifiers using test accuracy, recall and confusion matrices.",
-    "url": "predictive-maintenance-analytics.html",
-    "status": "Academic Assignment · Interactive Results",
-    "subgroup": "Reliability & Sensor Analytics"
-  },
-  {
-    "id": "07",
-    "title": "Maximum Demand Coverage",
-    "category": "Operations Research & Optimization",
-    "description": "Compare facility count and service coverage in a seven-node location optimization case.",
-    "url": "maximum-demand-coverage.html",
-    "status": "Academic Assignment · Interactive Results",
-    "subgroup": "Facility Location & Coverage"
-  },
-  {
-    "id": "08",
+    "id": "02",
     "title": "Flashlight Manufacturing Facility Layout",
     "category": "Manufacturing & Production",
     "subgroup": "Factory Design & Line Balancing",
@@ -72,7 +18,7 @@
     "status": "Academic Project · Interactive Demo"
   },
   {
-    "id": "09",
+    "id": "03",
     "title": "Assembly Line Balancing",
     "category": "Manufacturing & Production",
     "subgroup": "Factory Design & Line Balancing",
@@ -81,16 +27,16 @@
     "status": "Original Portfolio Demo"
   },
   {
-    "id": "10",
-    "title": "MRP & Capacity Requirements Planning",
+    "id": "04",
+    "title": "Production Scheduling Optimization",
     "category": "Manufacturing & Production",
-    "subgroup": "Material & Capacity Planning",
-    "description": "Build a time-phased material plan and identify workcenter capacity overloads.",
-    "url": "mrp-capacity-planning.html",
-    "status": "Academic Case Study · Interactive Demo"
+    "description": "Explore machine routing, dispatching rules, makespan and utilization with an interactive job-shop Gantt chart.",
+    "url": "production-scheduling.html",
+    "status": "Interactive Demo",
+    "subgroup": "Scheduling & Resource Planning"
   },
   {
-    "id": "11",
+    "id": "05",
     "title": "Preventive Maintenance Scheduling",
     "category": "Manufacturing & Production",
     "subgroup": "Scheduling & Resource Planning",
@@ -99,16 +45,16 @@
     "status": "Coursework-Inspired Demo"
   },
   {
-    "id": "12",
-    "title": "Capacitated Vehicle Routing",
-    "category": "Operations Research & Optimization",
-    "subgroup": "Transportation & Network Optimization",
-    "description": "Choose capacity-constrained delivery routes that minimize distance and a fixed vehicle cost.",
-    "url": "vehicle-routing-optimization.html",
-    "status": "Academic Assignment · Interactive Demo"
+    "id": "06",
+    "title": "MRP & Capacity Requirements Planning",
+    "category": "Manufacturing & Production",
+    "subgroup": "Material & Capacity Planning",
+    "description": "Build a time-phased material plan and identify workcenter capacity overloads.",
+    "url": "mrp-capacity-planning.html",
+    "status": "Academic Case Study · Interactive Demo"
   },
   {
-    "id": "13",
+    "id": "07",
     "title": "Product Mix & Resource Optimization",
     "category": "Operations Research & Optimization",
     "subgroup": "Mathematical Programming",
@@ -117,7 +63,43 @@
     "status": "Original Portfolio Demo"
   },
   {
-    "id": "14",
+    "id": "08",
+    "title": "Facility Location Optimization",
+    "category": "Operations Research & Optimization",
+    "description": "Finding better warehouse locations to reduce travel distance.",
+    "url": "facility-location.html",
+    "status": "Interactive Demo",
+    "subgroup": "Facility Location & Coverage"
+  },
+  {
+    "id": "09",
+    "title": "P-Median Optimization",
+    "category": "Operations Research & Optimization",
+    "description": "Finding the best service centre locations so customers travel less.",
+    "url": "p-median.html",
+    "status": "Interactive Demo",
+    "subgroup": "Facility Location & Coverage"
+  },
+  {
+    "id": "10",
+    "title": "Maximum Demand Coverage",
+    "category": "Operations Research & Optimization",
+    "description": "Compare facility count and service coverage in a seven-node location optimization case.",
+    "url": "maximum-demand-coverage.html",
+    "status": "Academic Assignment · Interactive Results",
+    "subgroup": "Facility Location & Coverage"
+  },
+  {
+    "id": "11",
+    "title": "Capacitated Vehicle Routing",
+    "category": "Operations Research & Optimization",
+    "subgroup": "Transportation & Network Optimization",
+    "description": "Choose capacity-constrained delivery routes that minimize distance and a fixed vehicle cost.",
+    "url": "vehicle-routing-optimization.html",
+    "status": "Academic Assignment · Interactive Demo"
+  },
+  {
+    "id": "12",
     "title": "Multimodal Distribution Optimization",
     "category": "Operations Research & Optimization",
     "subgroup": "Transportation & Network Optimization",
@@ -126,7 +108,7 @@
     "status": "Academic Project · Interactive Demo"
   },
   {
-    "id": "15",
+    "id": "13",
     "title": "Discrete-Event Production Simulation",
     "category": "Simulation & Process Improvement",
     "subgroup": "Discrete-Event Simulation",
@@ -135,7 +117,16 @@
     "status": "Original Portfolio Demo"
   },
   {
-    "id": "16",
+    "id": "14",
+    "title": "Lean Six Sigma & OEE Improvement",
+    "category": "Simulation & Process Improvement",
+    "description": "Compare changeover time, equipment availability and OEE using a SMED scenario model.",
+    "url": "lean-six-sigma-oee.html",
+    "status": "Academic Project · Interactive Demo",
+    "subgroup": "Lean & Work Measurement"
+  },
+  {
+    "id": "15",
     "title": "Time Study & Standard Work",
     "category": "Simulation & Process Improvement",
     "subgroup": "Lean & Work Measurement",
@@ -144,7 +135,7 @@
     "status": "Original Portfolio Demo"
   },
   {
-    "id": "17",
+    "id": "16",
     "title": "Statistical Process Control & Capability",
     "category": "Simulation & Process Improvement",
     "subgroup": "Quality Engineering",
@@ -153,7 +144,25 @@
     "status": "Original Portfolio Demo"
   },
   {
+    "id": "17",
+    "title": "Predictive Maintenance Analytics",
+    "category": "Industrial Analytics",
+    "description": "Compare engine-failure classifiers using test accuracy, recall and confusion matrices.",
+    "url": "predictive-maintenance-analytics.html",
+    "status": "Academic Assignment · Interactive Results",
+    "subgroup": "Reliability & Sensor Analytics"
+  },
+  {
     "id": "18",
+    "title": "Sensor Data Clustering",
+    "category": "Industrial Analytics",
+    "subgroup": "Reliability & Sensor Analytics",
+    "description": "Visualize how unsupervised clustering groups similar sensor records.",
+    "url": "sensor-data-clustering.html",
+    "status": "Academic Assignment · Interactive Demo"
+  },
+  {
+    "id": "19",
     "title": "Demand Forecasting & Model Evaluation",
     "category": "Industrial Analytics",
     "subgroup": "Demand & Inventory Analytics",
@@ -162,21 +171,12 @@
     "status": "Academic Case Study · Interactive Demo"
   },
   {
-    "id": "19",
+    "id": "20",
     "title": "Inventory Optimization & Safety Stock",
     "category": "Industrial Analytics",
     "subgroup": "Demand & Inventory Analytics",
     "description": "Explore EOQ, reorder point, lead time and a target cycle service level.",
     "url": "inventory-optimization.html",
     "status": "Academic Case Study · Interactive Demo"
-  },
-  {
-    "id": "20",
-    "title": "Sensor Data Clustering",
-    "category": "Industrial Analytics",
-    "subgroup": "Reliability & Sensor Analytics",
-    "description": "Visualize how unsupervised clustering groups similar sensor records.",
-    "url": "sensor-data-clustering.html",
-    "status": "Academic Assignment · Interactive Demo"
   }
 ]

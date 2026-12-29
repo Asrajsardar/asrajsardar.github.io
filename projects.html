@@ -241,7 +241,7 @@
     if (!failed) document.getElementById("project-overview").textContent = projects.length + " projects · 4 disciplines · Academic work and interactive demos";
     list.setAttribute("aria-busy","false");
   }
-  fetch("projects.json")
+  fetch("projects.json?v=20261229n")
     .then(response => {
       if (!response.ok) throw new Error("Projects not found");
       return response.json();
