@@ -5,7 +5,8 @@
     "category": "Operations Research & Optimization",
     "description": "Finding better warehouse locations to reduce travel distance.",
     "url": "facility-location.html",
-    "status": "Interactive Demo"
+    "status": "Interactive Demo",
+    "subgroup": "Facility Location & Coverage"
   },
   {
     "id": "02",
@@ -13,7 +14,8 @@
     "category": "Operations Research & Optimization",
     "description": "Finding the best service centre locations so customers travel less.",
     "url": "p-median.html",
-    "status": "Interactive Demo"
+    "status": "Interactive Demo",
+    "subgroup": "Facility Location & Coverage"
   },
   {
     "id": "03",
@@ -21,7 +23,8 @@
     "category": "Manufacturing & Production",
     "description": "Explore machine routing, dispatching rules, makespan and utilization with an interactive job-shop Gantt chart.",
     "url": "production-scheduling.html",
-    "status": "Interactive Demo"
+    "status": "Interactive Demo",
+    "subgroup": "Scheduling & Resource Planning"
   },
   {
     "id": "04",
@@ -29,7 +32,8 @@
     "category": "Manufacturing & Production",
     "description": "Explore labor allocation, machine capacity and bottlenecks in a two-stage production line.",
     "url": "production-line-optimization.html",
-    "status": "Academic Project · Interactive Demo"
+    "status": "Academic Project · Interactive Demo",
+    "subgroup": "Factory Design & Line Balancing"
   },
   {
     "id": "05",
@@ -37,7 +41,8 @@
     "category": "Simulation & Process Improvement",
     "description": "Compare changeover time, equipment availability and OEE using a SMED scenario model.",
     "url": "lean-six-sigma-oee.html",
-    "status": "Academic Project · Interactive Demo"
+    "status": "Academic Project · Interactive Demo",
+    "subgroup": "Lean & Work Measurement"
   },
   {
     "id": "06",
@@ -45,7 +50,8 @@
     "category": "Industrial Analytics",
     "description": "Compare engine-failure classifiers using test accuracy, recall and confusion matrices.",
     "url": "predictive-maintenance-analytics.html",
-    "status": "Academic Assignment · Interactive Results"
+    "status": "Academic Assignment · Interactive Results",
+    "subgroup": "Reliability & Sensor Analytics"
   },
   {
     "id": "07",
@@ -53,6 +59,124 @@
     "category": "Operations Research & Optimization",
     "description": "Compare facility count and service coverage in a seven-node location optimization case.",
     "url": "maximum-demand-coverage.html",
-    "status": "Academic Assignment · Interactive Results"
+    "status": "Academic Assignment · Interactive Results",
+    "subgroup": "Facility Location & Coverage"
+  },
+  {
+    "id": "08",
+    "title": "Flashlight Manufacturing Facility Layout",
+    "category": "Manufacturing & Production",
+    "subgroup": "Factory Design & Line Balancing",
+    "description": "Optimize interdepartmental material flow and floor arrangement for a flashlight factory.",
+    "url": "flashlight-facility-layout.html",
+    "status": "Academic Project · Interactive Demo"
+  },
+  {
+    "id": "09",
+    "title": "Assembly Line Balancing",
+    "category": "Manufacturing & Production",
+    "subgroup": "Factory Design & Line Balancing",
+    "description": "Assign precedence-constrained assembly tasks to stations and compare cycle time, efficiency and staffing needs.",
+    "url": "assembly-line-balancing.html",
+    "status": "Original Portfolio Demo"
+  },
+  {
+    "id": "10",
+    "title": "MRP & Capacity Requirements Planning",
+    "category": "Manufacturing & Production",
+    "subgroup": "Material & Capacity Planning",
+    "description": "Build a time-phased material plan and identify workcenter capacity overloads.",
+    "url": "mrp-capacity-planning.html",
+    "status": "Academic Case Study · Interactive Demo"
+  },
+  {
+    "id": "11",
+    "title": "Preventive Maintenance Scheduling",
+    "category": "Manufacturing & Production",
+    "subgroup": "Scheduling & Resource Planning",
+    "description": "Schedule a flow-shop around a maintenance window and compare feasible job sequences.",
+    "url": "preventive-maintenance-scheduling.html",
+    "status": "Coursework-Inspired Demo"
+  },
+  {
+    "id": "12",
+    "title": "Capacitated Vehicle Routing",
+    "category": "Operations Research & Optimization",
+    "subgroup": "Transportation & Network Optimization",
+    "description": "Choose capacity-constrained delivery routes that minimize distance and a fixed vehicle cost.",
+    "url": "vehicle-routing-optimization.html",
+    "status": "Academic Assignment · Interactive Demo"
+  },
+  {
+    "id": "13",
+    "title": "Product Mix & Resource Optimization",
+    "category": "Operations Research & Optimization",
+    "subgroup": "Mathematical Programming",
+    "description": "Maximize production contribution under material-processing and labor-hour constraints.",
+    "url": "product-mix-optimization.html",
+    "status": "Original Portfolio Demo"
+  },
+  {
+    "id": "14",
+    "title": "Multimodal Distribution Optimization",
+    "category": "Operations Research & Optimization",
+    "subgroup": "Transportation & Network Optimization",
+    "description": "Compare direct road shipment against a road-and-sea distribution alternative.",
+    "url": "multimodal-transport-optimization.html",
+    "status": "Academic Project · Interactive Demo"
+  },
+  {
+    "id": "15",
+    "title": "Discrete-Event Production Simulation",
+    "category": "Simulation & Process Improvement",
+    "subgroup": "Discrete-Event Simulation",
+    "description": "Model workcenter queues, throughput, waiting time and equipment utilization.",
+    "url": "discrete-event-production-simulation.html",
+    "status": "Original Portfolio Demo"
+  },
+  {
+    "id": "16",
+    "title": "Time Study & Standard Work",
+    "category": "Simulation & Process Improvement",
+    "subgroup": "Lean & Work Measurement",
+    "description": "Calculate normal time, standard time, allowance and planned hourly output.",
+    "url": "time-study-standard-work.html",
+    "status": "Original Portfolio Demo"
+  },
+  {
+    "id": "17",
+    "title": "Statistical Process Control & Capability",
+    "category": "Simulation & Process Improvement",
+    "subgroup": "Quality Engineering",
+    "description": "Interpret subgroup control limits, process drift, Cp and Cpk.",
+    "url": "statistical-process-control.html",
+    "status": "Original Portfolio Demo"
+  },
+  {
+    "id": "18",
+    "title": "Demand Forecasting & Model Evaluation",
+    "category": "Industrial Analytics",
+    "subgroup": "Demand & Inventory Analytics",
+    "description": "Compare moving averages and exponential smoothing using one-step forecast error.",
+    "url": "demand-forecasting.html",
+    "status": "Academic Case Study · Interactive Demo"
+  },
+  {
+    "id": "19",
+    "title": "Inventory Optimization & Safety Stock",
+    "category": "Industrial Analytics",
+    "subgroup": "Demand & Inventory Analytics",
+    "description": "Explore EOQ, reorder point, lead time and a target cycle service level.",
+    "url": "inventory-optimization.html",
+    "status": "Academic Case Study · Interactive Demo"
+  },
+  {
+    "id": "20",
+    "title": "Sensor Data Clustering",
+    "category": "Industrial Analytics",
+    "subgroup": "Reliability & Sensor Analytics",
+    "description": "Visualize how unsupervised clustering groups similar sensor records.",
+    "url": "sensor-data-clustering.html",
+    "status": "Academic Assignment · Interactive Demo"
   }
 ]
