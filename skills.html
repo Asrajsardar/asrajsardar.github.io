@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090c"><meta name="description" content="Search Asraj Sardar's industrial engineering skills and software, including related tools and methods.">
 <title>Skills &amp; Software | Asraj Sardar</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><style>.skills-page{background:#08090c}
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=d626e26"><style>.skills-page{background:#08090c}
 .sk-main{max-width:1500px;margin:auto;padding:clamp(30px,5vw,66px) var(--pad) 65px;min-height:calc(100vh - 150px);position:relative;isolation:isolate}
 .sk-main::before{content:"";position:absolute;inset:0 0 auto;height:650px;background:radial-gradient(ellipse at 86% 18%,#314b6b30 0%,#10182418 34%,transparent 70%);z-index:-1;pointer-events:none}
 .sk-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,360px);align-items:center;gap:30px;position:relative;margin:0 0 24px;min-height:200px}
@@ -122,6 +122,37 @@
 @media(max-width:540px){.sk-main{padding-top:30px}.sk-heading{display:block;min-height:0;margin-bottom:20px;padding-right:0}.sk-heading h1{font-size:clamp(43px,10.4vw,58px)}.sk-heading p{font-size:16px;max-width:100%}.sk-art{display:none}.sk-overline{font-size:10px;letter-spacing:.07em;padding:6px 9px}.sk-stats{font-size:12px;gap:8px 13px;margin-top:12px}.sk-stats strong{font-size:15px}.sk-search{padding:15px 12px 13px;border-radius:20px}.sk-search-label{font-size:13px}.sk-search-form{grid-template-columns:19px minmax(0,1fr) auto auto;gap:6px;padding:6px 7px 6px 10px;border-radius:12px}.sk-magnifier{width:18px;height:18px}.sk-input{font-size:16px}.sk-clear{font-size:20px;padding:4px}.sk-go{font-size:12px;padding:9px 11px;border-radius:8px}.sk-tip{font-size:12px}.sk-example{font-size:12px;padding:5px 9px}.sk-option{grid-template-columns:minmax(0,1fr);gap:4px;padding:11px 10px}.sk-match-kind{font-size:10px}.sk-dropdown-head{padding:13px}.sk-tabs{border-radius:17px;gap:3px;padding:4px}.sk-tab{padding:8px 11px;font-size:12px}.sk-cluster-title{font-size:21px}.sk-group{padding:14px 11px 16px;border-radius:17px}.sk-group h3{font-size:15px}.sk-grid{gap:8px}.sk-card summary{grid-template-columns:minmax(0,1fr) 11px;grid-template-rows:31px auto;gap:6px;padding:11px 9px;min-height:123px;align-items:start}.sk-card .sk-icon{grid-row:1;grid-column:1}.sk-card-body{grid-row:2;grid-column:1/-1}.sk-card .sk-arrow{grid-row:1;grid-column:2}.sk-icon{width:31px;height:31px;font-size:12px;border-radius:9px}.sk-card-title{font-size:15px}.sk-evidence{font-size:11px}.sk-priority{padding:13px 11px 17px;border-radius:17px}.sk-priority-heading{font-size:15px}.sk-priority-heading span{font-size:11px}.sk-priority-grid{gap:8px}.sk-priority-grid .sk-card summary{min-height:145px}.sk-priority-rank{font-size:10px}.sk-card-content{padding:12px 9px}.sk-bottom,.sk-footer{flex-wrap:wrap;font-size:11px}}
 @media(max-width:360px){.sk-priority-grid{grid-template-columns:1fr}.sk-priority-grid .sk-card summary{min-height:86px;grid-template-columns:36px minmax(0,1fr) 12px;grid-template-rows:auto;align-items:center}.sk-priority-grid .sk-card-body{grid-row:1;grid-column:2}.sk-priority-grid .sk-arrow{grid-row:1;grid-column:3}.sk-grid{grid-template-columns:1fr}.sk-grid .sk-card summary{min-height:78px;grid-template-columns:36px minmax(0,1fr) 12px;grid-template-rows:auto;align-items:center}.sk-grid .sk-card-body{grid-row:1;grid-column:2}.sk-grid .sk-arrow{grid-row:1;grid-column:3}}
 @media(prefers-reduced-motion:reduce){.sk-float{animation:none}.sk-arrow,.sk-card,.sk-icon,.sk-search-form{transition:none}}
+
+/* Sleek, compact search console; preserve the existing ranked search behavior. */
+.sk-search{background:radial-gradient(ellipse at 12% 0%,#243b4d55,transparent 58%),#101820;border:1px solid #a4c7e02c;border-radius:25px;box-shadow:0 12px 35px #0004,inset 0 1px 0 #d0edff12}
+.sk-search-label{font:500 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#bcd5e9;margin:0 0 12px 3px}
+.sk-search-label::before{content:"";width:7px;height:7px;background:#a8d8fc;border-radius:50%;box-shadow:0 0 11px #9dd6ff9a}
+.sk-search-form{grid-template-columns:24px minmax(0,1fr) auto auto;gap:12px;padding:6px 6px 6px 17px;border-radius:999px;border:1px solid #9ebed34a;background:#080d13;box-shadow:inset 0 3px 13px #0007}
+.sk-search-form:focus-within{border-color:#9ed1ff91;box-shadow:0 0 0 3px #acd7ff18,0 0 24px #90c5ff10}
+.sk-magnifier{width:23px;height:23px;color:#a3c9e4}
+.sk-input{font-size:17px;color:#eef7ff;min-height:42px}
+.sk-go{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border-radius:999px;min-width:44px;padding:0 19px;background:linear-gradient(145deg,#cbeaff,#85b2d8);box-shadow:inset 0 1px 0 #ffffffa8,0 4px 12px #0006;font:600 14px var(--font)}
+.sk-go svg{width:20px;height:20px;flex-shrink:0}
+.sk-clear{display:grid;place-items:center;width:36px;height:36px;padding:7px;border-radius:50%;flex-shrink:0}
+.sk-clear[hidden]{display:none}.sk-clear svg{width:20px;height:20px}
+.sk-tip{font-size:13px;line-height:1.55;color:#9fadc0;margin:11px 3px 0}
+.sk-examples{gap:6px;margin:10px 2px 0}.sk-examples span{color:#8fa7be;font:11px var(--mono);letter-spacing:.035em;text-transform:uppercase}
+.sk-example{border:1px solid #94b9d22b;background:#a3c9e00d;color:#bed5e9;box-shadow:none;padding:6px 12px;font-size:12px}
+.sk-dropdown{border-radius:20px;top:calc(100% + 10px);border-color:#8eafc64d;background:linear-gradient(150deg,#192b39,#101923)}
+@media(max-width:540px){
+.sk-search{padding:15px 13px 14px;border-radius:22px}
+.sk-search-label{font-size:11px;margin-bottom:10px}
+.sk-search-form{grid-template-columns:19px minmax(0,1fr) auto auto;gap:8px;padding:5px 5px 5px 12px}
+.sk-magnifier{width:19px;height:19px}
+.sk-input{font-size:16px;min-height:42px;padding:7px 0}
+.sk-go{width:44px;height:44px;min-height:44px;min-width:44px;padding:0}
+.sk-go span{display:none}
+.sk-go svg{width:22px;height:22px}
+.sk-clear{width:34px;height:40px;padding:7px}
+.sk-tip{font-size:12px}
+.sk-examples{gap:5px;margin-top:9px}
+.sk-example{padding:5px 9px;font-size:12px}
+}
 </style></head>
 <body class="inner-page skills-page">
 <header id="global-header" class="site-header">
@@ -140,13 +171,13 @@
 </header>
 <main class="sk-main">
 <div class="sk-heading"><div><span class="sk-overline">ENGINEERING TOOLKIT</span><h1>Skills &amp; Software<span>.</span></h1><p>Explore my industrial engineering methods, software and technical learning. Find a tool or discover related capabilities.</p><div class="sk-stats"><span><strong>11</strong> software tools</span><span><strong>10</strong> engineering methods</span></div></div><div class="sk-art" aria-hidden="true"><div class="sk-orbit"></div><div class="sk-orbit second"></div><div class="sk-float" style="--x:40%;--y:30%;--s:104px;--delay:0s"><div class="sk-cube"><span class="sk-face front">∑</span><span class="sk-face back"></span><span class="sk-face right"></span><span class="sk-face left"></span><span class="sk-face top"></span><span class="sk-face bottom"></span></div></div><div class="sk-float" style="--x:14%;--y:23%;--s:46px;--delay:-2s"><div class="sk-cube"><span class="sk-face front">◫</span><span class="sk-face back"></span><span class="sk-face right"></span><span class="sk-face left"></span><span class="sk-face top"></span><span class="sk-face bottom"></span></div></div><div class="sk-float" style="--x:73%;--y:52%;--s:53px;--delay:-4s"><div class="sk-cube"><span class="sk-face front">▥</span><span class="sk-face back"></span><span class="sk-face right"></span><span class="sk-face left"></span><span class="sk-face top"></span><span class="sk-face bottom"></span></div></div><div class="sk-float" style="--x:69%;--y:8%;--s:30px;--delay:-1s"><div class="sk-cube"><span class="sk-face front"></span><span class="sk-face back"></span><span class="sk-face right"></span><span class="sk-face left"></span><span class="sk-face top"></span><span class="sk-face bottom"></span></div></div><span class="sk-node" style="--x:27%;--y:74%"></span><span class="sk-node" style="--x:85%;--y:25%"></span></div></div>
-<section class="sk-search" aria-label="Find a skill or tool"><label class="sk-search-label" for="sk-input">Find a software or skill</label>
+<section class="sk-search" aria-label="Find a skill or tool"><label class="sk-search-label" for="sk-input">Find a skill or tool</label>
 <form class="sk-search-form" id="sk-form" role="search"><svg class="sk-magnifier" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" stroke-linecap="round"/></svg>
-<input class="sk-input" id="sk-input" type="text" autocomplete="off" placeholder="Search software, e.g. Gurobi" maxlength="100" role="combobox" aria-autocomplete="list" aria-controls="sk-options" aria-expanded="false" aria-describedby="sk-search-hint"><button type="button" class="sk-clear" id="sk-clear" aria-label="Clear search" hidden>×</button><button type="submit" class="sk-go">Search ↗</button>
+<input class="sk-input" id="sk-input" type="text" autocomplete="off" placeholder="Search skills or software" enterkeyhint="search" autocapitalize="none" spellcheck="false" maxlength="100" role="combobox" aria-autocomplete="list" aria-controls="sk-options" aria-expanded="false" aria-describedby="sk-search-hint"><button type="button" class="sk-clear" id="sk-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button><button type="submit" class="sk-go" aria-label="Search"><span>Search</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
 <div class="sk-dropdown" id="sk-dropdown" hidden><div class="sk-dropdown-head" id="sk-dropdown-head"></div><ul class="sk-options" id="sk-options" role="listbox" aria-label="Search suggestions"></ul></div>
 </form>
-<p id="sk-search-hint" class="sk-tip">Exact matches and related tools appear as you type. Related suggestions are not claims of experience with the software you searched.</p>
-<div class="sk-examples"><span>Try a search:</span><button type="button" class="sk-example" data-query="CPLEX">CPLEX</button><button type="button" class="sk-example" data-query="Gurobi">Gurobi</button><button type="button" class="sk-example" data-query="AnyLogic">AnyLogic</button><button type="button" class="sk-example" data-query="Tableau">Tableau</button><button type="button" class="sk-example" data-query="SolidWorks">SolidWorks</button><button type="button" class="sk-example" data-query="SAP">SAP</button></div>
+<p id="sk-search-hint" class="sk-tip">Find exact matches or related alternatives. Suggestions do not imply experience with unlisted tools.</p>
+<div class="sk-examples"><span>Try:</span><button type="button" class="sk-example" data-query="CPLEX">CPLEX</button><button type="button" class="sk-example" data-query="Gurobi">Gurobi</button><button type="button" class="sk-example" data-query="AnyLogic">AnyLogic</button><button type="button" class="sk-example" data-query="Tableau">Tableau</button><button type="button" class="sk-example" data-query="SolidWorks">SolidWorks</button><button type="button" class="sk-example" data-query="SAP">SAP</button></div>
 </section>
 <p class="sk-status" id="sk-status" role="status" aria-live="polite">21 listed skills &amp; tools</p>
 <section class="sk-priority" id="sk-priority" aria-label="Priority search results" hidden><h2 class="sk-priority-heading">Priority matches <span>Best relevance first</span></h2><div class="sk-priority-grid" id="sk-priority-grid"></div></section><div id="sk-empty" class="sk-empty" hidden></div><div class="sk-full-label" id="sk-full-label" hidden>Full directory</div>
