@@ -14,5 +14,13 @@
     "description": "Finding the best service centre locations so customers travel less.",
     "url": "p-median.html",
     "status": "Interactive Demo"
+  },
+  {
+    "id": "03",
+    "title": "Production Scheduling Optimization",
+    "category": "Manufacturing & Production",
+    "description": "Explore machine routing, dispatching rules, makespan and utilization with an interactive job-shop Gantt chart.",
+    "url": "production-scheduling.html",
+    "status": "Interactive Demo"
   }
 ]
