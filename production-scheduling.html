@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<title>Production Scheduling Optimization | Asraj Sardar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.schedule-main{max-width:1180px;margin:auto;padding:116px 5.5% 100px}
+.schedule-kicker,.eyebrow-small{font:11px 'DM Mono',monospace;letter-spacing:.13em;color:var(--accent);text-transform:uppercase}
+.schedule-heading{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:35px;align-items:end;margin:24px 0 42px}
+.schedule-heading h1{font-size:clamp(44px,7.5vw,83px);font-weight:500;line-height:1.02;letter-spacing:-.07em;margin:0}
+.schedule-heading p{font-size:14px;line-height:1.8;color:#a0afbe;margin:0 0 5px}
+.schedule-panel{background:#0f151d;border:1px solid #2c3d4b}
+.panel-head{padding:25px 28px 22px;border-bottom:1px solid #293846;display:flex;justify-content:space-between;gap:20px;align-items:start}
+.panel-head h2{font-weight:500;font-size:clamp(23px,3vw,32px);letter-spacing:-.04em;margin:9px 0 8px}
+.panel-head p{max-width:610px;color:#93a9bb;font-size:12px;line-height:1.65;margin:0}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#70d2ad;box-shadow:0 0 12px #70d2ad5c;margin-right:7px}
+.panel-mark{white-space:nowrap;color:#9cb2c6;font:10px 'DM Mono',monospace;letter-spacing:.08em;margin-top:4px}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:15px;padding:21px 27px;align-items:end;border-bottom:1px solid #293846;background:#111b26}
+.control label{display:block;font:10px 'DM Mono',monospace;color:#adc4d8;letter-spacing:.11em;margin-bottom:11px}
+.control input,.control select{width:100%;accent-color:#b7d7ef}
+.control select{min-height:42px;background:#0b121a;border:1px solid #42566a;color:#edf4f9;padding:0 12px;font:12px 'DM Mono',monospace;border-radius:0}
+.control input{min-height:38px;cursor:pointer}
+.control .range-line{display:flex;justify-content:space-between;align-items:center;gap:15px;font:10px 'DM Mono',monospace;color:#708fa9}
+.control output{color:#e8f4ff;font-size:15px}
+#run-schedule{height:45px;padding:0 22px;background:#b7d7ef;border:1px solid #b7d7ef;color:#0b151e;font:600 11px 'DM Mono',monospace;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+#run-schedule:hover{background:#def0ff}
+.stage{padding:27px 28px 16px;position:relative}
+.stage-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:20px}
+.stage-heading h3{font:11px 'DM Mono',monospace;letter-spacing:.13em;font-weight:500;color:#d9e7f3;margin:0}
+.stage-note{font:10px 'DM Mono',monospace;color:#7290a7}
+.gantt-scroll{overflow-x:auto;max-width:100%;padding-bottom:7px}
+.gantt-board{min-width:620px}
+.machine-row{display:grid;grid-template-columns:75px 1fr;align-items:center;gap:13px;margin-bottom:15px}
+.machine-label{color:#b1c8da;font:11px 'DM Mono',monospace;white-space:nowrap}
+.machine-track{height:56px;position:relative;border-left:1px solid #425d76;border-bottom:1px solid #263749;background:repeating-linear-gradient(to right,#35516b42 0,#35516b42 1px,transparent 1px,transparent 10%);overflow:hidden}
+.job-block{position:absolute;top:5px;height:45px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#09131b;font:600 11px 'DM Mono',monospace;white-space:nowrap;border:1px solid #ffffff44;transform-origin:left;animation:revealJob .65s both}
+.job-block span{display:block;overflow:hidden;text-overflow:clip}
+@keyframes revealJob{from{transform:scaleX(0);opacity:.35}to{transform:scaleX(1);opacity:1}}
+.gantt-axis{display:grid;grid-template-columns:75px 1fr;gap:13px}
+.axis-ticks{position:relative;height:25px;color:#7897ac;font:9px 'DM Mono',monospace}
+.axis-ticks span{position:absolute;top:2px;transform:translateX(-50%)}
+.axis-ticks span:first-child{transform:none}
+.axis-ticks span:last-child{transform:translateX(-100%)}
+.legend{display:flex;gap:15px 19px;flex-wrap:wrap;padding:4px 28px 23px;border-bottom:1px solid #293846}
+.legend span{font:10px 'DM Mono',monospace;color:#a1b8c9;display:inline-flex;gap:7px;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#293846;border-bottom:1px solid #293846}
+.metric{padding:23px 26px;background:#101820}
+.metric .caption{font:10px 'DM Mono',monospace;color:#9fb3c5;letter-spacing:.11em}
+.metric strong{display:block;font-size:clamp(25px,3.4vw,37px);font-weight:500;color:#eaf3fa;margin:11px 0 5px;letter-spacing:-.06em}
+.metric p{font-size:11px;color:#839aaf;margin:0;line-height:1.6}
+.metric:nth-child(2) strong{color:#87dbbc}
+.analysis{padding:23px 28px 26px;display:grid;grid-template-columns:1fr 1fr;gap:25px 45px}
+.analysis h3{font:11px 'DM Mono',monospace;color:#d3e3ef;letter-spacing:.1em;margin:0 0 10px}
+.analysis p{font-size:12px;line-height:1.8;color:#95aabe;margin:0}
+.method{font-size:12px;line-height:1.85;color:#90a5b7;max-width:950px;margin:23px 0 0}
+.back{display:inline-block;margin:33px 0 0;color:var(--accent);font:11px 'DM Mono',monospace;letter-spacing:.08em}
+.project-detail #global-header .nav a[href="projects.html"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+@media(max-width:760px){.schedule-main{padding:103px 5% 75px}.schedule-heading{grid-template-columns:1fr;gap:17px}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1 / -1}.panel-head{padding:21px 18px}.stage{padding:21px 16px 12px}.legend{padding:6px 17px 19px}.metric{padding:18px 14px}.analysis{padding:20px 17px;grid-template-columns:1fr;gap:18px}.panel-mark{display:none}}
+@media(max-width:490px){.controls{grid-template-columns:1fr;padding:17px}.stage-note{font-size:9px}.metrics{grid-template-columns:1fr}.metric{padding:17px 20px}.schedule-heading h1{font-size:clamp(43px,10vw,67px)}}
+@media(prefers-reduced-motion:reduce){.job-block{animation:none}}
+</style>
+</head>
+<body class="inner-page project-detail">
+<header id="global-header" class="site-header">
+<a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+<button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+<nav id="global-nav" class="nav" aria-label="Main navigation">
+<a href="projects.html">PROJECTS</a><a href="coursework.html">COURSEWORK</a><a href="experience.html">WORK EXPERIENCE</a><a href="certifications.html">CERTIFICATIONS</a><a href="ai.html">AI</a><a href="skills.html">SKILLS &amp; SOFTWARE</a><a href="index.html#about">ABOUT</a><a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
+</nav></header>
+<main class="schedule-main">
+<div class="schedule-kicker">PROJECT 03 / MANUFACTURING & PRODUCTION</div>
+<div class="schedule-heading">
+<h1>Production Scheduling<br>Optimization.</h1>
+<p>Allocate jobs across machines, respect operation sequences, and compare dispatching rules. Explore how scheduling choices affect makespan, utilization, and late deliveries.</p>
+</div>
+<section class="schedule-panel" aria-label="Interactive job-shop scheduling demonstration">
+<div class="panel-head">
+<div><div class="eyebrow-small"><i class="status-dot"></i>INTERACTIVE FACTORY MODEL</div><h2>Machine Scheduling Lab</h2><p>Each product follows its own machine routing. Change the workload and dispatching rule, then calculate a feasible schedule.</p></div>
+<div class="panel-mark">03 MACHINES / SAMPLE DATA</div>
+</div>
+<div class="controls">
+<div class="control"><label for="job-count">PRODUCTION JOBS</label><input type="range" id="job-count" min="3" max="6" value="5" step="1"><div class="range-line"><span>03</span><output id="job-output" for="job-count">05 JOBS</output><span>06</span></div></div>
+<div class="control"><label for="dispatch-rule">DISPATCHING RULE</label><select id="dispatch-rule"><option value="spt">SPT — Shortest Processing Time</option><option value="edd">EDD — Earliest Due Date</option><option value="fifo">FIFO — First In, First Out</option></select></div>
+<button type="button" id="run-schedule">RUN SCHEDULE ↗</button>
+</div>
+<div class="stage">
+<div class="stage-heading"><h3>GANTT / MACHINE TIMELINE</h3><span class="stage-note" id="chart-status" aria-live="polite">CALCULATING SCHEDULE</span></div>
+<div class="gantt-scroll"><div class="gantt-board" id="gantt-board" role="img" aria-label="Gantt chart showing scheduled jobs across three machines"></div></div>
+</div>
+<div class="legend" id="job-legend" aria-label="Job colors"></div>
+<div class="metrics" aria-live="polite">
+<div class="metric"><div class="caption">MAKESPAN</div><strong id="makespan">—</strong><p>Time until the last job is completed</p></div>
+<div class="metric"><div class="caption">MACHINE UTILIZATION</div><strong id="utilization">—</strong><p>Average busy time / available time</p></div>
+<div class="metric"><div class="caption">LATE JOBS</div><strong id="late-jobs">—</strong><p>Jobs finished after their due date</p></div>
+</div>
+<div class="analysis">
+<div><h3>ENGINEERING OBJECTIVE</h3><p>Construct a non-preemptive job-shop schedule that respects each job’s operation order and avoids overlapping operations on the same machine. Compare heuristic outcomes, rather than assuming one dispatching rule is always optimal.</p></div>
+<div><h3>MODEL ASSUMPTIONS</h3><p>Three machines, one operation per machine per job, all jobs available at time zero, no setup or transport time. Times are illustrative units. SPT, EDD and FIFO are dispatching heuristics, not mathematical proofs of optimality.</p></div>
+</div>
+</section>
+<p class="method"><strong style="color:#d1e2ef;font-weight:500">Portfolio demonstration.</strong> Fictional production data are used to demonstrate scheduling logic. This is not presented as a completed university, internship, or employer project. The Gantt chart is computed from operation precedence, machine availability, and the selected dispatching rule.</p>
+<a class="back" href="projects.html?category=manufacturing-production">← BACK TO MANUFACTURING PROJECTS</a>
+</main>
+<script src="navigation.js" defer></script>
+<script>
+(function(){
+"use strict";
+const jobs=[
+{id:"J1",due:17,route:[[0,3],[1,4],[2,2]]},
+{id:"J2",due:18,route:[[1,4],[2,3],[0,2]]},
+{id:"J3",due:21,route:[[2,3],[0,5],[1,2]]},
+{id:"J4",due:19,route:[[0,2],[2,4],[1,3]]},
+{id:"J5",due:24,route:[[1,3],[0,4],[2,3]]},
+{id:"J6",due:26,route:[[2,4],[1,2],[0,5]]}
+];
+const colors=["#9fd2ea","#eec28a","#93d6bc","#c6b7ef","#e6aebe","#b1c7d6"];
+const count=document.getElementById("job-count");
+const out=document.getElementById("job-output");
+const rule=document.getElementById("dispatch-rule");
+const board=document.getElementById("gantt-board");
+const legend=document.getElementById("job-legend");
+const status=document.getElementById("chart-status");
+const button=document.getElementById("run-schedule");
+function schedule(active,method){
+const ready=active.map(()=>0),next=active.map(()=>0),machineFree=[0,0,0],operations=[],completed=[];
+let iterations=0;
+while(next.some(n=>n<3)&&iterations++<50){
+const available=[];
+for(let j=0;j<active.length;j++){
+if(next[j]>=3)continue;
+const op=active[j].route[next[j]];
+available.push({j:j,m:op[0],dur:op[1],start:Math.max(ready[j],machineFree[op[0]])});
+}
+available.sort((a,b)=>{
+if(a.start!==b.start)return a.start-b.start;
+if(method==="spt"&&a.dur!==b.dur)return a.dur-b.dur;
+if(method==="edd"&&active[a.j].due!==active[b.j].due)return active[a.j].due-active[b.j].due;
+return a.j-b.j;
+});
+const op=available[0];
+const end=op.start+op.dur;
+operations.push({j:op.j,m:op.m,start:op.start,end:end,duration:op.dur});
+ready[op.j]=end;machineFree[op.m]=end;next[op.j]++;
+}
+const makespan=Math.max(...ready);
+const busy=operations.reduce((sum,op)=>sum+op.duration,0);
+const late=active.filter((job,i)=>ready[i]>job.due).length;
+return {operations:operations,makespan:makespan,utilization:busy/(3*makespan)*100,late:late};
+}
+function make(tag,className,text){
+const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;
+}
+function render(){
+const active=jobs.slice(0,Number(count.value));
+const model=schedule(active,rule.value);
+const horizon=Math.ceil(model.makespan/5)*5;
+board.replaceChildren();legend.replaceChildren();
+for(let m=0;m<3;m++){
+const row=make("div","machine-row");const label=make("div","machine-label","MACHINE 0"+(m+1));const track=make("div","machine-track");
+model.operations.filter(op=>op.m===m).sort((a,b)=>a.start-b.start).forEach(op=>{
+const block=make("div","job-block");block.style.left=op.start/horizon*100+"%";block.style.width=op.duration/horizon*100+"%";block.style.background=colors[op.j];block.style.animationDelay=(op.start/Math.max(1,model.makespan)*.65)+"s";
+block.title=active[op.j].id+" | Machine "+(m+1)+" | "+op.start+"–"+op.end;
+block.append(make("span","",active[op.j].id));track.append(block);
+});row.append(label,track);board.append(row);
+}
+const axis=make("div","gantt-axis");axis.append(make("div","machine-label","TIME"));
+const ticks=make("div","axis-ticks");
+for(let t=0;t<=horizon;t+=5){const tick=make("span","",String(t));tick.style.left=(t/horizon*100)+"%";ticks.append(tick);}
+axis.append(ticks);board.append(axis);
+active.forEach((job,i)=>{const item=make("span","");const swatch=make("i","");swatch.style.background=colors[i];item.append(swatch,document.createTextNode(job.id+" · DUE "+job.due));legend.append(item);});
+document.getElementById("makespan").textContent=model.makespan+" units";
+document.getElementById("utilization").textContent=model.utilization.toFixed(1)+"%";
+document.getElementById("late-jobs").textContent=String(model.late).padStart(2,"0")+" / "+active.length;
+const names={spt:"SPT",edd:"EDD",fifo:"FIFO"};
+status.textContent=names[rule.value]+" / "+active.length+" JOBS / "+model.operations.length+" OPERATIONS";
+board.setAttribute("aria-label","Gantt chart, "+names[rule.value]+", "+active.length+" jobs, makespan "+model.makespan+" time units");
+}
+count.addEventListener("input",()=>{out.textContent=String(count.value).padStart(2,"0")+" JOBS";render();});
+rule.addEventListener("change",render);
+button.addEventListener("click",()=>{render();status.textContent+=" / UPDATED";});
+render();
+})();
+</script>
+</body></html>
