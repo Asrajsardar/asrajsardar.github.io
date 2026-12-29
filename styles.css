@@ -151,3 +151,17 @@ body.home-page{padding-top:0;}
 @media(max-width:800px){.portfolio-section-heading{grid-template-columns:minmax(0,1fr) 190px;gap:10px;min-height:155px}.section-art{transform:scale(.7);transform-origin:center right}}
 @media(max-width:540px){.portfolio-section-heading{display:block;min-height:0;margin-bottom:24px;gap:0}.projects-main .portfolio-section-heading h1,.cw-heading.portfolio-section-heading h1,.exp-heading.portfolio-section-heading h1,.inner-main .portfolio-section-heading h1{font-size:clamp(43px,10.4vw,58px)}.portfolio-section-heading .section-art-kicker{font-size:10px;letter-spacing:.07em;padding:6px 9px}.section-art{display:none}}
 @media(prefers-reduced-motion:reduce){.section-art-float{animation:none}}
+
+/* Preserve the dimensional header artwork on phones, without altering desktop. */
+@media(max-width:540px){
+  .portfolio-section-heading .section-art,
+  .sk-heading .sk-art,
+  .cert-heading .cert-art{
+    display:block;
+    width:min(100%,330px);
+    height:210px;
+    margin:-12px auto -24px;
+    transform:scale(.82);
+    transform-origin:center center;
+  }
+}
