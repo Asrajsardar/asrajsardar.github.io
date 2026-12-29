@@ -1,18 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skills &amp; Software | Asraj Sardar</title><link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Mono:wght@400;500&family=Italiana&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><style>
-.inner-main{max-width:1100px;margin:auto;padding:90px 6% 110px;}
-.inner-label{font:12px 'DM Mono',monospace;color:#b7d7ef;letter-spacing:3px;}
-.inner-main h1{font-size:clamp(48px,8vw,100px);letter-spacing:-3px;margin:50px 0 55px;line-height:1.1;}
-.inner-box{padding:45px;border:1px solid #333843;background:#11151c;color:#aeb7c5;line-height:1.75;}
-.inner-box + .inner-box{margin-top:20px;}
-.inner-box h2{font-size:26px;color:#f0efeb;margin:0 0 14px;}
-.inner-box p{margin:0;}
-@media(max-width:600px){.inner-main{padding:65px 6%;}.inner-box{padding:25px;}}
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090c"><meta name="description" content="Search Asraj Sardar's industrial engineering skills and software, including related tools and methods.">
+<title>Skills &amp; Software | Asraj Sardar</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><style>.sk-main{max-width:1500px;margin:auto;padding:clamp(44px,7vh,90px) var(--pad) 64px;min-height:calc(100vh - 150px)}
+.sk-heading{margin-bottom:32px}
+.sk-overline{display:flex;gap:12px;align-items:center;color:var(--accent);font:13px var(--mono);letter-spacing:.10em}
+.sk-overline::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 11px #b7d7ef55}
+.sk-heading h1{margin:17px 0 10px;font-size:clamp(48px,7.5vw,110px);letter-spacing:-.075em;line-height:1.03;font-weight:500}
+.sk-heading h1 span{color:var(--accent)}
+.sk-heading p{font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:#b9bec7;margin:0;max-width:900px}
+.sk-search{position:relative;z-index:10;background:#111820;border:1px solid #536376;padding:clamp(18px,3vw,30px);margin-bottom:26px}
+.sk-search-label{display:block;color:var(--accent);font:13px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}
+.sk-search-form{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;border:1px solid #657b90;background:#0d1117;padding:9px 11px 9px 16px}
+.sk-search-form:focus-within{outline:2px solid #b7d7ef80;border-color:var(--accent)}
+.sk-magnifier{width:23px;height:23px;color:var(--accent);flex:none}
+.sk-input{width:100%;min-width:0;background:none;color:var(--ink);border:none;outline:none;font:18px/1.6 var(--font);padding:4px 0}
+.sk-input::placeholder{color:#8c9aaa}
+.sk-clear{color:#a8b9c8;background:transparent;border:0;cursor:pointer;font-size:21px;line-height:1;padding:8px}
+.sk-go{border:1px solid #7596ad;color:#e1edf5;background:#243848;font:13px var(--mono);letter-spacing:.06em;padding:12px 16px;cursor:pointer;white-space:nowrap}
+.sk-go:hover{background:#304c61}
+.sk-tip{font-size:14px;color:#b6c1ce;line-height:1.5;margin:11px 0 0}
+.sk-examples{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.sk-examples span{font:12px var(--mono);color:#a9b7c6;margin-right:3px}
+.sk-example{border:1px solid #485664;background:#17212b;color:#c5d9ea;font:13px var(--mono);padding:6px 9px;cursor:pointer}
+.sk-example:hover,.sk-example:focus-visible{border-color:var(--accent);color:var(--ink)}
+.sk-dropdown{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:100;background:#11171e;border:1px solid #657b90;box-shadow:0 16px 36px #000a;max-height:min(440px,55vh);overflow:auto;overscroll-behavior:contain}
+.sk-dropdown[hidden]{display:none}
+.sk-dropdown-head{padding:15px 16px 12px;border-bottom:1px solid #354350}
+.sk-dropdown-head strong{display:block;color:#e0edf6;font-size:16px;font-weight:600;line-height:1.5}
+.sk-dropdown-head p{font-size:14px;color:#b4c1cd;margin:5px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.sk-options{list-style:none;margin:0;padding:0}
+.sk-option{cursor:pointer;padding:13px 16px;border-bottom:1px solid #2b3540;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;color:#e0e7ef}
+.sk-option:hover,.sk-option[aria-selected="true"]{background:#243442}
+.sk-option strong{display:block;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.sk-option small{display:block;font-size:13px;color:#a9bfd2;margin-top:3px;line-height:1.4}
+.sk-match-kind{font:11px/1.5 var(--mono);color:#b7d7ef;text-transform:uppercase;white-space:nowrap}
+.sk-tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:26px 0 17px}
+.sk-tab{border:1px solid #43515f;color:#c6d7e5;background:#121820;padding:10px 14px;cursor:pointer;font:13px var(--mono);letter-spacing:.04em}
+.sk-tab[aria-pressed="true"]{background:#b7d7ef;color:#10141a;border-color:#b7d7ef}
+.sk-status{font-size:15px;line-height:1.6;color:#b6c1ce;margin:0 0 25px;overflow-wrap:anywhere}
+.sk-status strong{color:#e2edf2;font-weight:550}
+.sk-group{margin:28px 0 39px}
+.sk-group[hidden]{display:none}
+.sk-group h2{margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--accent);font:14px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.sk-group h2 span{color:#9babbb;font-size:12px;white-space:nowrap}
+.sk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.sk-card{background:#11161d;border:1px solid #35404d;min-width:0}
+.sk-card[hidden]{display:none}
+.sk-card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:9px 14px;align-items:start;padding:20px 21px;min-height:150px;transition:background .2s}
+.sk-card summary::-webkit-details-marker{display:none}
+.sk-card summary:hover,.sk-card[open] summary{background:#1b2732}
+.sk-card summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.sk-card-title{font-size:clamp(22px,2vw,30px);font-weight:500;color:var(--ink);letter-spacing:-.035em;line-height:1.19;overflow-wrap:anywhere}
+.sk-evidence{display:block;font:12px/1.5 var(--mono);color:#a9c7dd;margin:7px 0 9px;text-transform:uppercase;letter-spacing:.04em}
+.sk-card-intro{display:block;font-size:16px;line-height:1.55;color:#bfc9d4}
+.sk-arrow{font-size:25px;line-height:1;color:var(--accent);transform:rotate(0);transition:transform .25s}
+.sk-card[open] .sk-arrow{transform:rotate(180deg)}
+.sk-card-content{border-top:1px solid #35404d;padding:18px 21px 21px}
+.sk-card-content p{font-size:15px;color:#afbac6;line-height:1.5;margin:0 0 10px}
+.sk-tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0}
+.sk-tags li{border:1px solid #475a6b;color:#c7d9e8;font:12px/1.5 var(--mono);padding:6px 9px}
+.sk-links{display:flex;flex-wrap:wrap;gap:13px;margin-top:16px}
+.sk-links a{color:#b7d7ef;font-size:15px;line-height:1.5;border-bottom:1px solid #61788a;padding-bottom:4px}
+.sk-empty{border:1px solid #46515d;padding:22px;color:#cdd6df;font-size:16px;line-height:1.6;margin-top:20px}
+.sk-empty[hidden]{display:none}
+.sk-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:20px;color:#9ca8b5;font:12px/1.5 var(--mono);letter-spacing:.07em}
+.sk-bottom a{color:#cad9e7;border-bottom:1px solid #708597;padding-bottom:6px}
+.sk-footer{border-top:1px solid #282c34;padding:22px var(--pad);display:flex;justify-content:space-between;color:#9aa5b2;font:12px/1.5 var(--mono);letter-spacing:.08em;gap:12px}
+@media(max-width:760px){.sk-grid{grid-template-columns:1fr}.sk-card summary{min-height:auto}.sk-search{margin-bottom:19px}.sk-heading h1{font-size:clamp(47px,10vw,76px)}}
+@media(max-width:520px){.sk-main{padding-top:40px}.sk-heading{margin-bottom:23px}.sk-heading h1{font-size:clamp(43px,11.3vw,60px)}.sk-search{padding:15px 11px}.sk-search-form{gap:6px;padding:6px 7px 6px 9px}.sk-magnifier{width:18px;height:18px}.sk-input{font-size:16px}.sk-clear{padding:6px;font-size:18px}.sk-go{font-size:11px;padding:9px 8px;letter-spacing:0}.sk-tip{font-size:13px}.sk-option{grid-template-columns:minmax(0,1fr);gap:4px;padding:11px 12px}.sk-match-kind{font-size:10px}.sk-dropdown-head{padding:11px 12px}.sk-card summary{padding:17px 15px}.sk-card-content{padding:14px 15px 17px}.sk-tab{padding:9px 11px;font-size:12px}.sk-group h2{font-size:13px}.sk-bottom,.sk-footer{flex-wrap:wrap;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.sk-arrow,.sk-card summary{transition:none}}
+/* CV-inspired compact boxes and search results in ranked order. */
+.sk-search{margin-bottom:17px}
+.sk-status{margin:12px 0 15px}
+.sk-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.sk-group{margin:24px 0 29px}
+.sk-group h2{font-size:14px;margin:0 0 9px}
+.sk-card{border-radius:5px;background:#11171f;border:1px solid #3d4b59;transition:border-color .2s,background .2s;overflow:hidden}
+.sk-card summary{padding:14px 14px;min-height:92px;grid-template-columns:minmax(0,1fr) 16px;gap:9px;align-items:center}
+.sk-card-title{font-size:clamp(17px,1.45vw,21px);line-height:1.26;letter-spacing:-.02em;color:#e4edf4}
+.sk-evidence{font-size:11px;margin:5px 0 0;color:#a9bbc9;line-height:1.4;letter-spacing:.025em;text-transform:none}
+.sk-arrow{font-size:18px}
+.sk-card-intro{font-size:15px;line-height:1.6;color:#c1ccd7;margin:0 0 10px}
+.sk-card-content{padding:13px 14px 16px}
+.sk-card-content p{font-size:14px}
+.sk-tags li{font-size:11px;padding:5px 7px}
+.sk-links{gap:9px;margin-top:11px}
+.sk-links a{font-size:13px}
+.sk-full-label{color:#b7d7ef;font:13px/1.5 var(--mono);letter-spacing:.09em;margin:28px 0 10px;display:flex;align-items:center;gap:12px}
+.sk-full-label::after{content:"";flex:1;border-top:1px solid #35404d}
+.sk-full-label[hidden]{display:none}
+.sk-priority{padding:16px 0 21px;border-bottom:1px solid #35404d;margin:0 0 18px}
+.sk-priority[hidden]{display:none}
+.sk-priority-heading{display:flex;gap:10px;align-items:center;margin:0 0 10px;color:#b7d7ef;text-transform:uppercase;font:13px/1.5 var(--mono);letter-spacing:.08em}
+.sk-priority-heading span{color:#9baabb;font:13px/1.5 var(--font);text-transform:none;letter-spacing:0}
+.sk-priority-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sk-priority-grid .sk-card summary{min-height:110px}
+.sk-priority-rank{display:block;margin-bottom:6px;color:#b7d7ef;font:11px/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.sk-card.sk-primary{border-color:#96c6e5;background:#1e3040;box-shadow:0 0 0 1px #b7d7ef24}
+.sk-card.sk-primary .sk-card-title{color:#f1f8ff}
+.sk-card.sk-related{border-color:#577389;background:#17232e}
+.sk-card.sk-related .sk-priority-rank{color:#a2c0d8}
+.sk-card.sk-selected{outline:2px solid #c9e5f8;outline-offset:2px}
+.sk-card.sk-primary summary:hover,.sk-card.sk-related summary:hover{background:#273b4a}
+.sk-empty{margin:0 0 18px;padding:14px 16px}
+@media(max-width:1100px){.sk-grid,.sk-priority-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.sk-grid,.sk-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-card summary{min-height:92px}.sk-priority-grid .sk-card summary{min-height:108px}}
+@media(max-width:400px){.sk-grid,.sk-priority-grid{gap:8px}.sk-card summary{padding:11px 9px;gap:4px;grid-template-columns:minmax(0,1fr) 12px}.sk-card-title{font-size:17px}.sk-evidence{font-size:11px;overflow-wrap:anywhere}.sk-arrow{font-size:15px}.sk-card-content{padding:11px 9px}.sk-priority-grid .sk-card summary{min-height:106px}}
 </style></head>
-<body class="inner-page">
+<body class="inner-page skills-page">
 <header id="global-header" class="site-header">
   <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
   <button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
@@ -27,6 +122,195 @@
     <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
   </nav>
 </header>
-<main class="inner-main"><div class="inner-label">CAPABILITIES &amp; TOOLS</div><h1>Skills &amp; Software.</h1>
-<div class="inner-box"><h2>Technical Skills</h2><p>Content will be added here.</p></div><div class="inner-box"><h2>Software &amp; Tools</h2><p>Content will be added here.</p></div>
-</main><script src="navigation.js" defer></script></body></html>
+<main class="sk-main">
+<div class="sk-heading"><span class="sk-overline">CAPABILITIES / ENGINEERING TOOLKIT</span><h1>Skills &amp; Software<span>.</span></h1><p>Explore my industrial engineering methods, software and technical learning. Search for a tool, or discover related capabilities from my portfolio.</p></div>
+<section class="sk-search" aria-label="Find a skill or tool"><label class="sk-search-label" for="sk-input">Find a software or skill</label>
+<form class="sk-search-form" id="sk-form" role="search"><svg class="sk-magnifier" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" stroke-linecap="round"/></svg>
+<input class="sk-input" id="sk-input" type="text" autocomplete="off" placeholder="Search software, e.g. Gurobi" maxlength="100" role="combobox" aria-autocomplete="list" aria-controls="sk-options" aria-expanded="false" aria-describedby="sk-search-hint"><button type="button" class="sk-clear" id="sk-clear" aria-label="Clear search" hidden>×</button><button type="submit" class="sk-go">SEARCH</button>
+<div class="sk-dropdown" id="sk-dropdown" hidden><div class="sk-dropdown-head" id="sk-dropdown-head"></div><ul class="sk-options" id="sk-options" role="listbox" aria-label="Search suggestions"></ul></div>
+</form>
+<p id="sk-search-hint" class="sk-tip">Exact matches and related tools appear as you type. Related suggestions are not claims of experience with the software you searched.</p>
+<div class="sk-examples"><span>TRY:</span><button type="button" class="sk-example" data-query="CPLEX">CPLEX</button><button type="button" class="sk-example" data-query="Gurobi">Gurobi</button><button type="button" class="sk-example" data-query="AnyLogic">AnyLogic</button><button type="button" class="sk-example" data-query="Tableau">Tableau</button><button type="button" class="sk-example" data-query="SolidWorks">SolidWorks</button><button type="button" class="sk-example" data-query="SAP">SAP</button></div>
+</section>
+<p class="sk-status" id="sk-status" role="status" aria-live="polite">21 listed skills &amp; tools</p>
+<section class="sk-priority" id="sk-priority" aria-label="Priority search results" hidden><h2 class="sk-priority-heading">Priority matches <span>Best relevance first</span></h2><div class="sk-priority-grid" id="sk-priority-grid"></div></section><div id="sk-empty" class="sk-empty" hidden></div><div class="sk-full-label" id="sk-full-label" hidden>Full directory</div>
+<div class="sk-tabs" aria-label="Filter directory"><button type="button" class="sk-tab" data-kind-filter="all" aria-pressed="true">ALL</button><button type="button" class="sk-tab" data-kind-filter="tool" aria-pressed="false">SOFTWARE &amp; TOOLS</button><button type="button" class="sk-tab" data-kind-filter="method" aria-pressed="false">ENGINEERING SKILLS</button></div>
+
+<div id="sk-directory">
+<section class="sk-group" data-group-kind="tool" aria-label="Optimization &amp; Simulation"><h2>Optimization &amp; Simulation <span class="sk-group-count">03</span></h2><div class="sk-grid"><details class="sk-card" id="cplex" data-kind="tool"><summary><span><span class="sk-card-title">IBM ILOG CPLEX</span><span class="sk-evidence">Academic projects</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Mathematical programming and optimization for planning, resource allocation and routing.</p><p>Related applications</p><ul class="sk-tags"><li>Linear programming</li><li>Mixed-integer programming</li><li>Optimization solver</li></ul><div class="sk-links"><a href="vehicle-routing-optimization.html">Vehicle routing assignment ↗</a><a href="production-line-optimization.html">Production line optimization ↗</a></div></div></details>
+<details class="sk-card" id="python" data-kind="tool"><summary><span><span class="sk-card-title">Python</span><span class="sk-evidence">Academic projects</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Programming and analytical modelling for optimization, statistical analysis and machine learning.</p><p>Related applications</p><ul class="sk-tags"><li>Data analysis</li><li>Optimization</li><li>Machine learning</li><li>Statistics</li></ul><div class="sk-links"><a href="predictive-maintenance-analytics.html">Predictive maintenance ↗</a><a href="sensor-data-clustering.html">Sensor data clustering ↗</a></div></div></details>
+<details class="sk-card" id="arena" data-kind="tool"><summary><span><span class="sk-card-title">Arena Simulation</span><span class="sk-evidence">Academic project exposure</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Discrete-event simulation for manufacturing systems, material flow and resource utilization.</p><p>Related applications</p><ul class="sk-tags"><li>Discrete-event simulation</li><li>Queues</li><li>Throughput</li><li>Process simulation</li></ul><div class="sk-links"><a href="discrete-event-production-simulation.html">Manufacturing simulation demo ↗</a><a href="flashlight-facility-layout.html">Facility layout project ↗</a></div></div></details></div></section>
+<section class="sk-group" data-group-kind="tool" aria-label="ERP &amp; Production Planning"><h2>ERP &amp; Production Planning <span class="sk-group-count">02</span></h2><div class="sk-grid"><details class="sk-card" id="sap-mm" data-kind="tool"><summary><span><span class="sk-card-title">SAP S/4HANA Sourcing &amp; Procurement</span><span class="sk-evidence">Professional certification listed</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Sourcing and procurement workflows, purchasing and enterprise materials management.</p><p>Related applications</p><ul class="sk-tags"><li>SAP MM</li><li>Materials management</li><li>Purchasing</li><li>ERP</li></ul><div class="sk-links"><a href="certifications.html#sap-sourcing-procurement">SAP certification ↗</a></div></div></details>
+<details class="sk-card" id="sap-pp" data-kind="tool"><summary><span><span class="sk-card-title">SAP Production Planning</span><span class="sk-evidence">Course completion</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Production planning concepts within SAP, supporting material and manufacturing planning workflows.</p><p>Related applications</p><ul class="sk-tags"><li>SAP PP</li><li>MRP</li><li>Production orders</li><li>ERP</li></ul><div class="sk-links"><a href="certifications.html#sap-production-planning">SAP Production Planning course ↗</a><a href="mrp-capacity-planning.html">MRP &amp; capacity planning demo ↗</a></div></div></details></div></section>
+<section class="sk-group" data-group-kind="tool" aria-label="Data &amp; Business Analytics"><h2>Data &amp; Business Analytics <span class="sk-group-count">04</span></h2><div class="sk-grid"><details class="sk-card" id="excel" data-kind="tool"><summary><span><span class="sk-card-title">Microsoft Excel</span><span class="sk-evidence">Listed software skill</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Spreadsheet modelling, data preparation, quantitative analysis and operations reporting.</p><p>Related applications</p><ul class="sk-tags"><li>Spreadsheets</li><li>Data analysis</li><li>Forecasting</li><li>Planning</li></ul><div class="sk-links"><a href="demand-forecasting.html">Forecasting methods demo ↗</a><a href="inventory-optimization.html">Inventory methods demo ↗</a></div></div></details>
+<details class="sk-card" id="power-bi" data-kind="tool"><summary><span><span class="sk-card-title">Microsoft Power BI</span><span class="sk-evidence">Listed software skill</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Data visualization and business intelligence for communicating operational metrics.</p><p>Related applications</p><ul class="sk-tags"><li>BI</li><li>Dashboards</li><li>Data visualization</li><li>Reporting</li></ul></div></details>
+<details class="sk-card" id="sql" data-kind="tool"><summary><span><span class="sk-card-title">SQL</span><span class="sk-evidence">Listed technical skill</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Querying and organizing structured data for analysis and reporting.</p><p>Related applications</p><ul class="sk-tags"><li>Database querying</li><li>Data extraction</li><li>Relational databases</li></ul></div></details>
+<details class="sk-card" id="vba" data-kind="tool"><summary><span><span class="sk-card-title">Visual Basic for Applications (VBA)</span><span class="sk-evidence">Listed technical skill</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Spreadsheet automation and repeatable analytical workflows.</p><p>Related applications</p><ul class="sk-tags"><li>Macros</li><li>Excel automation</li><li>Automation</li></ul></div></details></div></section>
+<section class="sk-group" data-group-kind="tool" aria-label="Design &amp; Facility Layout"><h2>Design &amp; Facility Layout <span class="sk-group-count">02</span></h2><div class="sk-grid"><details class="sk-card" id="nx" data-kind="tool"><summary><span><span class="sk-card-title">Siemens NX</span><span class="sk-evidence">Course completion</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Foundational CAD and engineering design learning using Siemens NX.</p><p>Related applications</p><ul class="sk-tags"><li>CAD</li><li>Mechanical design</li><li>Product development</li></ul><div class="sk-links"><a href="certifications.html#siemens-nx">Siemens NX course ↗</a></div></div></details>
+<details class="sk-card" id="factorycad" data-kind="tool"><summary><span><span class="sk-card-title">FactoryCAD</span><span class="sk-evidence">Academic project exposure</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Factory layout and industrial facility design concepts used in manufacturing coursework.</p><p>Related applications</p><ul class="sk-tags"><li>Facility layout</li><li>Factory design</li><li>Plant layout</li><li>Material flow</li></ul><div class="sk-links"><a href="flashlight-facility-layout.html">Flashlight facility layout project ↗</a></div></div></details></div></section>
+<section class="sk-group" data-group-kind="method" aria-label="Operations Research &amp; Optimization"><h2>Operations Research &amp; Optimization <span class="sk-group-count">02</span></h2><div class="sk-grid"><details class="sk-card" id="optimization" data-kind="method"><summary><span><span class="sk-card-title">Mathematical Optimization</span><span class="sk-evidence">Academic work &amp; portfolio demos</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">LP, integer programming, constrained resource allocation and structured decision models.</p><p>Related applications</p><ul class="sk-tags"><li>Operations research</li><li>LP</li><li>MILP</li><li>Mathematical modelling</li></ul><div class="sk-links"><a href="product-mix-optimization.html">Product mix optimization ↗</a><a href="vehicle-routing-optimization.html">Vehicle routing ↗</a></div></div></details>
+<details class="sk-card" id="facility" data-kind="method"><summary><span><span class="sk-card-title">Facility &amp; Network Design</span><span class="sk-evidence">Academic work &amp; portfolio demos</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Facility selection, distance and demand coverage, network design and material flow.</p><p>Related applications</p><ul class="sk-tags"><li>Facility location</li><li>P-median</li><li>Network optimization</li></ul><div class="sk-links"><a href="facility-location.html">Facility location ↗</a><a href="p-median.html">P-median ↗</a><a href="maximum-demand-coverage.html">Maximum demand coverage ↗</a></div></div></details></div></section>
+<section class="sk-group" data-group-kind="method" aria-label="Manufacturing &amp; Production"><h2>Manufacturing &amp; Production <span class="sk-group-count">03</span></h2><div class="sk-grid"><details class="sk-card" id="scheduling" data-kind="method"><summary><span><span class="sk-card-title">Production Scheduling</span><span class="sk-evidence">Coursework &amp; portfolio demos</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Job sequencing, dispatching rules, machine utilization and maintenance-aware schedules.</p><p>Related applications</p><ul class="sk-tags"><li>Job shop</li><li>Flow shop</li><li>Makespan</li><li>Scheduling</li></ul><div class="sk-links"><a href="production-scheduling.html">Production scheduling ↗</a><a href="preventive-maintenance-scheduling.html">Preventive maintenance scheduling ↗</a></div></div></details>
+<details class="sk-card" id="capacity" data-kind="method"><summary><span><span class="sk-card-title">Capacity Planning &amp; Line Balancing</span><span class="sk-evidence">Academic work &amp; portfolio demos</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Bottleneck analysis, task assignment, labor and equipment allocation, and production capacity.</p><p>Related applications</p><ul class="sk-tags"><li>Line balancing</li><li>Capacity planning</li><li>Bottlenecks</li></ul><div class="sk-links"><a href="assembly-line-balancing.html">Assembly line balancing ↗</a><a href="production-line-optimization.html">Production line optimization ↗</a></div></div></details>
+<details class="sk-card" id="mrp" data-kind="method"><summary><span><span class="sk-card-title">Materials &amp; Inventory Planning</span><span class="sk-evidence">Academic case study</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Time-phased material requirements, safety stock, order quantities and resource planning.</p><p>Related applications</p><ul class="sk-tags"><li>MRP</li><li>Inventory</li><li>EOQ</li><li>Safety stock</li></ul><div class="sk-links"><a href="mrp-capacity-planning.html">MRP &amp; capacity planning ↗</a><a href="inventory-optimization.html">Inventory optimization ↗</a></div></div></details></div></section>
+<section class="sk-group" data-group-kind="method" aria-label="Simulation &amp; Process Improvement"><h2>Simulation &amp; Process Improvement <span class="sk-group-count">03</span></h2><div class="sk-grid"><details class="sk-card" id="simulation" data-kind="method"><summary><span><span class="sk-card-title">Discrete-Event Simulation</span><span class="sk-evidence">Coursework &amp; portfolio demo</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Model queues, resources, cycle times, throughput and operating scenarios in production systems.</p><p>Related applications</p><ul class="sk-tags"><li>Simulation</li><li>Queueing</li><li>Throughput</li><li>Utilization</li></ul><div class="sk-links"><a href="discrete-event-production-simulation.html">Production simulation ↗</a></div></div></details>
+<details class="sk-card" id="lean" data-kind="method"><summary><span><span class="sk-card-title">Lean &amp; Continuous Improvement</span><span class="sk-evidence">Academic work &amp; portfolio demos</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Waste reduction, changeover analysis, standard work, time study and equipment effectiveness.</p><p>Related applications</p><ul class="sk-tags"><li>Lean</li><li>Six Sigma</li><li>SMED</li><li>OEE</li><li>Time study</li></ul><div class="sk-links"><a href="lean-six-sigma-oee.html">Lean Six Sigma &amp; OEE ↗</a><a href="time-study-standard-work.html">Time study ↗</a></div></div></details>
+<details class="sk-card" id="quality" data-kind="method"><summary><span><span class="sk-card-title">Quality &amp; Statistical Process Control</span><span class="sk-evidence">Coursework &amp; portfolio demos</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Control charts, variation analysis, process capability and quality engineering fundamentals.</p><p>Related applications</p><ul class="sk-tags"><li>SPC</li><li>Cp</li><li>Cpk</li><li>Quality engineering</li></ul><div class="sk-links"><a href="statistical-process-control.html">SPC &amp; capability ↗</a></div></div></details></div></section>
+<section class="sk-group" data-group-kind="method" aria-label="Industrial Analytics"><h2>Industrial Analytics <span class="sk-group-count">02</span></h2><div class="sk-grid"><details class="sk-card" id="forecasting" data-kind="method"><summary><span><span class="sk-card-title">Demand Forecasting</span><span class="sk-evidence">Academic case study</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Moving averages, smoothing and forecast error comparisons for production and inventory planning.</p><p>Related applications</p><ul class="sk-tags"><li>Forecasting</li><li>Demand planning</li><li>Forecast accuracy</li></ul><div class="sk-links"><a href="demand-forecasting.html">Demand forecasting ↗</a></div></div></details>
+<details class="sk-card" id="reliability" data-kind="method"><summary><span><span class="sk-card-title">Predictive Maintenance &amp; Industrial Analytics</span><span class="sk-evidence">Academic assignments</span></span><span class="sk-arrow" aria-hidden="true">⌄</span></summary><div class="sk-card-content"><p class="sk-card-intro">Evaluate classification and clustering methods for interpreting equipment and sensor data.</p><p>Related applications</p><ul class="sk-tags"><li>Machine learning</li><li>Predictive maintenance</li><li>Classification</li><li>Clustering</li></ul><div class="sk-links"><a href="predictive-maintenance-analytics.html">Predictive maintenance ↗</a><a href="sensor-data-clustering.html">Sensor data clustering ↗</a></div></div></details></div></section>
+</div>
+
+<div class="sk-bottom"><span>ENGINEERING METHODS / SOFTWARE &amp; TOOLS</span><a href="index.html">← BACK TO HOME</a></div>
+</main><footer class="sk-footer"><span>© <span id="year">2026</span> ASRAJ SARDAR</span><span>BUILT TO EXPLORE</span></footer>
+<script type="application/json" id="skills-data">{"tools": [{"id": "cplex", "name": "IBM ILOG CPLEX", "group": "Optimization & Simulation", "evidence": "Academic projects", "intro": "Mathematical programming and optimization for planning, resource allocation and routing.", "tags": ["Linear programming", "Mixed-integer programming", "Optimization solver"], "aliases": ["IBM CPLEX", "ILOG CPLEX", "CPLEX Optimization Studio", "CPLEX", "OPL"], "links": [["Vehicle routing assignment", "vehicle-routing-optimization.html"], ["Production line optimization", "production-line-optimization.html"]]}, {"id": "python", "name": "Python", "group": "Optimization & Simulation", "evidence": "Academic projects", "intro": "Programming and analytical modelling for optimization, statistical analysis and machine learning.", "tags": ["Data analysis", "Optimization", "Machine learning", "Statistics"], "aliases": ["Python 3", "Python programming", "Python language"], "links": [["Predictive maintenance", "predictive-maintenance-analytics.html"], ["Sensor data clustering", "sensor-data-clustering.html"]]}, {"id": "arena", "name": "Arena Simulation", "group": "Optimization & Simulation", "evidence": "Academic project exposure", "intro": "Discrete-event simulation for manufacturing systems, material flow and resource utilization.", "tags": ["Discrete-event simulation", "Queues", "Throughput", "Process simulation"], "aliases": ["Arena", "Rockwell Arena", "Rockwell Automation Arena"], "links": [["Manufacturing simulation demo", "discrete-event-production-simulation.html"], ["Facility layout project", "flashlight-facility-layout.html"]]}, {"id": "sap-mm", "name": "SAP S/4HANA Sourcing & Procurement", "group": "ERP & Production Planning", "evidence": "Professional certification listed", "intro": "Sourcing and procurement workflows, purchasing and enterprise materials management.", "tags": ["SAP MM", "Materials management", "Purchasing", "ERP"], "aliases": ["SAP", "SAP S4", "SAP S/4HANA", "S4HANA", "SAP MM", "SAP Materials Management", "SAP Sourcing and Procurement", "SAP ERP"], "links": [["SAP certification", "certifications.html#sap-sourcing-procurement"]]}, {"id": "sap-pp", "name": "SAP Production Planning", "group": "ERP & Production Planning", "evidence": "Course completion", "intro": "Production planning concepts within SAP, supporting material and manufacturing planning workflows.", "tags": ["SAP PP", "MRP", "Production orders", "ERP"], "aliases": ["SAP PP", "SAP Production Planning", "SAP PP module", "SAP S/4HANA PP", "SAP ERP"], "links": [["SAP Production Planning course", "certifications.html#sap-production-planning"], ["MRP & capacity planning demo", "mrp-capacity-planning.html"]]}, {"id": "excel", "name": "Microsoft Excel", "group": "Data & Business Analytics", "evidence": "Listed software skill", "intro": "Spreadsheet modelling, data preparation, quantitative analysis and operations reporting.", "tags": ["Spreadsheets", "Data analysis", "Forecasting", "Planning"], "aliases": ["Excel", "MS Excel", "Microsoft Office Excel", "Excel spreadsheet"], "links": [["Forecasting methods demo", "demand-forecasting.html"], ["Inventory methods demo", "inventory-optimization.html"]]}, {"id": "power-bi", "name": "Microsoft Power BI", "group": "Data & Business Analytics", "evidence": "Listed software skill", "intro": "Data visualization and business intelligence for communicating operational metrics.", "tags": ["BI", "Dashboards", "Data visualization", "Reporting"], "aliases": ["Power BI", "PowerBI", "MS Power BI", "Power BI Desktop"], "links": []}, {"id": "sql", "name": "SQL", "group": "Data & Business Analytics", "evidence": "Listed technical skill", "intro": "Querying and organizing structured data for analysis and reporting.", "tags": ["Database querying", "Data extraction", "Relational databases"], "aliases": ["Structured Query Language", "SQL queries", "SQL language"], "links": []}, {"id": "vba", "name": "Visual Basic for Applications (VBA)", "group": "Data & Business Analytics", "evidence": "Listed technical skill", "intro": "Spreadsheet automation and repeatable analytical workflows.", "tags": ["Macros", "Excel automation", "Automation"], "aliases": ["VBA", "Excel VBA", "Visual Basic for Applications", "Excel macros"], "links": []}, {"id": "nx", "name": "Siemens NX", "group": "Design & Facility Layout", "evidence": "Course completion", "intro": "Foundational CAD and engineering design learning using Siemens NX.", "tags": ["CAD", "Mechanical design", "Product development"], "aliases": ["NX", "Unigraphics", "UG NX", "Siemens Unigraphics", "Siemens NX CAD"], "links": [["Siemens NX course", "certifications.html#siemens-nx"]]}, {"id": "factorycad", "name": "FactoryCAD", "group": "Design & Facility Layout", "evidence": "Academic project exposure", "intro": "Factory layout and industrial facility design concepts used in manufacturing coursework.", "tags": ["Facility layout", "Factory design", "Plant layout", "Material flow"], "aliases": ["Factory CAD", "Siemens FactoryCAD", "Tecnomatix FactoryCAD"], "links": [["Flashlight facility layout project", "flashlight-facility-layout.html"]]}], "methods": [{"id": "optimization", "name": "Mathematical Optimization", "group": "Operations Research & Optimization", "evidence": "Academic work & portfolio demos", "intro": "LP, integer programming, constrained resource allocation and structured decision models.", "tags": ["Operations research", "LP", "MILP", "Mathematical modelling"], "aliases": ["linear programming", "integer programming", "operations research", "OR optimization", "mathematical programming"], "links": [["Product mix optimization", "product-mix-optimization.html"], ["Vehicle routing", "vehicle-routing-optimization.html"]]}, {"id": "facility", "name": "Facility & Network Design", "group": "Operations Research & Optimization", "evidence": "Academic work & portfolio demos", "intro": "Facility selection, distance and demand coverage, network design and material flow.", "tags": ["Facility location", "P-median", "Network optimization"], "aliases": ["facility location", "p median", "warehouse layout", "network design", "coverage optimization"], "links": [["Facility location", "facility-location.html"], ["P-median", "p-median.html"], ["Maximum demand coverage", "maximum-demand-coverage.html"]]}, {"id": "scheduling", "name": "Production Scheduling", "group": "Manufacturing & Production", "evidence": "Coursework & portfolio demos", "intro": "Job sequencing, dispatching rules, machine utilization and maintenance-aware schedules.", "tags": ["Job shop", "Flow shop", "Makespan", "Scheduling"], "aliases": ["production scheduling", "job shop scheduling", "sequence optimization", "Gantt chart"], "links": [["Production scheduling", "production-scheduling.html"], ["Preventive maintenance scheduling", "preventive-maintenance-scheduling.html"]]}, {"id": "capacity", "name": "Capacity Planning & Line Balancing", "group": "Manufacturing & Production", "evidence": "Academic work & portfolio demos", "intro": "Bottleneck analysis, task assignment, labor and equipment allocation, and production capacity.", "tags": ["Line balancing", "Capacity planning", "Bottlenecks"], "aliases": ["line balancing", "assembly line balancing", "capacity planning", "production line optimization", "bottleneck analysis"], "links": [["Assembly line balancing", "assembly-line-balancing.html"], ["Production line optimization", "production-line-optimization.html"]]}, {"id": "mrp", "name": "Materials & Inventory Planning", "group": "Manufacturing & Production", "evidence": "Academic case study", "intro": "Time-phased material requirements, safety stock, order quantities and resource planning.", "tags": ["MRP", "Inventory", "EOQ", "Safety stock"], "aliases": ["MRP", "materials requirements planning", "inventory management", "inventory optimization", "inventory control", "safety stock"], "links": [["MRP & capacity planning", "mrp-capacity-planning.html"], ["Inventory optimization", "inventory-optimization.html"]]}, {"id": "simulation", "name": "Discrete-Event Simulation", "group": "Simulation & Process Improvement", "evidence": "Coursework & portfolio demo", "intro": "Model queues, resources, cycle times, throughput and operating scenarios in production systems.", "tags": ["Simulation", "Queueing", "Throughput", "Utilization"], "aliases": ["DES", "discrete event simulation", "factory simulation", "process simulation", "queuing simulation"], "links": [["Production simulation", "discrete-event-production-simulation.html"]]}, {"id": "lean", "name": "Lean & Continuous Improvement", "group": "Simulation & Process Improvement", "evidence": "Academic work & portfolio demos", "intro": "Waste reduction, changeover analysis, standard work, time study and equipment effectiveness.", "tags": ["Lean", "Six Sigma", "SMED", "OEE", "Time study"], "aliases": ["lean manufacturing", "kaizen", "six sigma", "continuous improvement", "OEE", "SMED", "time study", "standard work"], "links": [["Lean Six Sigma & OEE", "lean-six-sigma-oee.html"], ["Time study", "time-study-standard-work.html"]]}, {"id": "quality", "name": "Quality & Statistical Process Control", "group": "Simulation & Process Improvement", "evidence": "Coursework & portfolio demos", "intro": "Control charts, variation analysis, process capability and quality engineering fundamentals.", "tags": ["SPC", "Cp", "Cpk", "Quality engineering"], "aliases": ["statistical process control", "SPC", "process capability", "quality control", "control chart"], "links": [["SPC & capability", "statistical-process-control.html"]]}, {"id": "forecasting", "name": "Demand Forecasting", "group": "Industrial Analytics", "evidence": "Academic case study", "intro": "Moving averages, smoothing and forecast error comparisons for production and inventory planning.", "tags": ["Forecasting", "Demand planning", "Forecast accuracy"], "aliases": ["demand forecasting", "forecasting", "time series", "demand planning"], "links": [["Demand forecasting", "demand-forecasting.html"]]}, {"id": "reliability", "name": "Predictive Maintenance & Industrial Analytics", "group": "Industrial Analytics", "evidence": "Academic assignments", "intro": "Evaluate classification and clustering methods for interpreting equipment and sensor data.", "tags": ["Machine learning", "Predictive maintenance", "Classification", "Clustering"], "aliases": ["predictive maintenance", "reliability analytics", "machine learning", "sensor analytics", "data clustering"], "links": [["Predictive maintenance", "predictive-maintenance-analytics.html"], ["Sensor data clustering", "sensor-data-clustering.html"]]}], "alternatives": [{"terms": ["Gurobi", "Gurobi Optimizer", "OR Tools", "Google OR-Tools", "OptaPlanner", "Timefold", "LINGO", "LINDO", "AMPL", "FICO Xpress", "Xpress Optimizer", "GLPK", "SCIP", "COIN-OR", "CBC", "PuLP", "Pyomo", "CVXPY", "MATLAB Optimization Toolbox", "Excel OpenSolver", "Excel Solver"], "group": "mathematical optimization", "ids": ["cplex", "python", "optimization"], "reason": "Related mathematical modelling and optimization capabilities; these are not claims of experience with the searched solver."}, {"terms": ["AnyLogic", "Simio", "FlexSim", "SIMUL8", "Siemens Plant Simulation", "Tecnomatix Plant Simulation", "ProModel", "ExtendSim", "SimPy", "Witness", "DELMIA", "AutoMod", "Simulink", "MATLAB Simulink", "Modelica"], "group": "simulation", "ids": ["arena", "simulation"], "reason": "Related simulation and manufacturing-system modelling methods; the tools may use different interfaces and features."}, {"terms": ["Tableau", "Tableau Desktop", "Qlik", "QlikView", "Qlik Sense", "Looker", "Looker Studio", "Domo", "Sisense", "Metabase", "Apache Superset", "MicroStrategy", "Google Data Studio"], "group": "business intelligence", "ids": ["power-bi", "excel"], "reason": "Related data visualization, reporting and dashboard capabilities."}, {"terms": ["Oracle ERP", "Oracle Fusion", "Oracle EBS", "Oracle NetSuite", "NetSuite", "Microsoft Dynamics", "Dynamics 365", "Dynamics 365 Business Central", "Business Central", "Odoo", "Infor", "Epicor", "IFS", "Sage X3", "Workday", "JD Edwards", "PeopleSoft"], "group": "enterprise resource planning", "ids": ["sap-mm", "sap-pp"], "reason": "Related ERP sourcing, procurement and production planning concepts; experience with one ERP is not experience with another."}, {"terms": ["Kinaxis", "RapidResponse", "SAP IBP", "Blue Yonder", "JDA", "o9 Solutions", "OMP", "Oracle ASCP", "Oracle SCM Cloud", "Anaplan", "Microsoft Project", "Primavera", "P6", "Asprova", "Siemens Opcenter", "DELMIA Ortems", "Plex MES", "SAP APO"], "group": "enterprise planning or scheduling", "ids": ["sap-pp", "excel", "scheduling", "mrp"], "reason": "Related production, material or resource planning methods, rather than proficiency in the searched platform."}, {"terms": ["SolidWorks", "Solid Works", "CATIA", "AutoCAD", "Autodesk AutoCAD", "Autodesk Inventor", "Inventor", "Creo", "PTC Creo", "Pro Engineer", "Pro/E", "Fusion 360", "Autodesk Fusion", "FreeCAD", "Onshape", "Solid Edge", "DraftSight", "Revit", "Bentley MicroStation"], "group": "engineering CAD and layout", "ids": ["nx", "factorycad"], "reason": "Related CAD and factory-design learning; specific functionality and workflows differ."}, {"terms": ["Minitab", "Minitab Workspace", "JMP", "SPSS", "SAS", "R", "RStudio", "MATLAB", "Stata", "Statistica", "OriginPro", "Statgraphics", "Alteryx"], "group": "statistical analysis", "ids": ["python", "excel", "quality"], "reason": "Related numerical analysis, statistics and quality engineering skills."}, {"terms": ["MySQL", "PostgreSQL", "Postgres", "SQLite", "Microsoft SQL Server", "SQL Server", "Oracle Database", "Oracle DB", "Snowflake", "BigQuery", "Azure SQL", "Databricks", "MariaDB", "Teradata", "Redshift", "MongoDB"], "group": "data querying and analytics", "ids": ["sql", "python"], "reason": "Related structured-data querying and analysis skills; no specific database or cloud platform experience is implied."}, {"terms": ["Google Sheets", "LibreOffice Calc", "OpenOffice Calc", "Numbers", "Apple Numbers", "Airtable", "Smartsheet"], "group": "spreadsheet and tabular analysis", "ids": ["excel", "vba"], "reason": "Related spreadsheet modelling and automation concepts."}, {"terms": ["Power Automate", "UiPath", "Automation Anywhere", "Zapier", "Make", "Office Scripts", "Google Apps Script", "Python Scripts"], "group": "workflow automation", "ids": ["vba", "python"], "reason": "Related scripting and automation skills, not experience with the searched automation platform."}, {"terms": ["Jupyter", "Jupyter Notebook", "JupyterLab", "Anaconda", "Spyder", "PyCharm", "Visual Studio Code", "VS Code", "Google Colab", "Pandas", "NumPy", "Scikit Learn", "SciPy", "TensorFlow", "PyTorch", "Keras", "KNIME", "Orange"], "group": "programming and data analysis", "ids": ["python", "reliability"], "reason": "Related Python programming and analytics work; use of the searched package, editor or platform is not asserted."}, {"terms": ["AutoDesk Factory Design Utilities", "Factory Design Utilities", "Visio", "Microsoft Visio", "Draw.io", "Lucidchart", "Miro", "Creately"], "group": "process or facility layout", "ids": ["factorycad", "facility", "lean"], "reason": "Related facility-layout and process-improvement methods, not experience with the searched drawing software."}]}</script><script>(() => {
+  const data=JSON.parse(document.getElementById('skills-data').textContent);
+  const all=[...data.tools.map(r=>({...r,kind:'tool'})),...data.methods.map(r=>({...r,kind:'method'}))];
+  const byId=new Map(all.map(r=>[r.id,r]));
+  const input=document.getElementById('sk-input'),form=document.getElementById('sk-form'),clear=document.getElementById('sk-clear');
+  const dropdown=document.getElementById('sk-dropdown'),head=document.getElementById('sk-dropdown-head'),options=document.getElementById('sk-options');
+  const status=document.getElementById('sk-status'),empty=document.getElementById('sk-empty'),priority=document.getElementById('sk-priority'),priorityGrid=document.getElementById('sk-priority-grid'),fullLabel=document.getElementById('sk-full-label');
+  const cards=[...document.querySelectorAll('#sk-directory .sk-card')];
+  const groups=[...document.querySelectorAll('.sk-group')];
+  const tabs=[...document.querySelectorAll('[data-kind-filter]')];
+  const normalize=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+  const compact=s=>normalize(s).replace(/\s+/g,'');
+  const same=(a,b)=>compact(a)===compact(b);
+  const recordNames=r=>[r.name,...r.aliases];
+  const display=(s)=>String(s).trim();
+  let kind='all',active=-1,current=[],lastResult=null,selectedId=null;
+  const relations={cplex:['python','optimization','scheduling'],python:['cplex','sql','excel','reliability'],arena:['simulation','factorycad'], 'sap-mm':['sap-pp','mrp','excel'], 'sap-pp':['sap-mm','mrp','scheduling'],excel:['vba','power-bi','forecasting'], 'power-bi':['excel','sql','python'],sql:['python','power-bi','excel'],vba:['excel','python'],nx:['factorycad','facility'],factorycad:['nx','facility','arena'],optimization:['cplex','python','facility'],facility:['factorycad','cplex','arena'],scheduling:['sap-pp','cplex','capacity'],capacity:['arena','scheduling','mrp'],mrp:['sap-pp','sap-mm','excel','forecasting'],simulation:['arena','python','capacity'],lean:['quality','arena','capacity'],quality:['python','excel','lean'],forecasting:['excel','python','mrp'],reliability:['python','quality','sql']};
+  function distance(a,b) {
+    if(Math.abs(a.length-b.length)>2)return 99;
+    let prev=Array.from({length:b.length+1},(_,i)=>i);
+    for(let i=1;i<=a.length;i++){let row=[i];for(let j=1;j<=b.length;j++) row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=row;}
+    return prev[b.length];
+  }
+  function find(raw){
+    const q=normalize(raw),cq=compact(raw);
+    if(!q) return {mode:'browse',records:all};
+    const exact=all.filter(r=>recordNames(r).some(n=>same(n,q)));
+    if(exact.length)return {mode:'exact',records:exact};
+    const alt=data.alternatives.find(a=>a.terms.some(t=>same(t,q)));
+    if(alt)return {mode:'related',records:alt.ids.map(id=>byId.get(id)).filter(Boolean),reason:alt.reason,group:alt.group};
+    const words=q.split(' ');
+    const direct=all.map(r=>{const names=recordNames(r).map(normalize);
+      const prefix=names.some(n=>n.startsWith(q)||compact(n).startsWith(cq));
+      const phrase=names.some(n=>n.includes(q));
+      const tag=r.tags.some(t=>normalize(t)===q||normalize(t).startsWith(q));
+      const tokens=words.every(w=>w.length>1&&[...names,...r.tags.map(normalize),normalize(r.group)].some(n=>n.split(' ').some(t=>t.startsWith(w))));
+      return {r,rank:prefix?0:phrase?1:tag?2:tokens?3:99};}).filter(o=>o.rank<99).sort((a,b)=>a.rank-b.rank).map(o=>o.r);
+    if(direct.length)return {mode:'match',records:direct};
+    const altPrefix=data.alternatives.filter(a=>a.terms.some(t=>compact(t).startsWith(cq)&&cq.length>=3));
+    if(altPrefix.length===1){const a=altPrefix[0];return {mode:'related',records:a.ids.map(id=>byId.get(id)).filter(Boolean),reason:a.reason,group:a.group};}
+    if(cq.length>=4){
+      const threshold=cq.length<6?1:2;
+      const candidates=all.map(r=>({r,d:Math.min(...recordNames(r).map(n=>distance(compact(n),cq)))})).filter(o=>o.d<=threshold).sort((a,b)=>a.d-b.d);
+      const alts=data.alternatives.map(a=>({a,d:Math.min(...a.terms.map(t=>distance(compact(t),cq)))})).filter(o=>o.d<=threshold).sort((a,b)=>a.d-b.d);
+      if(alts.length&&(!candidates.length||alts[0].d<candidates[0].d)){const a=alts[0].a;return {mode:'related',records:a.ids.map(id=>byId.get(id)).filter(Boolean),reason:a.reason,group:a.group};}
+      if(candidates.length)return {mode:'match',records:candidates.filter(c=>c.d===candidates[0].d).map(c=>c.r)};
+    }
+    return {mode:'none',records:[]};
+  }
+  function eligible(r){return kind==='all'||r.kind===kind;}
+  function ranked(result){
+    if(result.mode==='browse'||result.mode==='none')return [];
+    const seen=new Set();
+    const items=[];
+    function push(r,level){if(r&&eligible(r)&&!seen.has(r.id)){seen.add(r.id);items.push({r,level});}}
+    result.records.forEach((r,i)=>push(r,result.mode==='related'?(i===0?'closest':'related'):result.mode==='exact'?'exact':'match'));
+    if(result.mode==='exact'||result.mode==='match'){
+      result.records.slice(0,2).forEach(r=>(relations[r.id]||[]).forEach(id=>push(byId.get(id),'related')));
+    }
+    const ordered=items.slice(0,8);
+    if(selectedId){const i=ordered.findIndex(x=>x.r.id===selectedId);if(i>0){const row=ordered.splice(i,1)[0];ordered.unshift(row);}}
+    return ordered;
+  }
+  function filtered(result){return result.mode==='browse'?all.filter(eligible):ranked(result).map(x=>x.r);}
+  function resultLabel(row){return ({exact:'Exact match',match:'Suggested match',closest:'Closest related',related:'Related'})[row.level];}
+  function statusText(result,records,q){
+    status.replaceChildren();
+    const strong=document.createElement('strong');
+    if(result.mode==='browse'){strong.textContent=records.length+' '+(kind==='tool'?'software & tools':kind==='method'?'engineering methods':'skills & tools');status.append(strong,' · Explore any card for details.');}
+    else if(result.mode==='related'){strong.textContent='No direct match for “'+q+'”. ';status.append(strong,records.length?'Showing '+records.length+' related '+(records.length===1?'capability':'capabilities')+' in '+result.group+'.':'Related capabilities are available in another filter.');}
+    else if(result.mode==='none'){strong.textContent='No listed match for “'+q+'”. ';status.append(strong,'Try a different tool or a field such as optimization, simulation, ERP or CAD.');}
+    else {const rows=ranked(result),direct=rows.filter(x=>x.level!=='related').length,related=rows.length-direct;strong.textContent=direct+' '+(direct===1?'match':'matches')+' for “'+q+'”. ';status.append(strong,related?related+' related '+(related===1?'capability':'capabilities')+' shown next.':result.mode==='exact'?'Listed in this portfolio.':'Related name or skill match.');}
+  }
+  function showCards(result,records){
+    const items=ranked(result),hits=new Map(items.map(x=>[x.r.id,x.level]));
+    cards.forEach(c=>{c.hidden=!eligible(byId.get(c.id));const h=hits.get(c.id);c.classList.toggle('sk-primary',h==='exact'||h==='match'||h==='closest');c.classList.toggle('sk-related',h==='related');});
+    groups.forEach(g=>{const count=g.querySelectorAll('.sk-card:not([hidden])').length;g.hidden=count===0;g.querySelector('.sk-group-count').textContent=String(count).padStart(2,'0');});
+    priorityGrid.replaceChildren();
+    priority.hidden=result.mode==='browse'||!items.length;
+    fullLabel.hidden=result.mode==='browse';
+    items.forEach((row,i)=>{
+      const original=document.getElementById(row.r.id),clone=original.cloneNode(true);
+      clone.id='priority-'+row.r.id;clone.open=false;clone.hidden=false;
+      clone.classList.add('sk-priority-card');clone.classList.toggle('sk-primary',row.level!=='related');clone.classList.toggle('sk-related',row.level==='related');
+      const label=document.createElement('span');label.className='sk-priority-rank';label.textContent=String(i+1).padStart(2,'0')+' · '+resultLabel(row);
+      clone.querySelector('summary > span').prepend(label);priorityGrid.append(clone);
+      if(selectedId===row.r.id){clone.open=true;clone.classList.add('sk-selected');}
+    });
+    empty.hidden=result.mode==='browse'||items.length>0;
+    if(!empty.hidden)empty.textContent=result.mode==='none'?'No related software or method was identified. Browse the full directory below or try another search.':'No matching entries in this filter. Choose All to see results across the directory.';
+  }
+  function setActive(idx){
+    active=idx;
+    const rows=[...options.querySelectorAll('.sk-option')];
+    rows.forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)));
+    if(active>=0&&rows[active]){input.setAttribute('aria-activedescendant',rows[active].id);const item=rows[active].getBoundingClientRect(),box=dropdown.getBoundingClientRect();if(item.bottom>box.bottom)dropdown.scrollTop+=item.bottom-box.bottom;else if(item.top<box.top)dropdown.scrollTop-=box.top-item.top;}
+    else input.removeAttribute('aria-activedescendant');
+  }
+  function closeDropdown(){dropdown.hidden=true;input.setAttribute('aria-expanded','false');setActive(-1);}
+  function renderDropdown(result,records,q){
+    if(!q){closeDropdown();return;}
+    current=ranked(result);
+    head.replaceChildren();options.replaceChildren();setActive(-1);
+    const title=document.createElement('strong'),desc=document.createElement('p');
+    if(result.mode==='related'){title.textContent='Not listed: '+q;desc.textContent=result.reason;}
+    else if(result.mode==='exact'){title.textContent='Match in portfolio';desc.textContent='Choose a skill or tool for more details.';}
+    else if(result.mode==='match'){title.textContent='Suggested matches';desc.textContent='Names, keywords, and similar spellings from this portfolio.';}
+    else {title.textContent='No matching tool found';desc.textContent='Try a related field or a different software name. No unlisted expertise is claimed.';}
+    if(result.mode!=='none'&&!current.length)desc.textContent+=' Switch to All to see matches.';
+    head.append(title,desc);
+    current.forEach((row,i)=>{const r=row.r;
+      const li=document.createElement('li');li.className='sk-option';li.id='sk-option-'+i;li.role='option';li.setAttribute('aria-selected','false');
+      const wrap=document.createElement('span'),name=document.createElement('strong'),meta=document.createElement('small'),badge=document.createElement('span');
+      name.textContent=r.name;meta.textContent=r.evidence+' · '+r.group;wrap.append(name,meta);
+      badge.className='sk-match-kind';badge.textContent=resultLabel(row);
+      li.append(wrap,badge);li.addEventListener('pointerdown',e=>e.preventDefault());li.addEventListener('click',()=>select(r));options.append(li);
+    });
+    dropdown.hidden=false;input.setAttribute('aria-expanded','true');
+  }
+  function refresh(open=true){
+    const q=display(input.value),result=find(q),records=filtered(result);lastResult=result;
+    clear.hidden=!q;showCards(result,records);statusText(result,records,q);
+    if(open)renderDropdown(result,records,q);else closeDropdown();
+  }
+  function select(r){
+    if(!r)return;
+    selectedId=r.id;
+    refresh(false);
+    const card=document.getElementById('priority-'+r.id);
+    if(card){card.open=true;card.querySelector('summary').focus({preventScroll:true});}
+  }
+  function example(q){selectedId=null;kind='all';tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.kindFilter==='all')));input.value=q;input.focus();refresh(true);}
+  input.addEventListener('input',()=>{selectedId=null;refresh(true);});
+  input.addEventListener('focus',()=>{if(input.value.trim())refresh(true)});
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeDropdown();e.preventDefault();}
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      if(dropdown.hidden)refresh(true);
+      if(current.length){e.preventDefault();setActive(e.key==='ArrowDown'?(active+1)%current.length:active<0?current.length-1:(active-1+current.length)%current.length);}
+    } else if(e.key==='Enter'&&active>=0&&!dropdown.hidden){e.preventDefault();select(current[active].r);}
+  });
+  form.addEventListener('submit',e=>{e.preventDefault();refresh(false);});
+  clear.addEventListener('click',()=>{selectedId=null;input.value='';input.focus();refresh(false);});
+  document.addEventListener('pointerdown',e=>{if(!dropdown.contains(e.target)&&!form.contains(e.target)&&!e.target.closest('.sk-example'))closeDropdown();});
+  document.addEventListener('focusin',e=>{if(!form.contains(e.target)&&!dropdown.contains(e.target)&&!e.target.closest('.sk-example'))closeDropdown();});
+  tabs.forEach(t=>t.addEventListener('click',()=>{selectedId=null;kind=t.dataset.kindFilter;tabs.forEach(x=>x.setAttribute('aria-pressed',String(x===t)));refresh(false);}));
+  document.querySelectorAll('.sk-example').forEach(b=>b.addEventListener('click',()=>example(b.dataset.query)));
+  function fromHash(){const r=byId.get(location.hash.slice(1));if(!r)return;selectedId=null;kind='all';input.value='';tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.kindFilter==='all')));refresh(false);const card=document.getElementById(r.id);card.open=true;}
+  refresh(false);fromHash();window.addEventListener('hashchange',fromHash);
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script><script src="navigation.js" defer></script></body></html>
