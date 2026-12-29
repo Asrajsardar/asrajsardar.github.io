@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>Predictive Maintenance Analytics | Asraj Sardar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-lab.css">
+</head>
+<body class="inner-page project-detail">
+<header id="global-header" class="site-header">
+    <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+    <button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+    <nav id="global-nav" class="nav" aria-label="Main navigation">
+      <a href="projects.html">PROJECTS</a>
+      <a href="coursework.html">COURSEWORK</a>
+      <a href="experience.html">WORK EXPERIENCE</a>
+      <a href="certifications.html">CERTIFICATIONS</a>
+      <a href="ai.html">AI</a>
+      <a href="skills.html">SKILLS &amp; SOFTWARE</a>
+      <a href="index.html#about">ABOUT</a>
+      <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
+    </nav>
+  </header>
+<main class="lab-main">
+<div class="lab-kicker">PROJECT 06 / INDUSTRIAL ANALYTICS</div>
+<h1>Predictive Maintenance Analytics.</h1>
+<p class="lab-intro">Compare three machine-learning approaches to identifying aircraft engine states approaching failure using historical sensor readings.</p>
+<section class="lab-panel" aria-label="Engine-failure model comparison">
+<div class="lab-eyebrow">INTERACTIVE RESULTS / HELD-OUT TEST SET</div>
+<h2>Which model catches more failures?</h2><p class="lab-desc">Switch between classifiers to examine the 100 test records and the cost of missed failures versus false alarms.</p>
+<div class="model-tabs" role="group" aria-label="Classifier">
+<button type="button" data-model="lr" aria-pressed="true">LOGISTIC REGRESSION</button>
+<button type="button" data-model="rf" aria-pressed="false">RANDOM FOREST</button>
+<button type="button" data-model="svm" aria-pressed="false">SVM (RBF)</button>
+</div>
+<div class="lab-stage">
+<span class="stage-label">CONFUSION MATRIX · PREDICTED VS ACTUAL</span>
+<div class="matrix-and-tiles">
+<div class="matrix-grid" aria-live="polite">
+<div class="matrix-cell"><span>TRUE NEGATIVE</span><strong id="tn">—</strong><span>Correct safe classification</span></div>
+<div class="matrix-cell error"><span>FALSE POSITIVE</span><strong id="fp">—</strong><span>Unnecessary warning</span></div>
+<div class="matrix-cell error"><span>FALSE NEGATIVE</span><strong id="fn">—</strong><span>Risky record missed</span></div>
+<div class="matrix-cell"><span>TRUE POSITIVE</span><strong id="tp">—</strong><span>Risky record detected</span></div>
+</div>
+<div><p class="matrix-caption">100 HELD-OUT RECORDS · EACH TILE = 1</p><div id="tiles" class="result-grid" role="img" aria-label="Classification results for 100 records"></div><div class="bar-legend"><span><i style="background:#3f83a7"></i>True negative</span><span><i style="background:#89dbb5"></i>True positive</span><span><i style="background:#e4b476"></i>False positive</span><span><i style="background:#d47d66"></i>False negative</span></div></div>
+</div>
+</div>
+<div class="lab-metrics" aria-live="polite">
+<div class="lab-metric"><span>TEST ACCURACY</span><strong id="accuracy">—</strong><p>Correct labels across all 100 records</p></div>
+<div class="lab-metric"><span>FAILURE RECALL</span><strong id="recall">—</strong><p>Share of 25 risky records detected</p></div>
+<div class="lab-metric"><span>ROC AUC</span><strong id="auc">—</strong><p>Discrimination across thresholds, as reported</p></div>
+</div>
+<p class="lab-note" id="takeaway"></p><p class="lab-note">Academic benchmark, not a deployed safety system. Positive label = time to failure ≤ 30 cycles; metrics are from the original assignment report at its reported classification threshold. The browser visualizes the saved confusion matrices; it does not generate live engine predictions. Small test set; independent validation would be needed before operational use.</p>
+</section>
+<div class="lab-context"><div><h3>ACADEMIC BASIS</h3><p>Concordia University · INDU 6611 Applied Industrial Systems Analytics, Fall 2025 (individual assignment). Compared logistic regression, random forest, and RBF SVM on 20,631 training records and 100 test records. Features were cycle and four scaled sensor readings.</p></div><div><h3>MODEL SELECTION</h3><p>Remaining useful life (TTF) was excluded from model inputs to avoid target leakage. Logistic regression provided the highest test accuracy and failure recall among the three tested models. Random forest achieved the highest reported test AUC but showed possible overfitting.</p></div></div>
+<a href="projects.html?category=industrial-analytics" class="lab-back">← BACK TO PROJECT CATEGORY</a>
+</main>
+<script>const by=id=>document.getElementById(id);
+const models={
+lr:{tn:73,fp:2,fn:8,tp:17,auc:.959,note:"Logistic regression detected 17 of 25 risky records and had the best test accuracy and failure recall among these three models."},
+rf:{tn:71,fp:4,fn:9,tp:16,auc:.968,note:"Random forest had the best reported ROC AUC, but fewer detected risky records at the reported threshold and perfect training accuracy."},
+svm:{tn:75,fp:0,fn:24,tp:1,auc:.894,note:"The SVM raised no false alarms in this test, but detected only 1 of 25 risky records. Accuracy alone hides this limitation."}
+};
+function show(key){const m=models[key];for(const k of ["tn","fp","fn","tp"])by(k).textContent=m[k];const n=m.tn+m.fp+m.fn+m.tp;by("accuracy").textContent=((m.tn+m.tp)/n*100).toFixed(0)+"%";by("recall").textContent=(m.tp/(m.tp+m.fn)*100).toFixed(0)+"%";by("auc").textContent=m.auc.toFixed(3);by("takeaway").textContent=m.note;const tiles=by("tiles");tiles.replaceChildren();for(const k of ["tn","tp","fp","fn"]){for(let i=0;i<m[k];i++){let tile=document.createElement("i");tile.className=k;tile.setAttribute("aria-hidden","true");tiles.append(tile)}}tiles.setAttribute("aria-label",m.tn+" true negatives, "+m.tp+" true positives, "+m.fp+" false positives, "+m.fn+" false negatives");document.querySelectorAll(".model-tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.model===key)))}
+document.querySelectorAll(".model-tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.model)));show("lr");</script>
+<script src="navigation.js" defer></script>
+</body></html>

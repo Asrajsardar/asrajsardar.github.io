@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>Production Line Optimization | Asraj Sardar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-lab.css">
+</head>
+<body class="inner-page project-detail">
+<header id="global-header" class="site-header">
+    <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+    <button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+    <nav id="global-nav" class="nav" aria-label="Main navigation">
+      <a href="projects.html">PROJECTS</a>
+      <a href="coursework.html">COURSEWORK</a>
+      <a href="experience.html">WORK EXPERIENCE</a>
+      <a href="certifications.html">CERTIFICATIONS</a>
+      <a href="ai.html">AI</a>
+      <a href="skills.html">SKILLS &amp; SOFTWARE</a>
+      <a href="index.html#about">ABOUT</a>
+      <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
+    </nav>
+  </header>
+<main class="lab-main">
+<div class="lab-kicker">PROJECT 04 / MANUFACTURING &amp; PRODUCTION</div>
+<h1>Production Line Optimization.</h1>
+<p class="lab-intro">Balance labor across pressing, forming and coating operations to reduce bottlenecks and improve productive capacity.</p>
+<section class="lab-panel" aria-label="Production line resource allocation">
+<div class="lab-eyebrow">INTERACTIVE MODEL / RESOURCE ALLOCATION</div>
+<h2>Find the bottleneck.</h2><p class="lab-desc">Allocate workers between the two processing stages. The slower stage determines the line's finished output.</p>
+<div class="lab-stage">
+<span class="stage-label">ILLUSTRATIVE FACTORY FLOW · UNITS PER HOUR</span>
+<div class="flow-lane">
+ <div class="flow-card" id="press-card"><span class="icon">01 / PRESS &amp; FORM</span><b>Pressing &amp; forming</b><strong id="press-rate">—</strong><small id="press-info"></small></div>
+ <div class="flow-track" aria-hidden="true"></div>
+ <div class="flow-card" id="coat-card"><span class="icon">02 / FINISH</span><b>Coating</b><strong id="coat-rate">—</strong><small id="coat-info"></small></div>
+ <div class="flow-track" aria-hidden="true"></div>
+ <div class="flow-card"><span class="icon">03 / OUTPUT</span><b>Good units</b><strong id="good-rate">—</strong><small>After quality losses</small></div>
+</div>
+<div class="flow-legend"><span>● Material flow</span><b>● Bottleneck stage</b></div>
+</div>
+<div class="lab-controls">
+<div class="lab-control"><label for="workers">TOTAL WORKERS: <strong id="workers-val">10</strong></label><input id="workers" type="range" min="6" max="14" value="10" step="1"></div>
+<div class="lab-control"><label for="press">PRESSING / FORMING: <strong id="press-val">5</strong></label><input id="press" type="range" min="1" max="9" value="5" step="1"></div>
+<button id="optimize" type="button">OPTIMIZE ALLOCATION ↗</button>
+</div>
+<div class="lab-metrics" aria-live="polite">
+<div class="lab-metric"><span>GOOD UNITS / SHIFT</span><strong id="shift-output">—</strong><p>8-hour shift, after expected defects</p></div>
+<div class="lab-metric"><span>BEST OUTPUT / SHIFT</span><strong id="best-output">—</strong><p>Best feasible integer workforce split</p></div>
+<div class="lab-metric"><span>BOTTLENECK</span><strong id="bottleneck">—</strong><p>Stage limiting the current hourly flow</p></div>
+</div>
+<p class="lab-note">Illustrative inputs: each press/form worker can process 11 units/hour (98% yield), each coating worker 8.5 units/hour (95% yield). No material shortages, one production flow and an eight-hour shift. These are not original plant data or measured company outcomes.</p>
+</section>
+<div class="lab-context"><div><h3>ACADEMIC BASIS</h3><p>Concordia University · INDU 6121 Applied Optimization, Fall 2024 (team project). The report studied a utensil manufacturing line and formulated cost, cycle-time, staffing and rejection constraints in an optimization model.</p></div><div><h3>MODEL LOGIC</h3><p>The browser demo uses a simplified workforce-allocation model: finished rate equals the minimum of press/form good output and coating capacity, multiplied by coating yield. It enumerates all allowed integer splits to maximize expected good output. This demonstration is not a reproduction of the full AMPL/CPLEX model.</p></div></div>
+<a href="projects.html?category=manufacturing-production" class="lab-back">← BACK TO PROJECT CATEGORY</a>
+</main>
+<script>const $ = id => document.getElementById(id);
+const workers=$("workers"),press=$("press");
+const calc=(total,a)=>{const p=a*11*.98,c=(total-a)*8.5;return {p,c,good:Math.min(p,c)*.95}};
+function optimum(total){let best={a:1,...calc(total,1)};for(let a=2;a<total;a++){const score=calc(total,a);if(score.good>best.good)best={a,...score}}return best}
+function draw(){const total=+workers.value;press.max=total-1;press.value=Math.min(+press.value,total-1);const a=+press.value,s=calc(total,a),best=optimum(total);
+$("workers-val").textContent=total;$("press-val").textContent=a;
+$("press-rate").textContent=s.p.toFixed(1);$("press-info").textContent=a+" workers · good output";
+$("coat-rate").textContent=s.c.toFixed(1);$("coat-info").textContent=(total-a)+" workers · capacity";
+$("good-rate").textContent=s.good.toFixed(1);$("shift-output").textContent=Math.floor(s.good*8);$("best-output").textContent=Math.floor(best.good*8);
+const bottleneck=s.p<s.c?"PRESS / FORM":s.c<s.p?"COATING":"BALANCED";$("bottleneck").textContent=bottleneck;
+$("press-card").classList.toggle("bottleneck",s.p<=s.c);$("coat-card").classList.toggle("bottleneck",s.c<=s.p)}
+workers.addEventListener("input",draw);press.addEventListener("input",draw);$("optimize").addEventListener("click",()=>{press.value=optimum(+workers.value).a;draw()});draw();</script>
+<script src="navigation.js" defer></script>
+</body></html>

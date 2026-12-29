@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>Lean Six Sigma &amp; OEE Improvement | Asraj Sardar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-lab.css">
+</head>
+<body class="inner-page project-detail">
+<header id="global-header" class="site-header">
+    <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+    <button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+    <nav id="global-nav" class="nav" aria-label="Main navigation">
+      <a href="projects.html">PROJECTS</a>
+      <a href="coursework.html">COURSEWORK</a>
+      <a href="experience.html">WORK EXPERIENCE</a>
+      <a href="certifications.html">CERTIFICATIONS</a>
+      <a href="ai.html">AI</a>
+      <a href="skills.html">SKILLS &amp; SOFTWARE</a>
+      <a href="index.html#about">ABOUT</a>
+      <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
+    </nav>
+  </header>
+<main class="lab-main">
+<div class="lab-kicker">PROJECT 05 / SIMULATION &amp; PROCESS IMPROVEMENT</div>
+<h1>Lean Six Sigma &amp; OEE Improvement.</h1>
+<p class="lab-intro">Explore how faster changeovers recover productive time and improve equipment effectiveness without changing machine speed or quality.</p>
+<section class="lab-panel" aria-label="Interactive changeover improvement model">
+<div class="lab-eyebrow">INTERACTIVE MODEL / SMED &amp; OEE</div>
+<h2>Recover lost production time.</h2><p class="lab-desc">Change the number and duration of setups, then see how availability drives OEE for the same eight-hour production shift.</p>
+<div class="lab-stage">
+<span class="stage-label">SHIFT TIME COMPARISON · 480 MINUTES</span>
+<div class="bars">
+<div class="bar-row"><div class="bar-head"><span>BEFORE SMED</span><strong id="before-av">—</strong></div><div class="timeline" id="before-bar" role="img" aria-label="Before changeover improvement"><span class="seg-run"></span><span class="seg-change"></span><span class="seg-other"></span></div></div>
+<div class="bar-row"><div class="bar-head"><span>AFTER SMED</span><strong id="after-av">—</strong></div><div class="timeline" id="after-bar" role="img" aria-label="After changeover improvement"><span class="seg-run"></span><span class="seg-change"></span><span class="seg-other"></span></div></div>
+</div><div class="bar-legend"><span><i class="seg-run"></i>Running time</span><span><i class="seg-change"></i>Changeovers</span><span><i class="seg-other"></i>Other downtime</span></div>
+</div>
+<div class="lab-controls">
+<div class="lab-control"><label for="changes">CHANGEOVERS: <strong id="changes-val">3</strong></label><input id="changes" type="range" min="1" max="5" value="3" step="1"></div>
+<div class="lab-control"><label for="duration">IMPROVED SETUP: <strong id="duration-val">45</strong> MIN</label><input id="duration" type="range" min="25" max="75" value="45" step="5"></div>
+<button id="reset" type="button">RESET SCENARIO ↗</button>
+</div>
+<div class="lab-metrics" aria-live="polite">
+<div class="lab-metric"><span>BEFORE OEE</span><strong id="before-oee">—</strong><p>Availability × performance × quality</p></div>
+<div class="lab-metric"><span>AFTER OEE</span><strong id="after-oee">—</strong><p id="oee-delta"></p></div>
+<div class="lab-metric"><span>TIME RECOVERED</span><strong id="saved">—</strong><p>Additional run minutes in the same shift</p></div>
+</div>
+<p class="lab-note">Synthetic scenario: 75-minute original changeovers, 40 minutes other downtime per shift, 86% speed performance and 97% quality. Results update from the formula, not from confidential plant measurements.</p>
+</section>
+<div class="lab-context"><div><h3>ACADEMIC BASIS</h3><p>Concordia University · INDU 6321 Introduction to Six Sigma, Summer 2025 (team project). The case studied changeover losses in a printing operation using DMAIC, Pareto analysis, FMEA and single-minute exchange of die (SMED).</p></div><div><h3>PROCESS IMPROVEMENT</h3><p>The approach moves preparation outside machine downtime, reduces tool searching, parallelizes tasks and standardizes work. Availability equals productive minutes / planned production minutes; OEE multiplies availability, performance and quality. No company identifiers or plant data are disclosed.</p></div></div>
+<a href="projects.html?category=simulation-process-improvement" class="lab-back">← BACK TO PROJECT CATEGORY</a>
+</main>
+<script>const $=id=>document.getElementById(id),changes=$("changes"),duration=$("duration");const total=480,other=40,performance=.86,quality=.97;
+function measure(n,m){let change=n*m,run=total-change-other;return {change,run,availability:run/total,oee:run/total*performance*quality}}
+function pct(x){return (100*x).toFixed(1)+"%"}function timeline(id,m){let bar=$(id),vals=[m.run,m.change,other];[...bar.children].forEach((s,i)=>{s.style.width=(vals[i]/total*100)+"%";s.textContent=vals[i]/total>.12?vals[i]+" min":""});bar.setAttribute("aria-label",m.run+" running minutes, "+m.change+" setup minutes, "+other+" other downtime minutes")}
+function draw(){const n=+changes.value,d=+duration.value,b=measure(n,75),a=measure(n,d);$("changes-val").textContent=n;$("duration-val").textContent=d;$("before-av").textContent=pct(b.availability)+" available";$("after-av").textContent=pct(a.availability)+" available";timeline("before-bar",b);timeline("after-bar",a);$("before-oee").textContent=pct(b.oee);$("after-oee").textContent=pct(a.oee);$("saved").textContent=(a.run-b.run)+" min";$("oee-delta").textContent="+"+((a.oee-b.oee)*100).toFixed(1)+" percentage points"}
+changes.addEventListener("input",draw);duration.addEventListener("input",draw);$("reset").addEventListener("click",()=>{changes.value=3;duration.value=45;draw()});draw();</script>
+<script src="navigation.js" defer></script>
+</body></html>

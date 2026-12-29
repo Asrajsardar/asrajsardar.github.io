@@ -1,0 +1,66 @@
+.lab-main{max-width:1180px;margin:auto;padding:115px 5.5% 105px}
+.lab-kicker,.lab-eyebrow{font:11px var(--mono);color:var(--accent);letter-spacing:.16em;text-transform:uppercase}
+.lab-main h1{font-size:clamp(43px,7vw,82px);font-weight:500;line-height:1.06;letter-spacing:-.06em;margin:22px 0;color:#f0f2f5}
+.lab-intro{font-size:15px;line-height:1.85;max-width:740px;color:#a8b4c1;margin:0}
+.lab-panel{border:1px solid #304251;background:linear-gradient(140deg,#111821,#0a1018);padding:25px;margin-top:42px}
+.lab-panel h2{font-size:clamp(22px,2.9vw,30px);font-weight:500;letter-spacing:-.025em;margin:13px 0 7px}
+.lab-desc{font-size:13px;line-height:1.7;color:#a5b6c5;margin:0 0 20px}
+.lab-stage{padding:26px;border:1px solid #304453;background:radial-gradient(ellipse at center,#142839 0%,#071522 80%);overflow:hidden}
+.stage-label{font:10px var(--mono);color:#9eb8cb;letter-spacing:.12em;margin:0 0 18px;display:block}
+.lab-controls{display:flex;gap:18px;align-items:end;flex-wrap:wrap;border-top:1px solid #2d3b49;padding-top:20px;margin-top:20px}
+.lab-control{flex:1;min-width:160px;display:grid;gap:12px}
+.lab-control label{font:11px var(--mono);letter-spacing:.06em;color:#d5dfeb}
+.lab-control input{width:100%;accent-color:var(--accent);cursor:pointer}
+.lab-controls button,.model-tabs button{border:1px solid var(--accent);background:transparent;color:var(--accent);padding:13px 17px;font:500 11px var(--mono);letter-spacing:.06em;cursor:pointer;min-height:44px}
+.lab-controls button:hover,.model-tabs button:hover,.model-tabs button[aria-pressed="true"]{background:var(--accent);color:#091321}
+.lab-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.lab-metric{min-width:0;border:1px solid #30404c;padding:19px;background:#101820}
+.lab-metric span{display:block;font:10px var(--mono);letter-spacing:.09em;color:#a0b4c5}
+.lab-metric strong{display:block;margin:14px 0 7px;font:500 clamp(23px,3vw,34px) var(--mono);color:#eff5fa;overflow-wrap:anywhere}
+.lab-metric:nth-child(2) strong{color:#8bdbb5}.lab-metric:nth-child(3) strong{color:#ffc281}
+.lab-metric p{font-size:11px;line-height:1.65;color:#8d9fb0;margin:0}
+.lab-context{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;padding:28px 1px 0}
+.lab-context h3{font:11px var(--mono);color:#d3e3ef;letter-spacing:.1em;margin:0 0 10px}
+.lab-context p,.lab-note{font-size:12px;line-height:1.85;color:#9eafbf;margin:0}
+.lab-note{margin:16px 0 0}
+.lab-back{display:inline-block;margin-top:35px;font:11px var(--mono);letter-spacing:1px;color:var(--accent)}
+.project-detail #global-header .nav a[href="projects.html"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.flow-lane{display:grid;grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr) 65px minmax(0,1fr);align-items:center;gap:8px;min-height:220px}
+.flow-card{position:relative;text-align:left;padding:20px 13px;border:1px solid #466578;background:#0b1520;min-height:145px;display:flex;flex-direction:column;justify-content:center;gap:11px;transition:border-color .25s}
+.flow-card.bottleneck{border-color:#ffc281;box-shadow:0 0 28px #ffc28117}
+.flow-card .icon{font:11px var(--mono);color:#89bce1;letter-spacing:.1em}
+.flow-card b{font-size:16px;font-weight:500;color:#eef5f9}.flow-card small{font:11px/1.5 var(--mono);color:#9eb8cb}
+.flow-card strong{font:500 clamp(20px,3vw,30px) var(--mono);color:#b7d7ef}
+.flow-track{position:relative;height:2px;background:#44627a;overflow:hidden}
+.flow-track::after{content:"";position:absolute;top:0;height:2px;width:40%;background:#8fd6ff;box-shadow:0 0 5px #8fd6ff;animation:flow-pulse 2s linear infinite}
+@keyframes flow-pulse{from{left:-40%}to{left:100%}}
+.flow-legend{display:flex;gap:20px;flex-wrap:wrap;font:11px var(--mono);color:#9eb8cb;margin-top:12px}
+.flow-legend b{color:#ffc281;font-weight:400}
+.bars{display:grid;gap:24px}
+.bar-row{display:grid;gap:8px;min-width:0}
+.bar-head{display:flex;justify-content:space-between;gap:12px;color:#d9e5ee;font:11px var(--mono)}
+.timeline{height:58px;display:flex;overflow:hidden;background:#142130;border:1px solid #304453}
+.timeline span{display:grid;place-items:center;white-space:nowrap;overflow:hidden;min-width:0;transition:width .45s ease;font:10px var(--mono);color:#0a121a}
+.seg-run{background:#8bdbb5}.seg-change{background:#ffc281}.seg-other{background:#637d95}
+.bar-legend{display:flex;flex-wrap:wrap;gap:15px;margin-top:18px;color:#a5b6c5;font:11px var(--mono)}
+.bar-legend i{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:middle}
+.model-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.matrix-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.matrix-cell{padding:14px;min-height:90px;border:1px solid #31576b;background:#183c4a;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:background .3s ease}
+.matrix-cell.error{background:#493b30;border-color:#845e43}
+.matrix-cell strong{font:500 clamp(23px,3.5vw,38px) var(--mono);color:#e8f4ff}
+.matrix-cell span{font:10px/1.3 var(--mono);color:#bdd3df}
+.matrix-cell.error span{color:#ffd4a6}
+.result-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:250px;margin:auto}
+.result-grid i{aspect-ratio:1;border-radius:2px;background:#3f83a7}
+.result-grid i.tp{background:#89dbb5}.result-grid i.fp{background:#e4b476}.result-grid i.fn{background:#d47d66}
+.matrix-and-tiles{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
+.matrix-caption{font:10px var(--mono);color:#9bb6c9;text-align:center;margin-bottom:10px}
+@media(max-width:680px){
+ .lab-main{padding:104px 5% 75px}.lab-panel{padding:14px}.lab-stage{padding:15px}.lab-metrics,.lab-context{grid-template-columns:1fr}
+ .lab-controls{gap:15px}.lab-controls button{width:100%}.lab-metric{padding:15px}
+ .flow-lane{grid-template-columns:1fr;gap:8px;min-height:0}.flow-card{min-height:0;padding:14px}.flow-track{height:24px;width:2px;justify-self:center}.flow-track::after{width:2px;height:40%;animation:flow-vertical 2s linear infinite}
+ .matrix-and-tiles{grid-template-columns:1fr}.model-tabs button{flex:1 0 100%;text-align:left}.timeline{height:42px}
+}
+@keyframes flow-vertical{from{top:-40%;left:0}to{top:100%;left:0}}
+@media(prefers-reduced-motion:reduce){.flow-track::after{animation:none}.flow-card,.timeline span,.matrix-cell{transition:none}}

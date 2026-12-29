@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>Maximum Demand Coverage | Asraj Sardar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-lab.css">
+</head>
+<body class="inner-page project-detail">
+<header id="global-header" class="site-header">
+    <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
+    <button type="button" class="nav-toggle" aria-controls="global-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+    <nav id="global-nav" class="nav" aria-label="Main navigation">
+      <a href="projects.html">PROJECTS</a>
+      <a href="coursework.html">COURSEWORK</a>
+      <a href="experience.html">WORK EXPERIENCE</a>
+      <a href="certifications.html">CERTIFICATIONS</a>
+      <a href="ai.html">AI</a>
+      <a href="skills.html">SKILLS &amp; SOFTWARE</a>
+      <a href="index.html#about">ABOUT</a>
+      <a class="contact-btn" href="index.html#contact">CONTACT ↗</a>
+    </nav>
+  </header>
+<main class="lab-main">
+<div class="lab-kicker">PROJECT 07 / OPERATIONS RESEARCH &amp; OPTIMIZATION</div>
+<h1>Maximum Demand Coverage.</h1>
+<p class="lab-intro">How many service facilities are needed to cover all demand within a travel-time limit? Explore the trade-off between facility count and service coverage.</p>
+<section class="lab-panel" aria-label="Maximum demand coverage case study">
+<div class="lab-eyebrow">INTERACTIVE RESULTS / LOCATION COVERAGE</div>
+<h2>Cover more demand with fewer facilities.</h2><p class="lab-desc">Adjust the number of ATMs to compare the reported optimum coverage in a seven-node service network.</p>
+<div class="lab-stage">
+<span class="stage-label">COVERED DEMAND · 1,150 USERS · 15-MINUTE SERVICE RADIUS</span>
+<div id="coverage-bars" class="bars">
+<div class="bar-row" data-count="1"><div class="bar-head"><span>1 ATM</span><strong>50.43%</strong></div><div class="timeline" role="img" aria-label="One ATM covers 580 out of 1150 demand units"><span class="seg-run" style="width:50.4348%">580</span><span class="seg-other" style="width:49.5652%">570</span></div></div>
+<div class="bar-row" data-count="2"><div class="bar-head"><span>2 ATMS</span><strong>85.22%</strong></div><div class="timeline" role="img" aria-label="Two ATMs cover 980 out of 1150 demand units"><span class="seg-run" style="width:85.2174%">980</span><span class="seg-other" style="width:14.7826%">170</span></div></div>
+<div class="bar-row" data-count="3"><div class="bar-head"><span>3 ATMS</span><strong>100%</strong></div><div class="timeline" role="img" aria-label="Three ATMs cover all 1150 demand units"><span class="seg-run" style="width:100%">1,150</span></div></div>
+</div>
+<div class="bar-legend"><span><i class="seg-run"></i>Covered demand</span><span><i class="seg-other"></i>Uncovered demand</span></div>
+</div>
+<div class="lab-controls"><div class="lab-control"><label for="atm-count">FACILITY BUDGET: <strong id="budget-val">1</strong></label><input id="atm-count" type="range" min="1" max="3" value="1" step="1"></div><button id="cover-all" type="button">FIND FULL COVERAGE ↗</button></div>
+<div class="lab-metrics" aria-live="polite">
+<div class="lab-metric"><span>COVERED DEMAND</span><strong id="covered">—</strong><p>Out of 1,150 demand units</p></div>
+<div class="lab-metric"><span>COVERAGE RATE</span><strong id="coverage">—</strong><p>Maximum demand covered within 15 minutes</p></div>
+<div class="lab-metric"><span>UNCOVERED DEMAND</span><strong id="uncovered">—</strong><p>Demand units outside the service limit</p></div>
+</div>
+<p class="lab-note" id="coverage-note"></p>
+<p class="lab-note">Displays the reported optimum coverage values from the original academic assignment. The browser compares the recorded solutions rather than re-solving its original travel-time matrix.</p>
+</section>
+<div class="lab-context"><div><h3>ACADEMIC BASIS</h3><p>Concordia University · INDU 6151 Decision Models in Service Sector, Winter 2026 (individual assignment). Set covering, maximum covering and P-median formulations were applied to a seven-node ATM network.</p></div><div><h3>ENGINEERING DECISION</h3><p>Maximum coverage maximizes demand served subject to a limit on the number of facilities. Set covering minimizes the number of facilities needed to serve all nodes. The reported three-facility solution B, C and F covers all demand and had the lowest weighted travel distance among the full-coverage alternatives.</p></div></div>
+<a href="projects.html?category=operations-research-optimization" class="lab-back">← BACK TO PROJECT CATEGORY</a>
+</main>
+<script>
+const $=id=>document.getElementById(id),slider=$("atm-count"),results=[580,980,1150],total=1150;
+function update(){const n=+slider.value,c=results[n-1];$("budget-val").textContent=n;$("covered").textContent=c.toLocaleString("en-US");$("coverage").textContent=(100*c/total).toFixed(2)+"%";$("uncovered").textContent=(total-c).toLocaleString("en-US");$("coverage-note").textContent=n===3?"Three sites achieve full coverage; the reported preferred full-coverage network uses sites B, C and F.":"With this facility budget, some demand remains uncovered. Full coverage needs three ATMs.";document.querySelectorAll("#coverage-bars .bar-row").forEach(row=>{row.style.opacity=+row.dataset.count===n?1:.58;row.querySelector(".timeline").style.outline=+row.dataset.count===n?"2px solid #b7d7ef":"none"})}
+slider.addEventListener("input", update);$("cover-all").addEventListener("click",()=>{slider.value=3;update()});update();
+</script>
+<script src="navigation.js" defer></script>
+</body></html>

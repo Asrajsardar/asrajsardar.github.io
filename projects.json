@@ -22,5 +22,37 @@
     "description": "Explore machine routing, dispatching rules, makespan and utilization with an interactive job-shop Gantt chart.",
     "url": "production-scheduling.html",
     "status": "Interactive Demo"
+  },
+  {
+    "id": "04",
+    "title": "Production Line Optimization",
+    "category": "Manufacturing & Production",
+    "description": "Explore labor allocation, machine capacity and bottlenecks in a two-stage production line.",
+    "url": "production-line-optimization.html",
+    "status": "Academic Project · Interactive Demo"
+  },
+  {
+    "id": "05",
+    "title": "Lean Six Sigma & OEE Improvement",
+    "category": "Simulation & Process Improvement",
+    "description": "Compare changeover time, equipment availability and OEE using a SMED scenario model.",
+    "url": "lean-six-sigma-oee.html",
+    "status": "Academic Project · Interactive Demo"
+  },
+  {
+    "id": "06",
+    "title": "Predictive Maintenance Analytics",
+    "category": "Industrial Analytics",
+    "description": "Compare engine-failure classifiers using test accuracy, recall and confusion matrices.",
+    "url": "predictive-maintenance-analytics.html",
+    "status": "Academic Assignment · Interactive Results"
+  },
+  {
+    "id": "07",
+    "title": "Maximum Demand Coverage",
+    "category": "Operations Research & Optimization",
+    "description": "Compare facility count and service coverage in a seven-node location optimization case.",
+    "url": "maximum-demand-coverage.html",
+    "status": "Academic Assignment · Interactive Results"
   }
 ]
