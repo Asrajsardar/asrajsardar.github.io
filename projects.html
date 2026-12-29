@@ -10,9 +10,34 @@
 .projects-main {max-width:1100px;margin:auto;padding:95px 6% 100px;}
 .projects-main .label{color:#b7d7ef;font-size:12px;letter-spacing:3px;}
 .projects-main h1{font-size:clamp(56px,10vw,110px);letter-spacing:-5px;margin:18px 0 35px;}
-.projects-main .placeholder{border:1px solid #333843;padding:50px 30px;background:linear-gradient(140deg,#151922,#090b10);}
-.projects-main .placeholder p{color:#aeb7c5;line-height:1.8;}
-@media(max-width:600px){.projects-main h1{letter-spacing:-2px;}}
+.project-category{margin-top:58px;}
+.project-category:first-child{margin-top:0;}
+.category-heading{display:flex;align-items:baseline;gap:15px;margin:0 0 16px;}
+.category-index{font:12px var(--mono);color:var(--accent);flex-shrink:0;}
+.category-heading h2{font-size:clamp(23px,3.4vw,36px);font-weight:500;letter-spacing:-.035em;line-height:1.2;margin:0;}
+.category-scope{color:var(--muted);line-height:1.7;font-size:13px;margin:0 0 21px;padding-left:35px;}
+.category-projects{border-top:1px solid #333843;}
+.category-empty{border-bottom:1px solid #333843;padding:22px 5px;font:12px var(--mono);color:#aeb7c5;}
+.project-row{display:flex;align-items:center;gap:24px;padding:30px 5px;border-bottom:1px solid #333843;color:inherit;text-decoration:none;transition:padding-left .3s ease,color .3s ease;}
+.project-row:hover,.project-row:focus-visible{padding-left:15px;color:var(--accent);}
+.project-number{font:12px var(--mono);color:var(--accent);}
+.project-info{flex:1;min-width:0;}
+.project-info h3{margin:0 0 8px;font-size:clamp(22px,3vw,34px);font-weight:500;line-height:1.2;}
+.project-info p{margin:0;font-size:13px;line-height:1.6;color:#9299a5;}
+.project-status{display:block;margin-top:9px;color:var(--accent);font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;}
+.project-arrow{font-size:24px;flex-shrink:0;}
+#project-list[aria-busy="true"]{color:var(--muted);}
+@media(max-width:600px){
+  .projects-main{padding-top:54px;padding-bottom:65px;}
+  .projects-main h1{letter-spacing:-2px;margin-bottom:28px;}
+  .project-category{margin-top:43px;}
+  .category-heading{gap:12px;}
+  .category-scope{padding-left:0;}
+  .project-row{gap:14px;padding:22px 3px;}
+  .project-row:hover,.project-row:focus-visible{padding-left:7px;}
+  .project-arrow{font-size:20px;}
+}
+@media(prefers-reduced-motion:reduce){.project-row{transition:none;}}
 </style>
 </head><body class="inner-page"><header id="global-header" class="site-header">
   <a class="brand" href="index.html" aria-label="Asraj Sardar — Home">ASRAJ<sup>®</sup></a>
@@ -31,98 +56,72 @@
 <main class="projects-main">
   <div class="label">01 / PORTFOLIO</div>
   <h1>Projects.</h1>
- <div id="project-list">Loading projects...</div>
-
-<style>
-  .project-row {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: 30px 5px;
-    border-top: 1px solid #333843;
-    color: inherit;
-    text-decoration: none;
-    transition: padding-left .3s ease, color .3s ease;
-  }
-
-  .project-row:last-child {
-    border-bottom: 1px solid #333843;
-  }
-
-  .project-row:hover {
-    padding-left: 15px;
-    color: #b7d7ef;
-  }
-
-  .project-number {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: #b7d7ef;
-  }
-
-  .project-info {
-    flex: 1;
-  }
-
-  .project-info h2 {
-    margin: 0 0 8px;
-    font-size: clamp(22px, 3vw, 34px);
-    font-weight: 500;
-  }
-
-  .project-info p {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #9299a5;
-  }
-
-  .project-arrow {
-    font-size: 24px;
-  }
-</style>
-
+  <div id="project-list" aria-busy="true" aria-live="polite">Loading projects…</div>
+  <noscript><p>Enable JavaScript to view the project directory.</p></noscript>
 <script>
+  const categories = [
+    {id:"manufacturing-production",name:"Manufacturing & Production",scope:"Production scheduling · Assembly line balancing · Capacity planning"},
+    {id:"operations-research-optimization",name:"Operations Research & Optimization",scope:"Facility location · P-median · Linear programming"},
+    {id:"simulation-process-improvement",name:"Simulation & Process Improvement",scope:"Discrete-event simulation · Lean manufacturing · Process improvement"},
+    {id:"industrial-analytics",name:"Industrial Analytics",scope:"Inventory optimization · Forecasting · Preventive maintenance"}
+  ];
+  const list = document.getElementById("project-list");
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function projectRow(project) {
+    const link = element("a","project-row");
+    link.href = project.url;
+    const number = element("span","project-number",project.id);
+    const info = element("div","project-info");
+    const title = element("h3","",project.title);
+    const description = element("p","",project.description);
+    const arrow = element("span","project-arrow","↗");
+    arrow.setAttribute("aria-hidden","true");
+    info.append(title,description);
+    if (project.status) info.append(element("span","project-status",project.status));
+    link.append(number,info,arrow);
+    return link;
+  }
+  function renderProjects(projects, failed = false) {
+    const fragment = document.createDocumentFragment();
+    categories.forEach((category,index) => {
+      const section = element("section","project-category");
+      section.id = category.id;
+      const heading = element("div","category-heading");
+      const title = element("h2","",category.name);
+      title.id = category.id + "-title";
+      section.setAttribute("aria-labelledby",title.id);
+      const number = element("span","category-index",String(index+1).padStart(2,"0"));
+      number.setAttribute("aria-hidden","true");
+      heading.append(number,title);
+      const scope = element("p","category-scope",category.scope);
+      const entries = element("div","category-projects");
+      const matches = projects.filter(project => project.category === category.name);
+      if (matches.length) matches.forEach(project => entries.append(projectRow(project)));
+      else entries.append(element("div","category-empty",failed ? "Project list unavailable. Please refresh to try again." : "No projects published yet."));
+      section.append(heading,scope,entries);
+      fragment.append(section);
+    });
+    list.replaceChildren(fragment);
+    list.setAttribute("aria-busy","false");
+  }
   fetch("projects.json")
     .then(response => {
       if (!response.ok) throw new Error("Projects not found");
       return response.json();
     })
     .then(projects => {
-      const list = document.getElementById("project-list");
-      list.textContent = "";
-
-      projects.forEach(project => {
-        const link = document.createElement("a");
-        link.className = "project-row";
-        link.href = project.url;
-
-        const number = document.createElement("span");
-        number.className = "project-number";
-        number.textContent = project.id;
-
-        const info = document.createElement("div");
-        info.className = "project-info";
-
-        const title = document.createElement("h2");
-        title.textContent = project.title;
-
-        const description = document.createElement("p");
-        description.textContent = project.description;
-
-        const arrow = document.createElement("span");
-        arrow.className = "project-arrow";
-        arrow.textContent = "↗";
-
-        info.append(title, description);
-        link.append(number, info, arrow);
-        list.appendChild(link);
-      });
+      if (!Array.isArray(projects)) throw new Error("Invalid project data");
+      if (projects.some(project => !categories.some(category => category.name === project.category))) {
+        throw new Error("Unknown project category");
+      }
+      renderProjects(projects);
     })
-    .catch(() => {
-      document.getElementById("project-list").textContent =
-        "Unable to load projects.";
-    });
+    .catch(() => renderProjects([],true));
 </script>
 </main>
 <script src="navigation.js" defer></script>

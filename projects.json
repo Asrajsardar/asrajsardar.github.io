@@ -2,7 +2,7 @@
   {
     "id": "01",
     "title": "Facility Location Optimization",
-    "category": "Operations Research",
+    "category": "Operations Research & Optimization",
     "description": "Finding better warehouse locations to reduce travel distance.",
     "url": "facility-location.html",
     "status": "Interactive Demo"
@@ -10,9 +10,9 @@
   {
     "id": "02",
     "title": "P-Median Optimization",
-    "category": "Operations Research",
+    "category": "Operations Research & Optimization",
     "description": "Finding the best service centre locations so customers travel less.",
     "url": "p-median.html",
-    "status": "Coming soon"
+    "status": "Interactive Demo"
   }
 ]
